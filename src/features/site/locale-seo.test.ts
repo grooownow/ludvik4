@@ -30,9 +30,25 @@ describe("locale SEO", () => {
     });
   });
 
-  it("keeps the Spanish campaign out of other homes and subpages", () => {
-    expect(localeHomeMetadata("ru")).toEqual({});
+  it("uses the Russian campaign artwork in home link previews", () => {
+    const home = localeHomeMetadata("ru");
+    const image = {
+      url: "/social/ludvik4-facebook-ru-v1.png",
+      width: 1200,
+      height: 630,
+      type: "image/png",
+    };
+    expect(home.openGraph).toMatchObject({
+      url: "/ru",
+      locale: "ru_RU",
+      images: [image],
+    });
+    expect(home.twitter).toMatchObject({ images: [image] });
+  });
+
+  it("keeps the campaign artwork out of the English home and subpages", () => {
     expect(localeHomeMetadata("en")).toEqual({});
+    expect(localeLayoutMetadata("ru").openGraph).not.toHaveProperty("images");
     expect(localeLayoutMetadata("es").openGraph).not.toHaveProperty("images");
     expect(
       localePageMetadata("es", "/about", meta).openGraph,

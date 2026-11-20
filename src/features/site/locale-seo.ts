@@ -116,17 +116,25 @@ export function localeLayoutMetadata(locale: Locale): Metadata {
   };
 }
 
-/** Campaign artwork belongs to the Spanish home, not every translated page. */
-export function localeHomeMetadata(locale: Locale): Metadata {
-  if (locale !== "es") return {};
-  const { openGraph, twitter } = localeLayoutMetadata(locale);
-  const image = {
-    url: "/social/ludvik4-facebook-es-v1.png",
-    width: 1200,
-    height: 630,
-    type: "image/png",
-    alt: "Ludvik4: webs y tiendas online, automatización, renovación web y visibilidad en Google e IA.",
+/** Campaign artwork of a language's home link previews (not its subpages). */
+const HOME_SHARE_IMAGE: Partial<Record<Locale, { url: string; alt: string }>> =
+  {
+    es: {
+      url: "/social/ludvik4-facebook-es-v1.png",
+      alt: "Ludvik4: webs y tiendas online, automatización, renovación web y visibilidad en Google e IA.",
+    },
+    ru: {
+      url: "/social/ludvik4-facebook-ru-v1.png",
+      alt: "Ludvik4: сайты и интернет-магазины, автоматизация, обновление сайта и видимость в Google и нейросетях.",
+    },
   };
+
+/** Campaign artwork belongs to a language's home, not every translated page. */
+export function localeHomeMetadata(locale: Locale): Metadata {
+  const artwork = HOME_SHARE_IMAGE[locale];
+  if (!artwork) return {};
+  const { openGraph, twitter } = localeLayoutMetadata(locale);
+  const image = { ...artwork, width: 1200, height: 630, type: "image/png" };
   return {
     openGraph: { ...openGraph, images: [image] },
     twitter: { ...twitter, images: [image] },
