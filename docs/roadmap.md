@@ -31,8 +31,9 @@ click zooms (owner's call, 2026-11-18). Merged to `main` and pushed
 2026-11-18. Next.js is now 16.4.6 (the two root-params advisories), and
 picomatch GHSA-fc5q-39xc-vjpf is in `ignoreGhsas` until a patched release
 exists (build-time Sentry path only). Open: the smallfriendfiles.fyi EN hero
-shows a Russian app screenshot (fix on the SFF site). Run gates on Node 22 (`.nvmrc`) — on Node
-26 jsdom's `localStorage` breaks three component test files.
+shows a Russian app screenshot (fix on the SFF site). The repo runs on Node 26 (`.nvmrc`, CI, Vercel)
+since 2026-11-22; exceptions: see `docs/playbooks/production-ru-timeweb.md` and
+`docs/playbooks/order-form-yandex-cloud.md`.
 
 **[MONITOR 2026-11-16 · ludvik4.dev] Impressions rose, but four P1 pages need
 indexing work.** Rolling seven-day GSC comparison: 58 impressions vs 46

@@ -25,7 +25,7 @@ MDX content, PostHog analytics, Sentry. Scaffolded from the
 
 ## Development
 
-Prerequisites: Node >= 22, pnpm, git.
+Prerequisites: Node >= 26, pnpm, git.
 
 ```bash
 ./scripts/bootstrap   # first-time setup (env, deps)

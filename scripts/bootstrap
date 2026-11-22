@@ -32,7 +32,7 @@ command -v git  >/dev/null 2>&1 || offer_install "git" "git" "https://git-scm.co
 command -v node >/dev/null 2>&1 || offer_install "Node.js" "node" "https://nodejs.org"
 
 NODE_MAJOR=$(node -e 'console.log(process.versions.node.split(".")[0])')
-[[ "$NODE_MAJOR" -ge 22 ]] || fail "Node >= 22 required (found $(node -v))" "Update: https://nodejs.org or 'nvm install 22'"
+[[ "$NODE_MAJOR" -ge 26 ]] || fail "Node >= 26 required (found $(node -v))" "Update: https://nodejs.org or 'nvm install 26'"
 
 command -v pnpm >/dev/null 2>&1 || corepack enable || offer_install "pnpm" "pnpm" "https://pnpm.io/installation"
 

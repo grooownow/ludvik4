@@ -21,6 +21,12 @@ static build. GitHub remains the source-of-truth repository.
 | Build command       | `pnpm build:ru-static`                                       |
 | Build output        | `/out`                                                       |
 
+**Node version.** The repo is on Node 26, but Timeweb App Platform builds
+with Node 20, 22 or 24 only (2026-11), so the app's environment stays on its
+newest offered version. That is why `package.json` → `engines.node` keeps a
+`>=22` floor instead of `26.x`: a stricter range would fail `pnpm install`
+on Timeweb. Raise it once Timeweb offers Node 26.
+
 The static export uses directory indexes (`/cases/index.html`,
 `/uslugi/razrabotka-lendinga/index.html`) so Timeweb can serve clean nested
 URLs without custom rewrite rules.

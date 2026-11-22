@@ -12,7 +12,9 @@
   и `http://localhost:3344` в `ALLOWED_ORIGINS`, потом убрать снова). Ключ клиента (публичный):
   `ysc1_e3IAWjW1QFgktYxs5dbbRVpU2wWYiDKSdMBLfGxXe125326c`.
   Согласие на обучение ML-моделей Яндекса не дано.
-- Функция `ludvik4-order` (`d4e50mjlh5me455rdigc`): Node.js 22, точка входа
+- Функция `ludvik4-order` (`d4e50mjlh5me455rdigc`): Node.js 22 (новее
+  `nodejs22` в Cloud Functions нет на 2026-11, поэтому остальной репозиторий
+  на Node 26, а бандл функции собирается под `node22`), точка входа
   `index.handler`, таймаут 10 с, публичная.
   Адрес: `https://functions.yandexcloud.net/d4e50mjlh5me455rdigc`.
   Переменные окружения: `SMTP_USER=ludvik4go@yandex.com`,

@@ -116,7 +116,7 @@ Before Step 0, run `git log --oneline -30` and look for `liftoff:` commits.
    installs deps, creates `.env` from `.env.example`, migrates and seeds the
    local PGlite database).
 3. Verify gates once: `pnpm lint && pnpm test`. A fresh template must be green
-   here; a failure is an environment problem (Node >= 22? clean install?) —
+   here; a failure is an environment problem (Node >= 26? clean install?) —
    fix it before anything else. (`pnpm test:e2e` is exercised later by the
    `verify` flow; don't block onboarding on browser installs.)
 

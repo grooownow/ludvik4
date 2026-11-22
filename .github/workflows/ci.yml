@@ -18,7 +18,7 @@ jobs:
       # isn't already on PATH.
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
-        with: { node-version: 22, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       # SKILL.md is compiled from SKILL.md.tmpl. This is the drift gate: it
@@ -95,7 +95,7 @@ jobs:
       # scripts/bootstrap on a fresh machine with only Node installed.
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
-        with: { node-version: 22, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - name: Bootstrap from clean checkout (buyer's first-run path)
         run: ./scripts/bootstrap --ci
       - run: pnpm build
@@ -120,7 +120,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
-        with: { node-version: 22, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
       - run: pnpm test
@@ -131,7 +131,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
-        with: { node-version: 22, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
@@ -153,7 +153,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v6
-        with: { node-version: 22, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm db:reset

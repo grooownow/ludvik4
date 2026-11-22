@@ -15,6 +15,8 @@ async function main() {
     entryPoints: ["cloud/order-function/index.ts"],
     bundle: true,
     platform: "node",
+    // Stays on node22 while the rest of the repo runs Node 26: Yandex Cloud
+    // Functions offers no newer Node runtime than `nodejs22` (2026-11).
     target: "node22",
     format: "cjs",
     outfile: `${dist}/index.js`,

@@ -61,6 +61,13 @@ dashboard is the other way out.
 
 ## Deploy
 
+**Node version.** Both Vercel projects (`ludvik4`, `ludvik4-telegram-relay`)
+run Node 26: project setting "Node.js Version" = `26.x` (set 2026-11-22), and
+the relay bundle pins `engines.node: "26.x"`. The root `package.json` keeps a
+`>=22` floor for Timeweb (see `production-ru-timeweb.md`), which Vercel
+resolves to its newest version, 26. Vercel CLI older than 65 warns that `26.x`
+is invalid; the remote build uses a current CLI and accepts it.
+
 Normal path — merge/push to `main`; Vercel builds and aliases `ludvik4.dev`.
 
 Manual rebuild of the current production commit (e.g. after an env change):

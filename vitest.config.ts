@@ -48,6 +48,10 @@ export default defineConfig({
           environment: "jsdom",
           include: ["src/**/*.test.tsx"],
           setupFiles: ["./vitest.setup.ts"],
+          // Node 25+ ships its own `localStorage` global, which yields
+          // undefined without `--localstorage-file` and shadows jsdom's, so
+          // tests calling `localStorage.clear()` crash. Switch Node's off.
+          execArgv: ["--no-experimental-webstorage"],
         },
         resolve: { alias },
       },
