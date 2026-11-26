@@ -6,6 +6,17 @@ writing detail here.
 
 ## Now
 
+**[MONITOR PARTIAL 2026-11-23 · ludvik4.dev] GSC overview improved to 51
+indexed / 30 excluded, but the weekly comparison is blocked.** The authenticated
+property briefly rendered those totals (vs 50 / 31 on 16 Nov), then the Chrome
+profile repeatedly quit and browser control timed out before performance,
+exclusion-detail, sitemap-detected and P1 reports loaded. Public checks pass:
+root sitemap 58 URLs (up from 54 after the EN/ES gallery release), Gridfin 8;
+all eight canonical P1 URLs remain 200/indexable/self-canonical/in sitemap;
+legacy blog 404s remain separate. Next: restore a stable authenticated browser
+session and rerun the full comparison; do not treat 16 Nov query metrics as
+current. Full status: `docs/seo/seo-handoff.md`. No mutation, commit or push.
+
 **[DONE 2026-11-20 · ludvik4.dev, branch
 `feat/es-works-gallery`, merged to `main`] Spanish works gallery.** `/es/work` and
 `/es/work/<slug>` now use the same screen gallery as `/work` with Spanish

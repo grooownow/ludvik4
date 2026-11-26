@@ -1,5 +1,63 @@
 # SEO handoff — Ludvik4 International
 
+## Weekly search monitor — 2026-11-23
+
+### Verdict
+
+The production site remains technically indexable and the current sitemap is
+healthy, but the authenticated weekly GSC comparison could not be completed.
+GSC briefly rendered the `https://ludvik4.dev/` overview and showed 51 indexed
+and 30 excluded URLs, an improvement of one URL in each direction from the
+2026-11-16 report (50 / 31). Before the performance and detailed indexing
+reports loaded, the connected Chrome profile repeatedly quit; the subsequent
+browser-control attempt timed out. Therefore clicks, impressions, CTR,
+position, query/page changes, detailed exclusion reasons, detected sitemap
+counts, and fresh P1 states are not verified for this run. The last fully
+verified performance comparison remains the 2026-11-16 section below.
+
+### Verified public state
+
+- `/sitemap.xml` is valid and now contains 58 URLs, up from 54 after the
+  English/Spanish work-gallery release. `/gridfin/sitemap.xml` still contains
+  8 URLs. GSC's detected counts and processing dates were not refreshed.
+- Robots and all service files return 200. The root sitemap parses, and the
+  service-file audit reports no issue.
+- All eight monitored canonical P1 URLs return 200, remain `index, follow`,
+  have self-canonicals, internal discovery links, and sitemap entries. Their
+  GSC status is not refreshed; the last verified state is the 2026-11-16 table.
+- The old blog URLs `/blog/cursor-rules`,
+  `/blog/spec-driven-development`, `/blog/agents-ready-project`, and
+  `/blog/agents-md-primer` still return 404. They remain separate from the
+  current commercial pages. `/blog/spec-driven-development-vs-vibe-coding`
+  still returns 200.
+- The shorthand routes `/services/automations` and `/services/mvp` still
+  return 404; canonical P1 routes are `/services/workflow-automation` and
+  `/services/mvp-development`.
+- Auxiliary web-search `site:`/exact-title checks returned no result for the
+  tested home, workflow-automation, and guide titles. The real Google results
+  interface could not be reached after Chrome quit, so this is not evidence of
+  absence and does not replace GSC.
+
+### Diagnosis and actions
+
+There is no new repo-side crawlability defect to fix. The sitemap increase is
+expected from the shipped gallery routes, and the P1 technical preflight is
+unchanged. No code or production mutation is justified from the partial
+console data.
+
+- **P0:** Restore one stable authenticated Chrome/CUA session and rerun the
+  seven-day comparison, submitted/all-known indexing views, sitemap report,
+  and the eight P1 inspections. Do not infer query or landing-page movement
+  from last week's data.
+- **P1:** If the prior four P1 exclusions remain, inspect/request indexing for
+  workflow automation and the three guide details, then execute the content,
+  internal-link, and truthful-`lastModified` improvement described below.
+- **P2:** Add redirects for the two shorthand service URLs only if Search
+  Console, logs, or backlinks show real demand.
+
+No console change, indexing request, site-code change, commit, or push was
+performed. This partial run is not marked as a completed monitoring stage.
+
 ## Weekly search monitor — 2026-11-16
 
 ### Verdict
