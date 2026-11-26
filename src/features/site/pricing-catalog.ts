@@ -26,7 +26,7 @@ export type PricingCopy = {
   order: string;
   everywhereLabel: string;
   detailLink: string;
-  closing: { eyebrow: string; title: string; cta: string };
+  closing: { title: string; lead: string; cta: string };
 };
 
 /** What the shared services page renders for one market. */
@@ -79,8 +79,8 @@ export const ruPricingCatalog: PricingCatalog = {
     everywhereLabel: "Во всех пакетах:",
     detailLink: "Подробнее об услуге →",
     closing: {
-      eyebrow: "Не нашли свою задачу?",
-      title: "Расскажите идею — оценим.",
+      title: "Не нашли свою задачу?",
+      lead: "Расскажите идею — оценим.",
       cta: "Обсудить проект",
     },
   },

@@ -103,8 +103,8 @@ describe("exhibition home content", () => {
     expect(home.work.title).toEqual(["Work you can", "inspect."]);
     expect(home.about.title).toEqual(["One person,", "end to end."]);
     expect(home.closing).toEqual({
-      eyebrow: "We build what you need",
       title: "Have something in mind?",
+      lead: "We build what you need",
       cta: "Discuss a project",
     });
   });

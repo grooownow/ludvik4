@@ -92,7 +92,6 @@ export const esContent: MarketContent = {
       },
     },
     collection: {
-      eyebrow: "Qué hacemos",
       title: ["Si vive en un navegador,", "lo construimos."],
       halls: [
         {
@@ -134,7 +133,6 @@ export const esContent: MarketContent = {
       ],
     },
     steps: {
-      eyebrow: "Cómo trabajamos",
       title: ["Tres pasos,", "sin rodeos."],
       items: [
         {
@@ -155,7 +153,6 @@ export const esContent: MarketContent = {
       ],
     },
     work: {
-      eyebrow: "Proyectos seleccionados",
       title: ["Proyectos", "a la vista."],
     },
     about: {
@@ -170,7 +167,7 @@ export const esContent: MarketContent = {
       linkLabel: "Más sobre mí",
     },
     closing: {
-      eyebrow: "Hacemos lo que necesitas",
+      lead: "Hacemos lo que necesitas",
       title: "¿Tienes algo en mente?",
       cta: "Hablemos de tu proyecto",
     },

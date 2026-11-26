@@ -759,8 +759,8 @@ export const ruPricingCopy: PricingLocaleCopy = {
     everywhereLabel: "Во всех пакетах:",
     detailLink: "Подробнее об услуге →",
     closing: {
-      eyebrow: "Не нашли свою задачу?",
-      title: "Расскажите идею — оценим.",
+      title: "Не нашли свою задачу?",
+      lead: "Расскажите идею — оценим.",
       cta: "Обсудить проект",
     },
   },

@@ -71,7 +71,7 @@ export function SiteHeader({
   // ludvik4.dev's menu (four links, WhatsApp, language switch) is too wide
   // for a true-centre tagline between lg and 2xl: there the tagline takes
   // the spare width instead and centres in the gap, clear of the menu.
-  const gapCentre = Boolean(locale && content.nav.tagline);
+  const gapCentre = Boolean(stage && locale && content.nav.tagline);
 
   // Text-only menu (docs/specs/immersive-home.md): the wordmark is the one
   // bright word, the links share one muted colour, Contact is pink.
@@ -84,9 +84,11 @@ export function SiteHeader({
           : "border-pink-soft bg-background/90 sticky top-0 border-b backdrop-blur",
       )}
     >
-      {/* Three parts: the wordmark and the menu share the spare width
-          equally (flex-1 each), so the tagline between them stays on the
-          true centre whatever their own widths. */}
+      {/* Three parts. On the stage the wordmark and the menu share the
+          spare width equally (flex-1 each), so the tagline between them
+          stays on the true centre whatever their own widths. Inner pages
+          set the tagline beside the wordmark, on the left (owner,
+          2026-11-26), and the menu takes the rest. */}
       <div
         className={cn(
           "flex items-center justify-between gap-3",
@@ -96,7 +98,8 @@ export function SiteHeader({
         <HomeLink
           href={homeHref}
           className={cn(
-            "text-foreground flex-1 font-semibold tracking-tight",
+            "text-foreground font-semibold tracking-tight",
+            stage ? "flex-1" : "shrink-0",
             gapCentre && "lg:max-2xl:flex-none",
             stage ? "text-[15px]" : "font-mono text-sm",
           )}
@@ -108,19 +111,24 @@ export function SiteHeader({
           Ludvik4
         </HomeLink>
         {/* Thin, widely tracked capitals in the muted ink: it names the
-            category without competing with the wordmark. The left padding
+            category without competing with the wordmark. 65% ink and 11px
+            keep it at AA contrast (4.9:1 on the stage pink) and legible on
+            phones (UI audit, 2026-11-26). On the stage the left padding
             equals the tracking so the trailing letter gap does not push the
             line off centre. */}
         {content.nav.tagline ? (
           <p
             className={cn(
-              "text-foreground/45 shrink-0 pl-[0.3em] text-center text-[10px] font-light tracking-[0.3em] whitespace-nowrap uppercase",
+              "text-foreground/65 shrink-0 text-[11px] font-light tracking-[0.3em] whitespace-nowrap uppercase",
               gapCentre && "lg:max-2xl:flex-1",
+              // Phones tighten its tracking so the burger stays on screen
+              // (and drop it under 375px, where even that does not fit).
               // The stage sets it larger from tablets up; inner pages keep
-              // the compact one inside their narrower container.
+              // the compact one, left, a small step from the wordmark, and
+              // drop it on phones, where it would push the menu off screen.
               stage
-                ? "sm:text-[16px] xl:pl-[0.4em] xl:tracking-[0.4em]"
-                : "sm:pl-[0.22em] sm:text-[11px] sm:tracking-[0.22em] lg:text-[12px]",
+                ? "text-center max-[374px]:hidden max-sm:tracking-[0.1em] sm:pl-[0.3em] sm:text-[16px] xl:pl-[0.4em] xl:tracking-[0.4em]"
+                : "ml-3 text-left tracking-[0.22em] max-sm:hidden lg:text-[12px]",
             )}
           >
             {content.nav.tagline}

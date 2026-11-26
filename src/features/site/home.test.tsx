@@ -66,6 +66,27 @@ describe("Home (EN)", () => {
     );
   });
 
+  // UI audit (owner, 2026-11-26): the formulaic section furniture goes —
+  // a pink tail on the first title only, one mono caption (About), small
+  // step numbers instead of decorative numerals.
+  it.each(["ru", "en"] as const)(
+    "%s keeps one pink title, one caption and small step numbers",
+    (market) => {
+      const { container } = renderHome(market);
+      const accents = [...container.querySelectorAll("h2 .text-primary")];
+      expect(accents).toHaveLength(1);
+      expect(accents[0]!.closest("#collection")).not.toBeNull();
+      const captions = container.querySelectorAll("p.font-mono.uppercase");
+      expect([...captions].every((caption) => caption.closest("#about"))).toBe(
+        true,
+      );
+      for (const n of container.querySelectorAll("#how-it-works li > span")) {
+        expect(n).toHaveClass("text-sm");
+        expect(n).not.toHaveClass("text-6xl");
+      }
+    },
+  );
+
   it("keeps the English section titles at full size", () => {
     const { container } = renderHome("en");
     for (const id of ["collection", "how-it-works", "work"]) {
@@ -205,8 +226,7 @@ describe("Home (RU)", () => {
     expect(container.textContent).not.toMatch(
       /Экспонат|экспонат|Зал \d|Коллекция/,
     );
-    const collection = container.querySelector("#collection")!;
-    expect(collection).toHaveTextContent("Что мы делаем");
+    // The closing promise is a plain line under its title now, not a label.
     expect(container).toHaveTextContent("Сделаем то, что нужно вам");
   });
 
@@ -291,13 +311,13 @@ describe("Home section order", () => {
         : 1,
     );
 
-  it("RU: services, then the work, then the three steps", () => {
-    const { container } = renderHome("ru");
-    expect(order(container)).toEqual(["collection", "work", "how-it-works"]);
-  });
-
-  it("EN keeps the three steps before the work", () => {
-    const { container } = renderHome("en");
-    expect(order(container)).toEqual(["collection", "how-it-works", "work"]);
-  });
+  // Every version: services, then the work, then the three steps
+  // (owner: ludvik4.ru 2026-11-12, ludvik4.dev too 2026-11-26).
+  it.each(["ru", "en"] as const)(
+    "%s: services, then the work, then the three steps",
+    (market) => {
+      const { container } = renderHome(market);
+      expect(order(container)).toEqual(["collection", "work", "how-it-works"]);
+    },
+  );
 });

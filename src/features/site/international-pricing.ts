@@ -832,8 +832,8 @@ const EN_PRICING_COPY: PricingCopy = {
   everywhereLabel: "In every package:",
   detailLink: "More about this service →",
   closing: {
-    eyebrow: "Don't see what you need?",
-    title: "Tell us the idea. We'll price it.",
+    title: "Don't see what you need?",
+    lead: "Tell us the idea. We'll price it.",
     cta: "Discuss a project",
   },
 };

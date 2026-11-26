@@ -758,8 +758,8 @@ export const esPricingCopy: PricingLocaleCopy = {
     everywhereLabel: "En todos los paquetes:",
     detailLink: "Más sobre este servicio →",
     closing: {
-      eyebrow: "¿No encuentras lo que buscas?",
-      title: "Cuéntanos la idea. Te damos precio.",
+      title: "¿No encuentras lo que buscas?",
+      lead: "Cuéntanos la idea. Te damos precio.",
       cta: "Hablemos de tu proyecto",
     },
   },

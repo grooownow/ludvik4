@@ -31,14 +31,19 @@ function Eyebrow({
   );
 }
 
-/** Two-part heading on one line: the second half is the brand-pink accent. */
+/** Two-part heading on one line. Only the page's first section title turns
+ *  its second half brand pink (`accent`); a pink tail on every heading read
+ *  as a formula (UI audit, owner 2026-11-26). The halves stay separate spans
+ *  so the narrow and phone wrapping rules below still apply. */
 function Title({
   parts,
+  accent = false,
   narrow = false,
   long = false,
   twoLines = false,
 }: {
   parts: [string, string];
+  accent?: boolean;
   /** In a half-width column: a step smaller. It may wrap there (the RU
    *  About title would otherwise squeeze the portrait beside it). */
   narrow?: boolean;
@@ -68,7 +73,7 @@ function Title({
           конца." moves to its own line rather than leaving "от" behind). */}
       <span
         className={cn(
-          "text-primary",
+          accent && "text-primary",
           narrow && "block sm:inline-block",
           twoLines && "max-sm:block",
         )}
@@ -106,8 +111,12 @@ export function HomeCollection({
 }) {
   return (
     <HallsStage>
-      <Eyebrow>{copy.eyebrow}</Eyebrow>
-      <Title parts={copy.title} long={lang !== "en"} twoLines={lang === "en"} />
+      <Title
+        parts={copy.title}
+        accent
+        long={lang !== "en"}
+        twoLines={lang === "en"}
+      />
       <ul className="halls-grid mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {copy.halls.map((hall, i) => (
           <HallCard
@@ -132,19 +141,20 @@ export function HomeSteps({
 }) {
   return (
     <Band id="how-it-works">
-      <Eyebrow>{copy.eyebrow}</Eyebrow>
       <Title parts={copy.title} long={lang !== "en"} />
+      {/* Small step numbers on the shared rule: the order matters, the
+          numerals are not decoration (owner rejected big numerals, 2026-11). */}
       <ol className="relative mt-14 grid gap-10 sm:grid-cols-3">
         <span
           aria-hidden="true"
-          className="bg-pink-soft absolute inset-x-0 top-[2.1rem] hidden h-px sm:block"
+          className="bg-pink-soft absolute inset-x-0 top-[0.5rem] hidden h-px sm:block"
         />
         {copy.items.map((step) => (
           <li key={step.n} className="relative">
-            <span className="text-primary bg-background relative inline-block pr-4 text-6xl leading-none font-semibold tracking-tighter">
+            <span className="text-primary bg-background relative inline-block pr-3 font-mono text-sm leading-none font-semibold">
               {step.n}
             </span>
-            <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
+            <h3 className="mt-4 text-xl font-semibold">{step.title}</h3>
             <p className="text-stage-muted mt-2 text-sm leading-relaxed">
               {step.body}
             </p>
@@ -178,7 +188,6 @@ export function HomeGallery({
   const featureFirst = exhibits.length % 2 === 1;
   return (
     <Band id="work" className="bg-[#fff8fb]">
-      <Eyebrow>{copy.eyebrow}</Eyebrow>
       <Title parts={copy.title} long={lang !== "en"} />
       {/* Skipped until near the screen: the previews' lazy images are then
           not fetched during the first paint (the RU home puts the work right
@@ -300,7 +309,7 @@ export function HomeAbout({
             <p
               key={paragraph}
               className={cn(
-                "text-stage-muted max-w-xl text-sm leading-relaxed",
+                "text-stage-muted max-w-lg text-sm leading-relaxed text-pretty",
                 i === 0 ? "mt-6" : "mt-4",
               )}
             >
@@ -330,13 +339,11 @@ export function HomeClosing({
   return (
     <section className="bg-intro text-intro-foreground">
       <div className="mx-auto max-w-6xl px-6 py-48 text-center sm:py-16">
-        <p className="font-mono text-xs tracking-[0.14em] text-white/50 uppercase">
-          {copy.eyebrow}
-        </p>
-        <h2 className="mt-8 text-4xl font-semibold tracking-tight text-balance sm:mt-14 sm:text-6xl">
+        <h2 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
           {copy.title}
         </h2>
-        <Button asChild size="lg" className="mt-12 rounded-full px-8 sm:mt-16">
+        <p className="mt-5 text-base text-white/60 sm:text-lg">{copy.lead}</p>
+        <Button asChild size="lg" className="mt-12 rounded-full px-8 sm:mt-14">
           <OrderCta placement="closing" contactHref={contactHref}>
             {copy.cta}
           </OrderCta>

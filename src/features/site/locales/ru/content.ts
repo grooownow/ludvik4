@@ -81,7 +81,6 @@ export const ruContent: MarketContent = {
       },
     },
     collection: {
-      eyebrow: "Что мы делаем",
       title: ["Всё, что работает в браузере, —", "сделаем."],
       halls: [
         {
@@ -123,7 +122,6 @@ export const ruContent: MarketContent = {
       ],
     },
     steps: {
-      eyebrow: "Как это работает",
       title: ["Три шага,", "всё прозрачно."],
       items: [
         {
@@ -144,7 +142,6 @@ export const ruContent: MarketContent = {
       ],
     },
     work: {
-      eyebrow: "Избранные работы",
       title: ["Работы, которые", "можно посмотреть вживую."],
     },
     about: {
@@ -159,7 +156,7 @@ export const ruContent: MarketContent = {
       linkLabel: "Подробнее обо мне",
     },
     closing: {
-      eyebrow: "Сделаем то, что нужно вам",
+      lead: "Сделаем то, что нужно вам",
       title: "Есть идея?",
       cta: "Обсудить проект",
     },

@@ -57,7 +57,6 @@ export type HomeContent = {
     };
   };
   collection: {
-    eyebrow: string;
     title: [string, string];
     halls: {
       name: string;
@@ -70,8 +69,8 @@ export type HomeContent = {
       href?: string;
     }[];
   };
-  steps: { eyebrow: string; title: [string, string]; items: Step[] };
-  work: { eyebrow: string; title: [string, string] };
+  steps: { title: [string, string]; items: Step[] };
+  work: { title: [string, string] };
   about: {
     eyebrow: string;
     title: [string, string];
@@ -81,7 +80,8 @@ export type HomeContent = {
     photoAlt: string;
     linkLabel: string;
   };
-  closing: { eyebrow: string; title: string; cta: string };
+  /** `lead`: one plain line under the title. */
+  closing: { title: string; lead: string; cta: string };
   /** Footer, left: "© Ludvik4 · <current year> · <reach>". */
   footerReach: string;
 };
@@ -407,7 +407,6 @@ const ru: MarketContent = {
       cta: { label: "Хочу такую анимацию" },
     },
     collection: {
-      eyebrow: "Что мы делаем",
       title: ["Всё, что работает в браузере, —", "сделаем."],
       halls: [
         {
@@ -449,7 +448,6 @@ const ru: MarketContent = {
       ],
     },
     steps: {
-      eyebrow: "Как это работает",
       title: ["Три шага,", "всё прозрачно."],
       items: [
         {
@@ -470,7 +468,6 @@ const ru: MarketContent = {
       ],
     },
     work: {
-      eyebrow: "Избранные работы",
       title: ["Работы, которые", "можно посмотреть вживую."],
     },
     about: {
@@ -485,7 +482,7 @@ const ru: MarketContent = {
       linkLabel: "Подробнее о студии",
     },
     closing: {
-      eyebrow: "Сделаем то, что нужно вам",
+      lead: "Сделаем то, что нужно вам",
       title: "Есть идея?",
       cta: "Обсудить проект",
     },
@@ -715,7 +712,6 @@ const en: MarketContent = {
       },
     },
     collection: {
-      eyebrow: "What we build",
       title: ["If it lives in a browser,", "we can build it."],
       halls: [
         {
@@ -757,7 +753,6 @@ const en: MarketContent = {
       ],
     },
     steps: {
-      eyebrow: "How it works",
       title: ["Three steps,", "no fog."],
       items: [
         {
@@ -778,7 +773,6 @@ const en: MarketContent = {
       ],
     },
     work: {
-      eyebrow: "Selected work",
       title: ["Work you can", "inspect."],
     },
     about: {
@@ -793,7 +787,7 @@ const en: MarketContent = {
       linkLabel: "More about me",
     },
     closing: {
-      eyebrow: "We build what you need",
+      lead: "We build what you need",
       title: "Have something in mind?",
       cta: "Discuss a project",
     },

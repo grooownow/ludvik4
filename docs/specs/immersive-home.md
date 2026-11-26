@@ -375,6 +375,31 @@ their original wording as history:
 - The closing eyebrow "Your exhibit next?" becomes "We build what you need" /
   «Сделаем то, что нужно вам».
 
+## Change — UI audit fixes (owner, 2026-11-26)
+
+An independent "AI-slop" audit of ludvik4.dev flagged formulaic section
+furniture and contrast misses. On every language (ludvik4.ru, ludvik4.dev
+EN/ES/RU):
+
+- Only the first section title (the collection) keeps its pink tail; the
+  other titles are one colour.
+- The mono caps eyebrows go from the collection, steps and work sections;
+  only About keeps one. The closing promise («Сделаем то, что нужно вам")
+  becomes a plain line under its title (`closing.lead`).
+- Step numbers are small mono labels on the shared rule, not big numerals.
+- Section order on every version: stage → services → work → three steps →
+  About → closing (ludvik4.dev used to show the steps before the work).
+- Inner pages' white header sets the tagline on the left, beside the
+  wordmark; the stage header keeps it centred.
+- The header tagline is 65% ink and at least 11px; the mascot's order link
+  is 11px on phones; About paragraphs are capped at `max-w-lg` (~65–70
+  characters a line) with `text-pretty`.
+
+Declined from the audit: a deeper pink for text and buttons (tried as
+`#d42a8c`; the owner prefers the original `#ff4fb6`), a new display typeface (Geist is the spec's choice
+above), an unequal services grid, and a visible headline on the first screen
+(the stage is deliberately headline-free).
+
 ## Status
 
 `shipped` — merged into `main` and released to ludvik4.dev and ludvik4.ru on

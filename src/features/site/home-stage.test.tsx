@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getMarketContent } from "./content";
 import { HomeStage } from "./home-stage";
 import { getLocaleBundle } from "./locale-content";
+import { SiteHeader } from "./site-chrome";
 
 describe("HomeStage", () => {
   // ludvik4.dev names its category in the header, as ludvik4.ru does, in
@@ -17,6 +18,24 @@ describe("HomeStage", () => {
     // The four-link menu leaves no room for a true centre below 2xl, so the
     // tagline centres in the gap there instead of hugging the menu.
     expect(line).toHaveClass("lg:max-2xl:flex-1");
+    // Phones: tighter tracking keeps the burger on screen; under 375px the
+    // tagline goes (measured: the RU header overflowed by up to 56px).
+    expect(line).toHaveClass("max-sm:tracking-[0.1em]", "max-[374px]:hidden");
+  });
+
+  // Inner pages' white header: the tagline sits left, beside the wordmark,
+  // not centred (owner, 2026-11-26).
+  it("sets the inner-page tagline beside the wordmark", () => {
+    render(<SiteHeader content={getLocaleBundle("ru").content} />);
+    const banner = screen.getByRole("banner");
+    const wordmark = within(banner).getByRole("link", { name: /Ludvik4/ });
+    const line = within(banner).getByText("Диджитал-агентство");
+    expect(wordmark.nextElementSibling).toBe(line);
+    expect(wordmark).not.toHaveClass("flex-1");
+    expect(line).toHaveClass("text-left");
+    expect(line).not.toHaveClass("text-center");
+    // No room beside the burger on phones: the tagline is dropped there.
+    expect(line).toHaveClass("max-sm:hidden");
   });
 
   it("carries the page H1 for search and screen readers", () => {
