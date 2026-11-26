@@ -2,8 +2,23 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { getMarketContent } from "./content";
 import { HomeStage } from "./home-stage";
+import { getLocaleBundle } from "./locale-content";
 
 describe("HomeStage", () => {
+  // ludvik4.dev names its category in the header, as ludvik4.ru does, in
+  // the page's language (owner, 2026-11-26: "digital agency", not "studio").
+  it.each([
+    ["en", "Digital agency"],
+    ["es", "Agencia digital"],
+    ["ru", "Диджитал-агентство"],
+  ] as const)("shows the %s header tagline", (locale, tagline) => {
+    render(<HomeStage content={getLocaleBundle(locale).content} />);
+    const line = within(screen.getByRole("banner")).getByText(tagline);
+    // The four-link menu leaves no room for a true centre below 2xl, so the
+    // tagline centres in the gap there instead of hugging the menu.
+    expect(line).toHaveClass("lg:max-2xl:flex-1");
+  });
+
   it("carries the page H1 for search and screen readers", () => {
     const content = getMarketContent("en");
     render(<HomeStage content={content} />);

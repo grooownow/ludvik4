@@ -531,6 +531,7 @@ const en: MarketContent = {
     "Ludvik4",
   ],
   nav: {
+    tagline: "Digital agency",
     cta: "Contact",
     links: [
       { href: "/#work", label: "Work" },

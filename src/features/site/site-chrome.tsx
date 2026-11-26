@@ -68,6 +68,10 @@ export function SiteHeader({
   const homeHref = localizeHref(locale ?? "en", "/");
   const contact = contactHref ?? localizeHref(locale ?? "en", "/contact");
   const stage = variant === "stage";
+  // ludvik4.dev's menu (four links, WhatsApp, language switch) is too wide
+  // for a true-centre tagline between lg and 2xl: there the tagline takes
+  // the spare width instead and centres in the gap, clear of the menu.
+  const gapCentre = Boolean(locale && content.nav.tagline);
 
   // Text-only menu (docs/specs/immersive-home.md): the wordmark is the one
   // bright word, the links share one muted colour, Contact is pink.
@@ -93,6 +97,7 @@ export function SiteHeader({
           href={homeHref}
           className={cn(
             "text-foreground flex-1 font-semibold tracking-tight",
+            gapCentre && "lg:max-2xl:flex-none",
             stage ? "text-[15px]" : "font-mono text-sm",
           )}
           aria-label={
@@ -110,6 +115,7 @@ export function SiteHeader({
           <p
             className={cn(
               "text-foreground/45 shrink-0 pl-[0.3em] text-center text-[10px] font-light tracking-[0.3em] whitespace-nowrap uppercase",
+              gapCentre && "lg:max-2xl:flex-1",
               // The stage sets it larger from tablets up; inner pages keep
               // the compact one inside their narrower container.
               stage
@@ -123,6 +129,7 @@ export function SiteHeader({
         <div
           className={cn(
             "flex flex-1 justify-end",
+            gapCentre && "lg:max-2xl:flex-none",
             // ludvik4.dev: room for the language switch beside the menu.
             locale && "items-center gap-1 lg:gap-4",
           )}

@@ -35,6 +35,7 @@ export const esContent: MarketContent = {
     "Ludvik4",
   ],
   nav: {
+    tagline: "Agencia digital",
     cta: "Contacto",
     links: [
       { href: "/#work", label: "Proyectos" },

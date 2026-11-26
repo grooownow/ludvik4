@@ -24,6 +24,7 @@ export const ruContent: MarketContent = {
     "Ludvik4",
   ],
   nav: {
+    tagline: "Диджитал-агентство",
     cta: "Контакты",
     links: [
       { href: "/#work", label: "Работы" },
