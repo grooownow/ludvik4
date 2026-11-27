@@ -4,6 +4,7 @@ import {
   canonicalPath,
   getMarketContent,
   PricingPageView,
+  SHARE_IMAGES,
 } from "@/features/site";
 import { env } from "@/lib/env";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "Лендинги, сайты, веб-приложения, анимации и автоматизации: что входит в каждый пакет, сроки и фиксированные цены.",
   alternates: { canonical: path },
-  openGraph: { url: path, images: ["/og-image-ru.png"] },
+  openGraph: { url: path, images: [SHARE_IMAGES.ru] },
 };
 
 export default function PricingRoute() {

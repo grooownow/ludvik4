@@ -39,8 +39,9 @@ export const policy: TracePolicy = {
     // Blog articles, read at build time by src/features/blog/articles.ts and
     // pulled in explicitly via outputFileTracingIncludes in next.config.ts.
     /^src\/content\/blog\/(?:en\/)?[^/]+\.mdx$/,
-    // Read by src/app/opengraph-image.tsx through a literal path.
-    /^public\/hero-product-illustration\.png$/,
+    // Link-preview artwork, read by src/app/opengraph-image.tsx through
+    // literal paths (one per market).
+    /^public\/social\/ludvik4-(?:en|ru)-link-1200x630\.png$/,
   ],
   forbiddenFiles: [
     {

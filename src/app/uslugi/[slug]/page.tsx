@@ -9,6 +9,7 @@ import {
   pricingServices,
   ServicePageView,
   servicePages,
+  SHARE_IMAGES,
 } from "@/features/site";
 import { env } from "@/lib/env";
 
@@ -51,7 +52,7 @@ export async function generateMetadata({
       title: page.title,
       description: page.description,
       url: path,
-      images: ["/og-image-ru.png"],
+      images: [SHARE_IMAGES.ru],
     },
   };
 }

@@ -20,7 +20,7 @@ describe("findTraceViolations", () => {
       ["node_modules/next/dist/server/next.js", 4 * MB],
       ["src/content/blog/cursor-rules.mdx", 20_000],
       ["src/content/blog/en/cursor-rules-best-practices.mdx", 20_000],
-      ["public/hero-product-illustration.png", 2 * MB],
+      ["public/social/ludvik4-en-link-1200x630.png", 2 * MB],
     ]);
     expect(findTraceViolations([lean])).toEqual([]);
   });

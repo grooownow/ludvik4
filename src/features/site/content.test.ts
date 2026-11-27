@@ -133,14 +133,14 @@ describe("buildSiteMetadata", () => {
     expect(meta.openGraph?.locale).toBe("ru_RU");
     expect(meta.openGraph?.images).toMatchObject([
       {
-        url: "/og-image-ru.png",
+        url: "/social/ludvik4-ru-link-1200x630.png",
         width: 1200,
         height: 630,
         type: "image/png",
       },
     ]);
     expect(meta.twitter?.images).toMatchObject([
-      { url: "/og-image-ru.png", width: 1200, height: 630 },
+      { url: "/social/ludvik4-ru-link-1200x630.png", width: 1200, height: 630 },
     ]);
     expect(meta.keywords).not.toContain("команда разработчиков");
   });
@@ -167,7 +167,7 @@ describe("buildHomeJsonLd", () => {
     const jsonLd = buildHomeJsonLd(getMarketContent("ru"), RU_BASE);
     const raw = JSON.stringify(jsonLd);
     expect(raw).not.toMatch(TEAM_CLAIM);
-    expect(raw).toContain(`${RU_BASE}/og-image-ru.png`);
+    expect(raw).toContain(`${RU_BASE}/social/ludvik4-ru-link-1200x630.png`);
 
     const service = jsonLd["@graph"].find(
       (n) => n["@type"] === "ProfessionalService",

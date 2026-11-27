@@ -13,7 +13,7 @@ describe("locale SEO", () => {
   it("uses the Spanish campaign artwork in home link previews", () => {
     const home = localeHomeMetadata("es");
     const image = {
-      url: "/social/ludvik4-facebook-es-v1.png",
+      url: "/social/ludvik4-es-link-1200x630.png",
       width: 1200,
       height: 630,
       type: "image/png",
@@ -33,7 +33,7 @@ describe("locale SEO", () => {
   it("uses the Russian campaign artwork in home link previews", () => {
     const home = localeHomeMetadata("ru");
     const image = {
-      url: "/social/ludvik4-facebook-ru-v1.png",
+      url: "/social/ludvik4-ru-link-1200x630.png",
       width: 1200,
       height: 630,
       type: "image/png",

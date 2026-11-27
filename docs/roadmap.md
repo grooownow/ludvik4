@@ -6,6 +6,36 @@ writing detail here.
 
 ## Now
 
+**[DONE 2026-11-27 · all sites] Social artwork replaced with the L4 set.**
+The approved light concept (01) now drives every link preview: ludvik4.ru
+(home, `/cases`, `/uslugi/*`, Organization logo), ludvik4.dev (root
+`opengraph-image`, now serving the static EN PNG instead of generated JSX) and
+the `/es` and `/ru` homes. All paths live in
+`src/features/site/share-images.ts`; the 1200 × 630 previews and the matching
+square, feed (4:5) and story (9:16) post formats for RU, EN and ES sit in
+`public/social/`. Removed: `og-image-ru.png`, `ludvik4-facebook-{es,ru}-v1.png`,
+`hero-product-illustration.png`. A unit test asserts each file exists, its PNG
+size, and the link previews stay under 300 KB (WhatsApp); another serves the
+root route and compares bytes. Both builds pass, including function traces,
+and `<head>` was checked on both production builds. Known gap (pre-existing):
+ludvik4.dev subpages that set their own `openGraph` (`/services`, `/about`,
+`/es/*`…) emit no `og:image`, because Next replaces the whole object.
+**User action after deploy:** refresh the cached previews in the Facebook
+Sharing Debugger and Telegram's @WebpageBot.
+
+**[DESIGN REVIEW · Ludvik4 social sharing]** Four L4 banner directions at
+1200 × 630 in `design.pen`, plus a fifth concept alongside them: a tear-off brief
+with a QR code for a prefilled Telegram draft. The QR was decoded from the
+rendered stub. Round 03 adds a patchbay banner: choose two numbered services
+and send the pair. The local `tmp-review/ludvik4-patchbay.html` prototype routes
+selected pairs into Telegram draft URLs; selection, replacement, and reset were
+verified in Chromium at desktop and mobile widths. The user selected the light
+concept (01). The master and all four formats use larger service text and a
+lighter headline. The CTA matches the cookie button’s `#FF4FB6`. Verified PNG
+exports (link, square, feed, story) are in `tmp-review/ludvik4-social.zip`.
+The same four formats are available in English and Spanish on the canvas and
+as `tmp-review/ludvik4-social-en.zip` and `tmp-review/ludvik4-social-es.zip`.
+
 **[MONITOR PARTIAL 2026-11-23 · ludvik4.dev] GSC overview improved to 51
 indexed / 30 excluded, but the weekly comparison is blocked.** The authenticated
 property briefly rendered those totals (vs 50 / 31 on 16 Nov), then the Chrome

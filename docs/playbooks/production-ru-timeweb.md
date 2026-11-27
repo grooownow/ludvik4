@@ -129,8 +129,8 @@ GitHub `main` resumes the normal automated flow.
 
 ```bash
 curl -fsSL https://ludvik4.ru |
-  grep -o 'https://ludvik4.ru/og-image-ru.png'
-curl -fsSI https://ludvik4.ru/og-image-ru.png |
+  grep -o 'https://ludvik4.ru/social/ludvik4-ru-link-1200x630.png'
+curl -fsSI https://ludvik4.ru/social/ludvik4-ru-link-1200x630.png |
   grep -i '^content-type: image/png'
 curl -fsSL https://ludvik4.ru/sitemap.xml |
   grep 'https://ludvik4.ru'

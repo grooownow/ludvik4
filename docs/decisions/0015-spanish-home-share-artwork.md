@@ -37,3 +37,9 @@ verification with `facebookexternalhit` passed: the Spanish home emits the
 expected metadata in `<head>` and serves the approved 1200 × 630 PNG byte for
 byte. Facebook Sharing Debugger requires owner login, so its cached preview
 was not refreshed or observed in this session.
+
+Superseded on 2026-11-27: the robot artwork was replaced by the L4 set. `/es`
+now uses `public/social/ludvik4-es-link-1200x630.png` through
+`SHARE_IMAGES.es` in `src/features/site/share-images.ts`. The mechanism (home
+override, Open Graph and Twitter, a new path for each artwork version) is
+unchanged.

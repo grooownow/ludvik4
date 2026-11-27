@@ -13,6 +13,8 @@ const serverOnlyPaths = [
   "src/app/dashboard",
   "src/app/signin",
   "src/app/opengraph-image.tsx",
+  // Its test imports the stashed route (Next type-checks tests during build).
+  "src/app/opengraph-image.test.ts",
   // src/app/about is no longer stashed: RU renders its own About (AboutRuView).
   "src/app/guides",
   "src/app/services",

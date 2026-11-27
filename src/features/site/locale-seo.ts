@@ -7,6 +7,7 @@ import {
   RU_LOCALE_ENABLED,
 } from "@/lib/i18n";
 import { getLocaleBundle } from "./locale-content";
+import { SHARE_IMAGES } from "./share-images";
 import type { PageMeta } from "./ui-copy";
 
 // Search surfaces of ludvik4.dev's languages
@@ -119,14 +120,8 @@ export function localeLayoutMetadata(locale: Locale): Metadata {
 /** Campaign artwork of a language's home link previews (not its subpages). */
 const HOME_SHARE_IMAGE: Partial<Record<Locale, { url: string; alt: string }>> =
   {
-    es: {
-      url: "/social/ludvik4-facebook-es-v1.png",
-      alt: "Ludvik4: webs y tiendas online, automatización, renovación web y visibilidad en Google e IA.",
-    },
-    ru: {
-      url: "/social/ludvik4-facebook-ru-v1.png",
-      alt: "Ludvik4: сайты и интернет-магазины, автоматизация, обновление сайта и видимость в Google и нейросетях.",
-    },
+    es: { url: SHARE_IMAGES.es.url, alt: SHARE_IMAGES.es.alt },
+    ru: { url: SHARE_IMAGES.ru.url, alt: SHARE_IMAGES.ru.alt },
   };
 
 /** Campaign artwork belongs to a language's home, not every translated page. */

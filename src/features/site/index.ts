@@ -5,6 +5,7 @@ import { buildSiteMetadata } from "./seo";
 // Public API of the site (marketing home) slice. `app/` reads only from here.
 
 export { MarketHome } from "./market-home";
+export { POST_IMAGES, SHARE_IMAGES } from "./share-images";
 export { MarketContact } from "./market-contact";
 export { PricingPageView } from "./pricing-page";
 export {

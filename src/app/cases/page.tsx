@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { canonicalPath, CasesIndexView } from "@/features/site";
+import { canonicalPath, CasesIndexView, SHARE_IMAGES } from "@/features/site";
 import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Работы Ludvik4",
     description: "Реальные цифровые продукты с публичным результатом.",
     url: canonicalPath(env.SITE_MARKET, "/cases"),
-    images: ["/og-image-ru.png"],
+    images: [SHARE_IMAGES.ru],
   },
 };
 

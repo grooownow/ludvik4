@@ -11,6 +11,7 @@ import {
 import { internationalPricingServices } from "./international-pricing";
 import { sitemapLocales } from "./locale-seo";
 import { pricingServices } from "./pricing-draft";
+import { SHARE_IMAGES } from "./share-images";
 
 // Per-market SEO surfaces, built from the market content object. Pure functions
 // of (content, baseUrl) so both markets are unit-testable without re-parsing env.
@@ -32,16 +33,7 @@ export function buildSiteMetadata(
   content: MarketContent,
   { baseUrl, hasBlog, verification }: SiteMetadataOptions,
 ): Metadata {
-  const ruShareImage =
-    content.market === "ru"
-      ? {
-          url: "/og-image-ru.png",
-          width: 1200,
-          height: 630,
-          type: "image/png",
-          alt: "Ludvik4 — разработка цифровых продуктов",
-        }
-      : undefined;
+  const ruShareImage = content.market === "ru" ? SHARE_IMAGES.ru : undefined;
 
   return {
     metadataBase: new URL(baseUrl),
@@ -353,7 +345,7 @@ export function buildHomeJsonLd(
       url: baseUrl,
       logo:
         content.market === "ru"
-          ? `${baseUrl}/og-image-ru.png`
+          ? `${baseUrl}${SHARE_IMAGES.ru.url}`
           : `${baseUrl}/opengraph-image`,
       description: content.description,
       sameAs: [TELEGRAM_URL],
