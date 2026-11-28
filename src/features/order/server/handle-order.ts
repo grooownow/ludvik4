@@ -5,6 +5,15 @@ import {
   type OrderRequest,
   type OrderResponse,
 } from "../order-schema";
+import {
+  formatDuration,
+  leadReasons,
+  oneLine,
+  REASON_LABELS,
+  REASONS_TO_MARK,
+  truncateIp,
+  type LeadReason,
+} from "../lead-signals";
 
 // The Yandex Cloud function behind the order form, without its I/O: the
 // captcha check, the mail and the Telegram signal come in as `deps`, so the
@@ -17,7 +26,7 @@ export type FunctionEvent = {
   headers?: Record<string, string | undefined>;
   body?: string;
   isBase64Encoded?: boolean;
-  requestContext?: { identity?: { sourceIp?: string } };
+  requestContext?: { identity?: { sourceIp?: string; userAgent?: string } };
 };
 
 export type FunctionResult = {
@@ -84,9 +93,55 @@ function orderTopic(order: OrderRequest) {
   );
 }
 
-/** The mail to the owner: every field, plain text. */
-export function orderMail(order: OrderRequest) {
-  const subject = `Заявка: ${orderTopic(order)}`;
+/** What the request itself says about the sender (not from the form). */
+export type RequestMeta = {
+  ip: string;
+  userAgent?: string;
+  language?: string;
+};
+
+const MARK = "[проверить] ";
+const NO_DATA = "нет данных";
+
+const CONTACT_INPUT_LABELS = {
+  typed: "набран с клавиатуры",
+  pasted: "вставлен",
+  autofill: "автозаполнение или программа",
+} as const;
+
+/** The «Технические данные» block at the bottom of the mail. */
+function technicalLines(
+  order: OrderRequest,
+  meta: RequestMeta,
+  reasons: LeadReason[],
+) {
+  const s = order.signals;
+  return [
+    "\n— Технические данные —",
+    `IP: ${meta.ip}`,
+    `Браузер: ${meta.userAgent || NO_DATA}`,
+    `Язык браузера: ${meta.language || NO_DATA}`,
+    `Часовой пояс: ${s?.timeZone ?? NO_DATA}`,
+    `Экран: ${s?.screen ?? NO_DATA}`,
+    `Откуда пришёл: ${s ? s.referrer || "прямой заход" : NO_DATA}`,
+    `На сайте до отправки: ${s?.onSiteMs !== undefined ? formatDuration(s.onSiteMs) : NO_DATA}`,
+    `Заполнял форму: ${formatDuration(order.elapsedMs)}`,
+    `Контакт: ${s?.contactInput ? CONTACT_INPUT_LABELS[s.contactInput] : NO_DATA}`,
+    s?.webdriver ? "Браузер управляется программой: да" : "",
+    reasons.length
+      ? `Признаки бота:\n${reasons.map((r) => `- ${REASON_LABELS[r]}`).join("\n")}`
+      : "Признаки бота: нет",
+  ];
+}
+
+/**
+ * The mail to the owner: every field, plain text, then the technical data.
+ * Two or more reasons put «[проверить]» in front of the subject.
+ */
+export function orderMail(order: OrderRequest, meta: RequestMeta) {
+  const reasons = leadReasons(order, order.signals);
+  const marked = reasons.length >= REASONS_TO_MARK;
+  const subject = `${marked ? MARK : ""}Заявка: ${orderTopic(order)}`;
   const lines = [
     order.service ? `Услуга: ${order.service}` : "Услуга: не выбрана",
     order.plan
@@ -101,8 +156,9 @@ export function orderMail(order: OrderRequest) {
     order.comment ? `\nКомментарий:\n${order.comment}` : "",
     "\nСогласие на обработку персональных данных: дано",
     `Время: ${new Date().toISOString()}`,
+    ...technicalLines(order, meta, reasons),
   ];
-  return { subject, text: lines.filter(Boolean).join("\n") };
+  return { subject, text: lines.filter(Boolean).join("\n"), reasons, marked };
 }
 
 export async function handleOrder(
@@ -155,8 +211,23 @@ export async function handleOrder(
     return reply(403, { ok: false, reason: "captcha" }, origin);
   }
 
+  const meta: RequestMeta = {
+    ip,
+    userAgent: oneLine(
+      event.requestContext?.identity?.userAgent ??
+        header(event, "user-agent") ??
+        "",
+    ).slice(0, 500),
+    language: oneLine(header(event, "accept-language") ?? "").slice(0, 200),
+  };
   const trace: string[] = [];
-  const mail = orderMail(order);
+  const mail = orderMail(order, meta);
+  // No contact, no full IP: enough to compare leads if the console logs open.
+  deps.log("order received", {
+    ip: truncateIp(ip),
+    reasons: mail.reasons,
+    marked: mail.marked,
+  });
   try {
     const smtp = await deps.sendMail(mail.subject, mail.text);
     trace.push(`mail: ${smtp ?? "sent"}`);
@@ -173,7 +244,7 @@ export async function handleOrder(
 
   try {
     await deps.notify(
-      `Новая заявка: ${orderTopic(order)}. Подробности на почте.`,
+      `${mail.marked ? MARK : ""}Новая заявка: ${orderTopic(order)}. Подробности на почте.`,
     );
     trace.push("signal: sent");
   } catch (error) {

@@ -14,7 +14,7 @@ import { SiteFooter, SiteHeader } from "./site-chrome";
 export const OPERATOR = "Пустовая Екатерина Геннадьевна";
 export const POLICY_PATH = "/politika-konfidentsialnosti";
 export const CONSENT_PATH = "/soglasie";
-const UPDATED = "28 октября 2026 г.";
+const UPDATED = "28 ноября 2026 г.";
 
 /** Who processes the data on the operator's behalf (152-ФЗ ст. 6 ч. 3, ст. 9 ч. 4). */
 const PROCESSORS = [
@@ -134,8 +134,11 @@ export function PrivacyPolicyRuView({ content }: { content: MarketContent }) {
           </li>
           <li>
             Технические данные, которые нужны для защиты формы от ботов и работы
-            сайта: IP-адрес и данные браузера. Их обрабатывают сервис Yandex
-            SmartCaptcha и хостинг сайта.
+            сайта: IP-адрес и данные браузера (язык, часовой пояс, размер
+            экрана, с какой страницы вы пришли, сколько времени провели на
+            сайте). Их обрабатывают сервис Yandex SmartCaptcha и хостинг сайта,
+            а вместе с заявкой они приходят на почту оператора. Файлы cookie для
+            этого не используются.
           </li>
         </ul>
         <p>

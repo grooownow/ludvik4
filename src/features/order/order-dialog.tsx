@@ -28,6 +28,7 @@ import {
   type OrderChannel,
   type OrderResponse,
 } from "./order-schema";
+import { readLeadSignals, type ContactInput } from "./lead-signals";
 import { createCaptcha, type Captcha } from "./smart-captcha";
 
 // The RU order form. One dialog for the whole site: "Заказать" on a pricing
@@ -68,7 +69,7 @@ type FieldErrors = Partial<Record<"contact" | "comment" | "consent", string>>;
 /** Validates what the visitor typed, before the captcha runs. */
 function checkFields(data: Record<string, unknown>): FieldErrors {
   const result = orderSchema
-    .omit({ captchaToken: true, elapsedMs: true })
+    .omit({ captchaToken: true, elapsedMs: true, signals: true })
     .safeParse(data);
   if (result.success) return {};
   const errors: FieldErrors = {};
@@ -203,6 +204,9 @@ function OrderForm({
 }) {
   const ids = useId();
   const openedAt = useRef(Date.now());
+  // How the contact got into the field — a signal for the owner, never a gate.
+  const contactPasted = useRef(false);
+  const contactKeys = useRef(0);
   const captchaBox = useRef<HTMLDivElement>(null);
   const captcha = useRef<Promise<Captcha> | undefined>(undefined);
   const [channel, setChannel] = useState<OrderChannel | undefined>();
@@ -230,6 +234,11 @@ function OrderForm({
     const timer = setTimeout(onClose, SUCCESS_CLOSE_MS);
     return () => clearTimeout(timer);
   }, [status, onClose]);
+
+  function contactInput(): ContactInput {
+    if (contactPasted.current) return "pasted";
+    return contactKeys.current > 0 ? "typed" : "autofill";
+  }
 
   async function submit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -265,6 +274,7 @@ function OrderForm({
           ...fields,
           elapsedMs: Date.now() - openedAt.current,
           captchaToken,
+          signals: readLeadSignals(contactInput()),
         }),
       });
       const body = (await response
@@ -364,6 +374,13 @@ function OrderForm({
           required
           autoComplete="on"
           placeholder="Телефон, @ник, почта или ссылка"
+          onPaste={() => {
+            contactPasted.current = true;
+          }}
+          onKeyDown={(event) => {
+            // Characters only: Tab out of the field is not typing.
+            if (event.key.length === 1) contactKeys.current += 1;
+          }}
           aria-invalid={errors.contact ? true : undefined}
           aria-describedby={errors.contact ? `${ids}-contact-error` : undefined}
           className="h-11 rounded-xl"

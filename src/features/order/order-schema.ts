@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { leadSignalsSchema } from "./lead-signals";
 
 // The order request: what the /uslugi "Заказать" form sends to the Yandex
 // Cloud function. The function imports this same schema at bundle time
@@ -90,6 +91,11 @@ export const orderSchema = z.object({
   /** Milliseconds between opening the form and sending it. */
   elapsedMs: z.number().int().nonnegative(),
   captchaToken: z.string().min(1).max(5000),
+  /**
+   * What the page knows about the browser (docs/specs/order-lead-signals.md).
+   * Malformed signals are dropped: they never cost a real lead.
+   */
+  signals: leadSignalsSchema.optional().catch(undefined),
 });
 
 export type OrderRequest = z.infer<typeof orderSchema>;
