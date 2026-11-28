@@ -16,9 +16,9 @@ pasted); two or more suspicion reasons prefix the subject and the Telegram
 signal with `[проверить] `. Nothing is blocked; no cookies or storage. The
 function log gets the truncated IP and the reasons only. Privacy policy
 updated (edition 28 Nov 2026). Spec: `docs/specs/order-lead-signals.md`.
-**User action:** upload `cloud/order-function/dist/order-function.zip` to
-`ludvik4-order` and redeploy ludvik4.ru (`docs/playbooks/order-form-yandex-cloud.md`
-→ «Обновление 2026-11-28»). After a few weeks of marked leads, decide whether
+ludvik4.ru redeploys itself (Deploy RU workflow). **User action:** upload
+`cloud/order-function/dist/order-function.zip` to `ludvik4-order`
+(`docs/playbooks/order-form-yandex-cloud.md` → «Обновление 2026-11-28»). After a few weeks of marked leads, decide whether
 anything should be blocked.
 
 **[DONE 2026-11-27 · all sites] Social artwork replaced with the L4 set.**
