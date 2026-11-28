@@ -150,7 +150,15 @@ describe("the Russian locale of ludvik4.dev", () => {
 
   it("writes euro amounts the Russian way", () => {
     const ru = getLocaleBundle("ru");
-    expect(ru.pricingServices[2]!.packages[0]!.price).toBe("от 1 500 €");
+    expect(ru.pricingServices[2]!.packages[0]!.price).toBe("от 2 500 €");
+  });
+
+  it("names the app service broadly and runs no launch offers", () => {
+    const ru = getLocaleBundle("ru");
+    expect(ru.pricingServices[2]!.name).toBe("Приложения и цифровые сервисы");
+    expect(
+      ru.pricingServices.flatMap((s) => s.packages.map((p) => p.promo)),
+    ).toEqual(Array(12).fill(undefined));
   });
 });
 
@@ -158,9 +166,19 @@ describe("the Spanish locale", () => {
   it("writes euro amounts the Spanish way and adds IVA", () => {
     const es = getLocaleBundle("es");
     const plus = es.pricingServices[0]!.packages[1]!;
-    expect(plus.price).toBe("350 €");
+    expect(plus.price).toBe("550 €");
     expect(es.pricingCatalog.vat?.cardTotal?.(plus.price)).toBe(
-      "423,50 € IVA incl.",
+      "665,50 € IVA incl.",
     );
+  });
+
+  it("names the app service broadly and runs no launch offers", () => {
+    const es = getLocaleBundle("es");
+    expect(es.pricingServices[2]!.name).toBe(
+      "Aplicaciones y servicios digitales",
+    );
+    expect(
+      es.pricingServices.flatMap((s) => s.packages.map((p) => p.promo)),
+    ).toEqual(Array(12).fill(undefined));
   });
 });

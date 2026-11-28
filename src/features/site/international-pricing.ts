@@ -65,7 +65,7 @@ const LANDING_BENEFITS = [
 const LANDING_PACKAGES: PricingPackage[] = [
   {
     name: "Basic",
-    price: "€200",
+    price: "€300",
     term: "3–5 working days",
     items: [
       "2 hero section options",
@@ -79,10 +79,7 @@ const LANDING_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Plus",
-    // Launch offer, as on RU: remove after 31 Dec.
-    price: "€350",
-    oldPrice: "€400",
-    promo: "Price until 31 December",
+    price: "€550",
     term: "1–2 weeks",
     includes: "Everything in Basic, plus:",
     items: [
@@ -96,7 +93,7 @@ const LANDING_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Premium",
-    price: "€500",
+    price: "€850",
     term: "2–4 weeks",
     includes: "Everything in Plus, plus:",
     items: [
@@ -144,7 +141,7 @@ const SITE_BENEFITS = [
 const SITE_PACKAGES: PricingPackage[] = [
   {
     name: "Basic",
-    price: "€500",
+    price: "€800",
     term: "2–3 weeks",
     items: [
       "Up to 5 pages, for example home, services and contact",
@@ -159,10 +156,7 @@ const SITE_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Plus",
-    // Launch offer, as on RU: remove after 31 Dec.
-    price: "€850",
-    oldPrice: "€950",
-    promo: "Price until 31 December",
+    price: "€1,350",
     term: "3–4 weeks",
     includes: "Everything in Basic, plus:",
     items: [
@@ -178,7 +172,7 @@ const SITE_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Premium",
-    price: "€1,300",
+    price: "€2,200",
     term: "5–8 weeks",
     includes: "Everything in Plus, plus:",
     items: [
@@ -258,7 +252,7 @@ const WEBAPP_TECH = [
 const WEBAPP_PACKAGES: PricingPackage[] = [
   {
     name: "Basic",
-    price: "from €1,500",
+    price: "from €2,500",
     priceNote:
       "Complex search and filters, file uploads, AI or integrations are quoted on top",
     term: "3–4 weeks",
@@ -273,7 +267,7 @@ const WEBAPP_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Plus",
-    price: "from €3,000",
+    price: "from €5,000",
     priceNote: "The final price depends on the scope of the second journey",
     term: "2–3 months",
     includes: "Everything in Basic, plus:",
@@ -288,7 +282,7 @@ const WEBAPP_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Premium",
-    price: "from €6,000",
+    price: "from €9,000",
     priceNote:
       "The final price depends on the number and depth of user journeys",
     term: "4–6 months",
@@ -299,110 +293,6 @@ const WEBAPP_PACKAGES: PricingPackage[] = [
       "User analytics and reports, with a consent banner",
       "24/7 availability and load monitoring",
       "6 months of support",
-    ],
-  },
-];
-
-const MOTION_EXAMPLES = [
-  {
-    title: "A striking hero section",
-    text: "A character or logo follows the cursor, like Ludvik on our home page, while a glass lens drifts behind the mouse. It sticks in the mind from the first second. We can draw a character, quoted separately, or use yours.",
-    href: "/",
-  },
-  {
-    title: "A scrolling story",
-    text: "As visitors scroll, screens change: product photos move closer, steps appear in turn, and the story leads to an enquiry.",
-  },
-  {
-    title: "A moving background",
-    text: "A silk gradient, particles or a liquid surface behind the text. The page feels alive and stays easy to read.",
-  },
-  {
-    title: "Animated infographics",
-    text: "Numbers count up, diagrams and steps appear as you scroll, and complex ideas land in seconds.",
-  },
-  {
-    title: "A launch with impact",
-    text: "A new product or collection arrives with animation while a countdown runs to launch. It's the kind of page people share.",
-  },
-  {
-    title: "Interactive buttons and icons",
-    text: "Buttons, icons and menus react when pressed, so the site feels polished and considered.",
-  },
-];
-
-const MOTION_BENEFITS = [
-  {
-    title: "Animation in your brand's style",
-    text: "In your colours and fonts, with movement that suits your company: calm, playful or precise.",
-  },
-  {
-    title: "Fast loading",
-    text: "Text loads first, then animation. Slower phones get a lighter version of the effect.",
-  },
-  {
-    title: "Fits where you need it",
-    text: "As a separate page on your domain or a section of your site, including Webflow and WordPress.",
-  },
-  {
-    title: "The code is yours",
-    text: "We hand over the source of the animation, so you can change it, develop it or move it to another site.",
-  },
-  {
-    title: "Search-friendly",
-    text: "Page text stays text, so Google, Bing and AI assistants can read it.",
-  },
-  {
-    title: "A calmer version",
-    text: "If a visitor's phone is set to reduce motion, the animation stops or softens, so the page is comfortable for everyone.",
-  },
-  {
-    title: "Approved before we build",
-    text: "We show you how the animation will move, collect your changes in one list and make them before sign-off.",
-  },
-  AGREEMENT,
-  {
-    title: "Support after launch",
-    text: "We fix bugs free of charge for one week to one month, depending on the package.",
-  },
-];
-
-const MOTION_PACKAGES: PricingPackage[] = [
-  {
-    name: "Basic",
-    price: "€150",
-    term: "3–5 working days",
-    items: [
-      "Light page animation: blocks fade in smoothly on scroll",
-      "Animated buttons, icons and transitions",
-      "Numbers that count up, and animated illustrations",
-      "1 week of support",
-    ],
-  },
-  {
-    name: "Plus",
-    price: "€300",
-    term: "1–2 weeks",
-    items: [
-      "Interactive graphics right in the browser (WebGL): a liquid background, silk gradient, particles, glass lens or jelly, as in the gallery above",
-      "Reacts to cursor, touch and scroll",
-      "2 weeks of support",
-    ],
-    featured: true,
-  },
-  {
-    name: "Premium",
-    price: "from €700",
-    priceNote: "The final price depends on how complex the story is",
-    term: "from 3 weeks",
-    items: [
-      "A story page: screens change on scroll or click",
-      "A motion script and transitions between screens",
-      "A storyboard: you approve each screen before development",
-      "Several gallery effects within the story",
-      "Sound if you want it: picked from free libraries, or yours",
-      "Analytics: how far visitors get through the story",
-      "1 month of support",
     ],
   },
 ];
@@ -485,7 +375,7 @@ const AUTOMATION_BENEFITS = [
 const AUTOMATION_PACKAGES: PricingPackage[] = [
   {
     name: "Basic",
-    price: "€500",
+    price: "€600",
     term: "1–2 weeks",
     items: [
       "One process without AI, for example enquiries in one queue, supplier orders based on stock, or a monthly report",
@@ -496,10 +386,7 @@ const AUTOMATION_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Plus",
-    // Launch offer, as on RU: remove after 31 Dec.
-    price: "€900",
-    oldPrice: "€1,000",
-    promo: "Price until 31 December",
+    price: "€1,500",
     term: "2–4 weeks",
     items: [
       "One process with AI, for example moving orders from emails and photos into your records, job site reports, marketplace fee checks, product listings or lead finding",
@@ -513,7 +400,7 @@ const AUTOMATION_PACKAGES: PricingPackage[] = [
   },
   {
     name: "Premium",
-    price: "€2,000",
+    price: "from €3,000",
     term: "4–6 weeks",
     items: [
       "We study your processes and draw up an automation plan",
@@ -601,7 +488,7 @@ export const internationalPricingServices: PricingService[] = [
       },
       {
         text: "Need accounts, calculations or client data?",
-        label: "Web apps",
+        label: "Apps and digital services",
         href: "/services/web-apps",
       },
       {
@@ -644,9 +531,9 @@ export const internationalPricingServices: PricingService[] = [
   }),
   service({
     slug: "web-apps",
-    seoTitle: "Web App Development Cost: Packages and Prices",
-    name: "Web apps",
-    lead: "An app where your clients or staff place orders, book, keep records and run calculations. We start with a first working version built around the main task, then grow it from real feedback.",
+    seoTitle: "App and Digital Service Development Cost: Packages and Prices",
+    name: "Apps and digital services",
+    lead: "A web app, a program that runs on your computer or another digital service, where your clients or staff place orders, book, keep records and run calculations. We start with a first working version built around the main task, then grow it from real feedback.",
     needs: [
       "The problem the app solves",
       "Who will use it and what they will do",
@@ -704,43 +591,6 @@ export const internationalPricingServices: PricingService[] = [
     detailHref: "/services/mvp-development",
   }),
   service({
-    slug: "web-animation",
-    seoTitle: "Website Animation: Packages and Prices",
-    name: "Animations",
-    lead: "Animation makes a site memorable, from a striking hero section to a story that unfolds as you scroll. We build it as a separate page or into your existing site.",
-    needs: [
-      "An idea or a mood",
-      "Your logo, colours and examples you like",
-      "Access to your site, or the design to animate",
-      "Illustrations, if you want them animated",
-    ],
-    related: [
-      {
-        text: "Need a whole site with animation?",
-        label: "Websites",
-        href: "/services/website-packages",
-      },
-      {
-        text: "Need one sales page?",
-        label: "Landing pages",
-        href: "/services/landing-pages",
-      },
-    ],
-    examples: MOTION_EXAMPLES,
-    gallery: true,
-    benefits: MOTION_BENEFITS,
-    packages: MOTION_PACKAGES,
-    everywhere: [
-      "Integration with your site, including Webflow and WordPress",
-      "A motion preview before development",
-      "Animation source code",
-      "Loading speed report",
-      "Testing across browsers",
-    ],
-    everywhereNote:
-      "A separate page goes on your own domain. Domain, hosting, paid fonts and music are paid for separately. 3D models and product configurators, where buyers rotate and recolour a product, are quoted separately.",
-  }),
-  service({
     slug: "automation-packages",
     seoTitle: "Business Automation Cost: Packages and Prices",
     name: "Automations",
@@ -753,7 +603,7 @@ export const internationalPricingServices: PricingService[] = [
     related: [
       {
         text: "Need a new app with user accounts?",
-        label: "Web apps",
+        label: "Apps and digital services",
         href: "/services/web-apps",
       },
       {
@@ -847,7 +697,6 @@ export type PricingLocaleCopy = {
   jsonLd: { homeLabel: string; hubLabel: string };
   /** The message a package button fills in on /contact. */
   prefill: {
-    animation: string;
     pack: (pack: string, service: string, price: string) => string;
   };
 };
@@ -858,7 +707,6 @@ export const enPricingLocaleCopy: PricingLocaleCopy = {
   vatLabel: "incl. VAT",
   jsonLd: { homeLabel: "Home", hubLabel: "Services" },
   prefill: {
-    animation: "I'd like an animation like Ludvik for my site.",
     pack: (pack, serviceName, price) =>
       `I'd like the ${pack} package: ${serviceName} (${price}).`,
   },
@@ -907,7 +755,6 @@ export function buildOrderPrefills(
   prefill: PricingLocaleCopy["prefill"],
 ): Record<string, string> {
   return Object.fromEntries([
-    ["web-animation", prefill.animation],
     ...services.flatMap((s) =>
       s.packages.map((pack) => [
         `${s.slug}/${packageSlug(s, pack)}`,

@@ -88,7 +88,7 @@ export const esUi: UiCopy = {
     services: {
       title: "Servicios y precios",
       description:
-        "Landing pages, webs, aplicaciones web, animaciones y automatizaciones: qué incluye cada paquete, plazos y precios en euros.",
+        "Landing pages, webs, aplicaciones y servicios digitales, y automatizaciones: qué incluye cada paquete, plazos y precios en euros.",
     },
     about: {
       title: "Sobre el estudio",

@@ -101,8 +101,9 @@ describe("PricingPageView with the international catalog", () => {
     container.querySelector("[data-language-switch]")?.remove();
     const text = container.textContent;
     expect(text).not.toMatch(/[А-Яа-яЁё]|₽/);
-    expect(text).toContain("€500");
-    expect(text).toContain("€242 incl. VAT");
+    expect(text).toContain("€850");
+    expect(text).toContain("€363 incl. VAT");
+    expect(text).not.toMatch(/31 December/);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Landing pages — packages and prices.",
     );
@@ -118,7 +119,7 @@ describe("PricingPageView with the international catalog", () => {
       <PricingPageView
         content={en}
         catalog={internationalPricingCatalog}
-        activeId="web-animation"
+        activeId="automation-packages"
         baseUrl="https://ludvik4.dev"
       />,
     );
@@ -128,13 +129,13 @@ describe("PricingPageView with the international catalog", () => {
     );
     const offers = ld["@graph"][0].offers;
     expect(offers.map((o: { price: string }) => o.price)).toEqual([
-      "150",
-      "300",
-      "700",
+      "600",
+      "1500",
+      "3000",
     ]);
     expect(offers[0].priceCurrency).toBe("EUR");
     expect(ld["@graph"][0].url).toBe(
-      "https://ludvik4.dev/services/web-animation",
+      "https://ludvik4.dev/services/automation-packages",
     );
   });
 });

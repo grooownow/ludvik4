@@ -97,12 +97,12 @@ describe("HomeStage", () => {
     expect(screen.queryByText(/Понравилось/)).toBeNull();
   });
 
-  it("EN label's button leads to the animation enquiry", () => {
+  it("EN label's button opens the contact page, not an animation order", () => {
     render(<HomeStage content={getMarketContent("en")} />);
     const label = screen.getByTestId("exhibit-label");
     expect(
-      within(label).getByRole("link", { name: /I want this animation/ }),
-    ).toHaveAttribute("href", "/contact?service=web-animation");
+      within(label).getByRole("link", { name: /Start a project/ }),
+    ).toHaveAttribute("href", "/contact");
   });
 
   it("keeps only the scroll cue under the stage, no strip text", () => {

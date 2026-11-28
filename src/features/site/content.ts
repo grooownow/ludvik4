@@ -707,8 +707,8 @@ const en: MarketContent = {
       name: "Ludvik",
       lines: ["Pure code, WebGL, zero polygons.", "Handle with curiosity."],
       cta: {
-        label: "I want this animation",
-        contactHref: "/contact?service=web-animation",
+        label: "Start a project",
+        contactHref: "/contact",
       },
     },
     collection: {
@@ -727,16 +727,10 @@ const en: MarketContent = {
           href: "/services/website-packages",
         },
         {
-          name: "Web apps",
+          name: "Apps and digital services",
           line: "accounts, data, payments, AI",
           exhibit: "app",
           href: "/services/web-apps",
-        },
-        {
-          name: "Animations",
-          line: "animated characters and interaction, like Ludvik",
-          exhibit: "motion",
-          href: "/services/web-animation",
         },
         {
           name: "Automations",

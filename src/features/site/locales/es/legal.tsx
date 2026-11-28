@@ -178,9 +178,9 @@ export function EsTerms() {
       </Part>
       <Part title="3. Pago">
         <p>
-          En las landing pages, sitios web, animaciones y automatizaciones,
-          pagas el 50 % antes de empezar el trabajo y el 50 % a la entrega. Las
-          aplicaciones web se pagan por fases, según lo establecido en el
+          En las landing pages, sitios web y automatizaciones, pagas el 50 %
+          antes de empezar el trabajo y el 50 % a la entrega. Las aplicaciones y
+          los servicios digitales se pagan por fases, según lo establecido en el
           contrato.
         </p>
       </Part>

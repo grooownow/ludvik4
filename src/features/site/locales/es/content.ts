@@ -87,8 +87,8 @@ export const esContent: MarketContent = {
         "Manipular con curiosidad.",
       ],
       cta: {
-        label: "Quiero esta animación",
-        contactHref: "/contact?service=web-animation",
+        label: "Empezar un proyecto",
+        contactHref: "/contact",
       },
     },
     collection: {
@@ -107,16 +107,10 @@ export const esContent: MarketContent = {
           href: "/services/website-packages",
         },
         {
-          name: "Aplicaciones web",
+          name: "Aplicaciones y servicios digitales",
           line: "cuentas, datos, pagos, IA",
           exhibit: "app",
           href: "/services/web-apps",
-        },
-        {
-          name: "Animaciones",
-          line: "personajes animados e interacción, como Ludvik",
-          exhibit: "motion",
-          href: "/services/web-animation",
         },
         {
           name: "Automatizaciones",

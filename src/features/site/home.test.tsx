@@ -47,12 +47,14 @@ describe("Home (EN)", () => {
       "/services/landing-pages",
       "/services/website-packages",
       "/services/web-apps",
-      "/services/web-animation",
       "/services/automation-packages",
       "/contact",
     ]);
-    expect(links[5]).toHaveTextContent("Tell us the idea");
-    expect(links[5]!.closest("li")).toHaveTextContent("Something else?");
+    expect(links[2]!.closest("li")).toHaveTextContent(
+      "Apps and digital services",
+    );
+    expect(links[4]).toHaveTextContent("Tell us the idea");
+    expect(links[4]!.closest("li")).toHaveTextContent("Something else?");
   });
 
   it("sets the EN collection title in two lines on phones, accent whole", () => {
@@ -98,7 +100,7 @@ describe("Home (EN)", () => {
     const { container } = renderHome("en");
     const collection = container.querySelector("#collection") as HTMLElement;
     const plans = collection.querySelectorAll("svg[data-plan]");
-    expect(plans).toHaveLength(6);
+    expect(plans).toHaveLength(5);
     for (const svg of plans) {
       expect(svg.closest('[aria-hidden="true"]')).not.toBeNull();
     }

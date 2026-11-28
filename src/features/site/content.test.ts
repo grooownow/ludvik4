@@ -73,11 +73,14 @@ describe("market content", () => {
 });
 
 describe("exhibition home content", () => {
-  it.each(["ru", "en"] as const)(
-    "%s has six halls, three steps and a hidden H1",
-    (market) => {
+  it.each([
+    ["ru", 6],
+    ["en", 5],
+  ] as const)(
+    "%s has %i halls, three steps and a hidden H1",
+    (market, halls) => {
       const { home, h1, hero } = getMarketContent(market);
-      expect(home.collection.halls).toHaveLength(6);
+      expect(home.collection.halls).toHaveLength(halls);
 
       expect(home.steps.items).toHaveLength(3);
       expect(h1).toBe(hero.title);
@@ -91,8 +94,8 @@ describe("exhibition home content", () => {
       name: "Ludvik",
       lines: ["Pure code, WebGL, zero polygons.", "Handle with curiosity."],
       cta: {
-        label: "I want this animation",
-        contactHref: "/contact?service=web-animation",
+        label: "Start a project",
+        contactHref: "/contact",
       },
     });
     expect(home.collection.title).toEqual([

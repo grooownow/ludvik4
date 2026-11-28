@@ -15,8 +15,17 @@ type Redirect = {
   permanent: boolean;
 };
 
-export function buildRedirects(_market: Market): Redirect[] {
+// The animation service was retired on 2026-11-29 (docs/specs/pricing-2027.md):
+// its old tab URLs on ludvik4.dev land on the services hub of their language.
+const RETIRED_EN_SERVICES: Redirect[] = ["", "/es", "/ru"].map((prefix) => ({
+  source: `${prefix}/services/web-animation`,
+  destination: `${prefix}/services`,
+  permanent: true,
+}));
+
+export function buildRedirects(market: Market): Redirect[] {
   return [
+    ...(market === "en" ? RETIRED_EN_SERVICES : []),
     // Until ТЗ 1 the international landing lived at /en; the EN market now
     // owns the domain root. External links still point at the old URL (the
     // qa-pilot README "Made by" link), so it answers with a permanent

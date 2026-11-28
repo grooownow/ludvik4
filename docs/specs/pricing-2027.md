@@ -40,8 +40,6 @@ ludvik4.dev only (the EN market build: `/`, `/es`, `/ru`). ludvik4.ru
    "related" links, the home hall, meta descriptions, the FAQ, terms of
    service. The slug `web-apps` stays (URL stability). The MVP detail page
    (`/services/mvp-development`) keeps its own wording.
-5. Terms of service: "Last updated" moves to 29 November 2026 in all three
-   languages, since the payment clause changes.
 
 ## UX flow
 

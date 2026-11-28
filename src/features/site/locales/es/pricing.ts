@@ -76,7 +76,6 @@ const LANDING_PACKAGES: PackageText[] = [
   },
   {
     name: "Plus",
-    promo: "Precio hasta el 31 de diciembre",
     term: "1–2 semanas",
     includes: "Todo lo de Básico, más:",
     items: [
@@ -151,7 +150,6 @@ const SITE_PACKAGES: PackageText[] = [
   },
   {
     name: "Plus",
-    promo: "Precio hasta el 31 de diciembre",
     term: "3–4 semanas",
     includes: "Todo lo de Básico, más:",
     items: [
@@ -288,107 +286,6 @@ const WEBAPP_PACKAGES: PackageText[] = [
   },
 ];
 
-const MOTION_EXAMPLES = [
-  {
-    title: "Una cabecera que impacta",
-    text: "Un personaje o tu logotipo sigue el cursor, como Ludvik en nuestra página de inicio, mientras una lente de cristal se desliza tras el ratón. Se queda en la memoria desde el primer segundo. Podemos dibujar un personaje (se presupuesta aparte) o usar el tuyo.",
-    href: "/",
-  },
-  {
-    title: "Una historia con scroll",
-    text: "Al hacer scroll, las pantallas cambian: las fotos del producto se acercan, los pasos aparecen uno a uno y la historia lleva a la solicitud.",
-  },
-  {
-    title: "Un fondo en movimiento",
-    text: "Un degradado de seda, partículas o una superficie líquida detrás del texto. La página cobra vida y se sigue leyendo con facilidad.",
-  },
-  {
-    title: "Infografías animadas",
-    text: "Las cifras se cuentan solas, los diagramas y los pasos aparecen al hacer scroll, y las ideas complejas se entienden en segundos.",
-  },
-  {
-    title: "Un lanzamiento que no pasa desapercibido",
-    text: "Un producto o una colección nueva se presenta con animación mientras corre la cuenta atrás. Es el tipo de página que la gente comparte.",
-  },
-  {
-    title: "Botones e iconos interactivos",
-    text: "Botones, iconos y menús reaccionan al pulsarlos, y la web se nota cuidada y pensada al detalle.",
-  },
-];
-
-const MOTION_BENEFITS = [
-  {
-    title: "Animación con el estilo de tu marca",
-    text: "Con tus colores y tipografías, y un movimiento que encaja con tu empresa: tranquilo, divertido o preciso.",
-  },
-  {
-    title: "Carga rápida",
-    text: "Primero carga el texto y luego la animación. Los móviles más lentos reciben una versión más ligera del efecto.",
-  },
-  {
-    title: "Donde la necesites",
-    text: "Como página independiente en tu dominio o como sección de tu web, también en Webflow y WordPress.",
-  },
-  {
-    title: "El código es tuyo",
-    text: "Te entregamos el código de la animación, para que puedas modificarla, ampliarla o llevarla a otra web.",
-  },
-  {
-    title: "Amigable con los buscadores",
-    text: "El texto de la página sigue siendo texto, así que Google, Bing y los asistentes de IA pueden leerlo.",
-  },
-  {
-    title: "Una versión más tranquila",
-    text: "Si el móvil de una visita tiene activada la reducción de movimiento, la animación se detiene o se suaviza, y la página resulta cómoda para todo el mundo.",
-  },
-  {
-    title: "Aprobada antes de desarrollar",
-    text: "Te enseñamos cómo se moverá la animación, recogemos tus cambios en una sola lista y los aplicamos antes de la aprobación final.",
-  },
-  AGREEMENT,
-  {
-    title: "Soporte tras el lanzamiento",
-    text: "Corregimos errores gratis durante una semana a un mes, según el paquete.",
-  },
-];
-
-const MOTION_PACKAGES: PackageText[] = [
-  {
-    name: "Básico",
-    term: "3–5 días laborables",
-    items: [
-      "Animación ligera de la página: los bloques aparecen suavemente al hacer scroll",
-      "Botones, iconos y transiciones animados",
-      "Cifras que se cuentan solas e ilustraciones animadas",
-      "1 semana de soporte",
-    ],
-  },
-  {
-    name: "Plus",
-    term: "1–2 semanas",
-    items: [
-      "Gráficos interactivos directamente en el navegador (WebGL): fondo líquido, degradado de seda, partículas, lente de cristal o gominola, como en la galería de arriba",
-      "Reacciona al cursor, al tacto y al scroll",
-      "2 semanas de soporte",
-    ],
-    featured: true,
-  },
-  {
-    name: "Premium",
-    priceNote: "El precio final depende de la complejidad de la historia",
-    term: "desde 3 semanas",
-    items: [
-      "Una página-historia: las pantallas cambian al hacer scroll o clic",
-      "Guion de movimiento y transiciones entre pantallas",
-      "Un storyboard: apruebas cada pantalla antes del desarrollo",
-      "Varios efectos de la galería dentro de la historia",
-      "Sonido si lo quieres: de bibliotecas gratuitas o el tuyo",
-      "Analítica: hasta dónde llegan las visitas en la historia",
-      "1 mes de soporte",
-    ],
-  },
-];
-
 const AUTOMATION_EXAMPLES = [
   {
     title: "Recoger y repartir solicitudes",
@@ -477,7 +374,6 @@ const AUTOMATION_PACKAGES: PackageText[] = [
   },
   {
     name: "Plus",
-    promo: "Precio hasta el 31 de diciembre",
     term: "2–4 semanas",
     items: [
       "Un proceso con IA, por ejemplo pasar pedidos de emails y fotos a tus registros, partes de obra, revisión de comisiones de marketplaces, fichas de producto o búsqueda de clientes",
@@ -565,7 +461,7 @@ export const esPricingTexts: ServiceText[] = [
       },
       {
         text: "¿Necesitas áreas de cliente, cálculos o datos de clientes?",
-        label: "Aplicaciones web",
+        label: "Aplicaciones y servicios digitales",
         href: "/services/web-apps",
       },
       {
@@ -607,9 +503,9 @@ export const esPricingTexts: ServiceText[] = [
     detailHref: "/services/websites",
   },
   {
-    seoTitle: "Precio de una aplicación web: paquetes y tarifas",
-    name: "Aplicaciones web",
-    lead: "Una aplicación en la que tus clientes o tu equipo hacen pedidos, reservan, llevan registros y hacen cálculos. Empezamos con una primera versión funcional centrada en la tarea principal y la hacemos crecer con el feedback real.",
+    seoTitle: "Precio de una aplicación o servicio digital: paquetes y tarifas",
+    name: "Aplicaciones y servicios digitales",
+    lead: "Una aplicación web, un programa para tu ordenador u otro servicio digital en el que tus clientes o tu equipo hacen pedidos, reservan, llevan registros y hacen cálculos. Empezamos con una primera versión funcional centrada en la tarea principal y la hacemos crecer con el feedback real.",
     needs: [
       "El problema que resuelve la aplicación",
       "Quién la va a usar y para qué",
@@ -667,42 +563,6 @@ export const esPricingTexts: ServiceText[] = [
     detailHref: "/services/mvp-development",
   },
   {
-    seoTitle: "Animaciones para webs: paquetes y precios",
-    name: "Animaciones",
-    lead: "La animación hace que una web se recuerde, desde una cabecera que impacta hasta una historia que se despliega al hacer scroll. La creamos como página independiente o dentro de tu web actual.",
-    needs: [
-      "Una idea o una sensación",
-      "Tu logotipo, tus colores y ejemplos que te gusten",
-      "Acceso a tu web, o el diseño que quieres animar",
-      "Ilustraciones, si quieres animarlas",
-    ],
-    related: [
-      {
-        text: "¿Necesitas una web completa con animación?",
-        label: "Webs",
-        href: "/services/website-packages",
-      },
-      {
-        text: "¿Necesitas una sola página de venta?",
-        label: "Landing pages",
-        href: "/services/landing-pages",
-      },
-    ],
-    examples: MOTION_EXAMPLES,
-    gallery: true,
-    benefits: MOTION_BENEFITS,
-    packages: MOTION_PACKAGES,
-    everywhere: [
-      "Integración en tu web, también en Webflow y WordPress",
-      "Vista previa del movimiento antes del desarrollo",
-      "Código fuente de la animación",
-      "Informe de velocidad de carga",
-      "Pruebas en distintos navegadores",
-    ],
-    everywhereNote:
-      "La página independiente va en tu propio dominio. El dominio, el hosting, las tipografías de pago y la música se pagan aparte. Los modelos 3D y los configuradores de producto, en los que el comprador gira el producto y le cambia el color, se presupuestan aparte.",
-  },
-  {
     seoTitle: "Precio de automatizar tu negocio: paquetes y tarifas",
     name: "Automatizaciones",
     lead: "Automatizar es que el software haga el trabajo repetitivo: las solicitudes llegan solas a tu app de mensajería o a tu CRM, un bot atiende a los clientes y los informes se preparan solos. Empezamos por el proceso que más tiempo te quita.",
@@ -714,7 +574,7 @@ export const esPricingTexts: ServiceText[] = [
     related: [
       {
         text: "¿Necesitas una aplicación nueva con cuentas de usuario?",
-        label: "Aplicaciones web",
+        label: "Aplicaciones y servicios digitales",
         href: "/services/web-apps",
       },
       {
@@ -792,7 +652,6 @@ export const esPricingCopy: PricingLocaleCopy = {
   vatLabel: "IVA incl.",
   jsonLd: { homeLabel: "Inicio", hubLabel: "Servicios" },
   prefill: {
-    animation: "Quiero una animación como Ludvik para mi web.",
     pack: (pack, service, price) =>
       `Me interesa el paquete ${pack} de ${service} (${price}).`,
   },

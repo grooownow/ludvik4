@@ -169,7 +169,7 @@ export const enUi: UiCopy = {
     services: {
       title: "Services and Prices",
       description:
-        "Landing pages, websites, web apps, animations and automations: what each package includes, timelines and prices in euros.",
+        "Landing pages, websites, apps and digital services, and automations: what each package includes, timelines and prices in euros.",
     },
     about: {
       title: "About the Studio",

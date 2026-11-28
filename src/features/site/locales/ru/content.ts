@@ -76,8 +76,8 @@ export const ruContent: MarketContent = {
         "Обращаться с любопытством.",
       ],
       cta: {
-        label: "Хочу такую анимацию",
-        contactHref: "/contact?service=web-animation",
+        label: "Начать проект",
+        contactHref: "/contact",
       },
     },
     collection: {
@@ -96,16 +96,10 @@ export const ruContent: MarketContent = {
           href: "/services/website-packages",
         },
         {
-          name: "Веб-приложения",
+          name: "Приложения и цифровые сервисы",
           line: "аккаунты, данные, оплаты, AI",
           exhibit: "app",
           href: "/services/web-apps",
-        },
-        {
-          name: "Анимации",
-          line: "живые герои и интерактив — как Людвик",
-          exhibit: "motion",
-          href: "/services/web-animation",
         },
         {
           name: "Автоматизации",

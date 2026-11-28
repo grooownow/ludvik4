@@ -18,6 +18,24 @@ describe("retired /en landing", () => {
   );
 });
 
+describe("retired animation service", () => {
+  it.each([
+    ["/services/web-animation", "/services"],
+    ["/es/services/web-animation", "/es/services"],
+    ["/ru/services/web-animation", "/ru/services"],
+  ])("EN build sends %s to %s for good", (source, destination) => {
+    expect(find("en", source)).toEqual({
+      source,
+      destination,
+      permanent: true,
+    });
+  });
+
+  it("RU build has no such rule: ludvik4.ru keeps its own /uslugi", () => {
+    expect(find("ru", "/services/web-animation")).toBeUndefined();
+  });
+});
+
 describe("market isolation", () => {
   it.each(["ru", "en"] as const)(
     "%s build has no cross-market blog redirect",

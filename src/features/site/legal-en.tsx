@@ -264,8 +264,8 @@ export function TermsView() {
       </Part>
       <Part title="3. Payment">
         <p>
-          For landing pages, websites, animations and automations, you pay 50%
-          before work starts and 50% on delivery. Web apps are paid for in
+          For landing pages, websites and automations, you pay 50% before work
+          starts and 50% on delivery. Apps and digital services are paid for in
           stages set out in the agreement.
         </p>
       </Part>

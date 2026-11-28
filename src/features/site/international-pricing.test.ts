@@ -11,23 +11,41 @@ const prices = (slug: string) =>
 
 describe("international pricing", () => {
   it("carries the owner's prices", () => {
-    expect(prices("landing-pages")).toEqual(["€200", "€350", "€500"]);
-    expect(prices("website-packages")).toEqual(["€500", "€850", "€1,300"]);
+    expect(prices("landing-pages")).toEqual(["€300", "€550", "€850"]);
+    expect(prices("website-packages")).toEqual(["€800", "€1,350", "€2,200"]);
     expect(prices("web-apps")).toEqual([
-      "from €1,500",
-      "from €3,000",
-      "from €6,000",
+      "from €2,500",
+      "from €5,000",
+      "from €9,000",
     ]);
-    expect(prices("web-animation")).toEqual(["€150", "€300", "from €700"]);
-    expect(prices("automation-packages")).toEqual(["€500", "€900", "€2,000"]);
+    expect(prices("automation-packages")).toEqual([
+      "€600",
+      "€1,500",
+      "from €3,000",
+    ]);
+  });
+
+  it("sells four services: animation is no longer one", () => {
+    expect(internationalPricingServices.map((s) => s.slug)).toEqual([
+      "landing-pages",
+      "website-packages",
+      "web-apps",
+      "automation-packages",
+    ]);
+    expect(getInternationalPricingService("web-apps")!.name).toBe(
+      "Apps and digital services",
+    );
+    expect(Object.keys(internationalOrderPrefills)).not.toContain(
+      "web-animation",
+    );
   });
 
   it("derives each 'from' price from the first package, without doubling", () => {
     expect(getInternationalPricingService("web-apps")!.from).toBe(
-      "from €1,500",
+      "from €2,500",
     );
     expect(getInternationalPricingService("landing-pages")!.from).toBe(
-      "from €200",
+      "from €300",
     );
   });
 
@@ -46,16 +64,13 @@ describe("international pricing", () => {
     }
   });
 
-  it("runs the RU launch offers on the same packages, in euros", () => {
-    const plus = (slug: string) =>
-      getInternationalPricingService(slug)!.packages[1]!;
-    expect(plus("landing-pages").oldPrice).toBe("€400");
-    expect(plus("website-packages").oldPrice).toBe("€950");
-    expect(plus("web-apps").oldPrice).toBeUndefined();
-    expect(plus("web-apps").promo).toBeUndefined();
-    expect(plus("automation-packages").oldPrice).toBe("€1,000");
-    expect(plus("web-animation").oldPrice).toBeUndefined();
-    expect(plus("landing-pages").promo).toBe("Price until 31 December");
+  it("runs no launch offers: no struck-out prices, no deadlines", () => {
+    for (const s of internationalPricingServices) {
+      for (const p of s.packages) {
+        expect(p.oldPrice, `${s.slug}/${p.name}`).toBeUndefined();
+        expect(p.promo, `${s.slug}/${p.name}`).toBeUndefined();
+      }
+    }
   });
 
   it("offers legal templates in every package of sites and apps", () => {
@@ -78,7 +93,7 @@ describe("international pricing", () => {
       "/contact?service=landing-pages&package=plus",
     );
     expect(internationalOrderPrefills["landing-pages/plus"]).toBe(
-      "I'd like the Plus package: Landing pages (€350).",
+      "I'd like the Plus package: Landing pages (€550).",
     );
   });
 });
