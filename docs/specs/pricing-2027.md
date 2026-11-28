@@ -28,7 +28,8 @@ ludvik4.dev only (the EN market build: `/`, `/es`, `/ru`). ludvik4.ru
 2. No launch offers: drop every `oldPrice` and `promo` on EN, ES and RU.
 3. Animation is no longer a service: the `web-animation` tab and page go in
    all three languages, with the home hall, the hero's "I want this
-   animation" CTA (it now opens the contact page without a service), the order
+   animation" CTA (now "Start a project", opening the contact page without a
+   service), the order
    prefill and the mentions in meta descriptions, the FAQ and the terms of
    service. Old URLs `/services/web-animation`, `/es/services/web-animation`
    and `/ru/services/web-animation` redirect permanently to the language's
@@ -84,5 +85,5 @@ merge them by position (`localizePricingServices`).
 
 ## Status
 
-`approved` — the owner approved the price table, the removal of animation
-and the rename in chat on 2026-11-29.
+`shipped` 2026-11-29 — the owner approved the price table, the removal of
+animation and the rename in chat the same day.

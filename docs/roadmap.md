@@ -6,6 +6,19 @@ writing detail here.
 
 ## Now
 
+**[DONE 2026-11-29 · ludvik4.dev, branch `feat/pricing-2027`, merged to
+`main`] 2027 prices, no animation service.** EN/ES/RU packages now carry the
+price list approved for the owner's residence business plan (landing pages
+€300/€550/€850, websites €800/€1,350/€2,200, apps and digital services from
+€2,500/€5,000/€9,000, automations €600/€1,500/from €3,000); the "until 31
+December" offers are gone. Animation is no longer sold as a service: tab,
+home hall, hero CTA (now "Start a project"), FAQ, meta and terms mentions
+removed; `/services/web-animation` (and `/es`, `/ru`) 308 to the services hub.
+"Web apps" is now "Apps and digital services" (slug `web-apps` kept). The home
+collection shows five halls (3 + 2 on desktop). ludvik4.ru is untouched.
+Spec: `docs/specs/pricing-2027.md`. Next (business plan, item A.3): a "How we
+work" page with the support subscription (€49/€89/€149).
+
 **[DONE 2026-11-28 · ludvik4.ru, branch `feat/order-lead-signals`, merged to
 `main`] Order mail: technical data and a «[проверить]» mark.** Prompted by two
 template leads on 2026-11-27 ("отпишите в ватсап", different phones, no
