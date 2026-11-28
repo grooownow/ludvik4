@@ -195,6 +195,106 @@ describe("handleOrder", () => {
   });
 });
 
+describe("handleOrder lead signals", () => {
+  const signals = {
+    timeZone: "Europe/Moscow",
+    screen: "390x844",
+    referrer: "https://yandex.ru/",
+    onSiteMs: 125_000,
+    contactInput: "typed",
+    webdriver: false,
+  };
+  const template = {
+    ...order,
+    service: "",
+    plan: "",
+    price: "",
+    channel: undefined,
+    contact: "+79009023035",
+    comment: "Если не отвечу на звонок отпишите в ватсап +79009023035",
+    signals,
+  };
+
+  function withHeaders(body: Record<string, unknown>): FunctionEvent {
+    const event = post(body);
+    event.headers = {
+      ...event.headers,
+      "Accept-Language": "ru-RU,ru;q=0.9",
+    };
+    event.requestContext = {
+      identity: { sourceIp: "91.122.4.17", userAgent: "Mozilla/5.0 Test" },
+    };
+    return event;
+  }
+
+  it("mails the technical data with the full IP", async () => {
+    const d = deps();
+    await handleOrder(withHeaders({ ...order, signals }), d);
+    const [subject, text] = vi.mocked(d.sendMail).mock.calls[0]!;
+    expect(subject).toBe("Заявка: Автоматизации · Расширенный");
+    expect(text).toContain("— Технические данные —");
+    expect(text).toContain("IP: 91.122.4.17");
+    expect(text).toContain("Браузер: Mozilla/5.0 Test");
+    expect(text).toContain("Язык браузера: ru-RU,ru;q=0.9");
+    expect(text).toContain("Часовой пояс: Europe/Moscow");
+    expect(text).toContain("Экран: 390x844");
+    expect(text).toContain("Откуда пришёл: https://yandex.ru/");
+    expect(text).toContain("На сайте до отправки: 2 мин 5 с");
+    expect(text).toContain("Заполнял форму: 9 с");
+    expect(text).toContain("Контакт: набран с клавиатуры");
+    expect(text).toContain("Признаки бота: нет");
+  });
+
+  it("marks the subject and the signal at two reasons, listing them", async () => {
+    const d = deps();
+    await handleOrder(withHeaders(template), d);
+    const [subject, text] = vi.mocked(d.sendMail).mock.calls[0]!;
+    expect(subject).toBe("[проверить] Заявка: Обсудить проект");
+    expect(text).toContain("- только телефон: без услуги и без способа связи");
+    expect(text).toContain("- в комментарии просят написать в мессенджер");
+    const [signal] = vi.mocked(d.notify).mock.calls[0]!;
+    expect(signal).toBe(
+      "[проверить] Новая заявка: Обсудить проект. Подробности на почте.",
+    );
+    expect(signal).not.toContain("+7900");
+  });
+
+  it("lists a single reason without marking the subject", async () => {
+    const d = deps();
+    await handleOrder(
+      withHeaders({ ...order, signals: { ...signals, onSiteMs: 5_000 } }),
+      d,
+    );
+    const [subject, text] = vi.mocked(d.sendMail).mock.calls[0]!;
+    expect(subject).toBe("Заявка: Автоматизации · Расширенный");
+    expect(text).toContain("- меньше 20 секунд на сайте до отправки");
+  });
+
+  it("logs the truncated IP and the reasons, never the full IP or contact", async () => {
+    const log = vi.fn();
+    await handleOrder(withHeaders(template), deps({ log }));
+    expect(log).toHaveBeenCalledWith("order received", {
+      ip: "91.122.4.0",
+      reasons: ["phoneOnly", "messengerRequest"],
+      marked: true,
+    });
+    const logged = JSON.stringify(log.mock.calls);
+    expect(logged).not.toContain("91.122.4.17");
+    expect(logged).not.toContain("79009023035");
+  });
+
+  it("still sends a lead from an old page without signals", async () => {
+    const d = deps();
+    const result = await handleOrder(post(order), d);
+    expect(result.statusCode).toBe(200);
+    const [, text] = vi.mocked(d.sendMail).mock.calls[0]!;
+    expect(text).toContain("IP: 1.2.3.4");
+    expect(text).toContain("Браузер: нет данных");
+    expect(text).toContain("Часовой пояс: нет данных");
+    expect(text).toContain("Откуда пришёл: нет данных");
+  });
+});
+
 describe("createRateLimiter", () => {
   it("allows the limit per window, then blocks, then forgets", () => {
     const limited = createRateLimiter(2, 1000);

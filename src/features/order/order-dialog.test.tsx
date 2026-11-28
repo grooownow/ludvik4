@@ -136,6 +136,31 @@ describe("order dialog", () => {
     expect(typeof body.elapsedMs).toBe("number");
   });
 
+  it("sends browser signals and tells a typed contact from a pasted one", async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: true })));
+    const user = await openForm();
+    await fillAndSend(user);
+    await screen.findByText("Получили вашу заявку!");
+    const typed = JSON.parse(fetchMock.mock.calls[0]![1].body);
+    expect(typed.signals).toMatchObject({
+      contactInput: "typed",
+      webdriver: false,
+    });
+    expect(typeof typed.signals.timeZone).toBe("string");
+    expect(typeof typed.signals.onSiteMs).toBe("number");
+
+    await user.click(screen.getByRole("button", { name: "Хорошо" }));
+    await user.click(screen.getByRole("button", { name: "Заказать" }));
+    const contact = screen.getByLabelText("Как с вами связаться");
+    await user.click(contact);
+    await user.paste("+79009023035");
+    await user.click(screen.getByRole("checkbox"));
+    await user.click(screen.getByRole("button", { name: "Отправить заявку" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const pasted = JSON.parse(fetchMock.mock.calls[1]![1].body);
+    expect(pasted.signals.contactInput).toBe("pasted");
+  });
+
   it("keeps the form and shows the reason when sending fails", async () => {
     fetchMock.mockResolvedValue(
       new Response(JSON.stringify({ ok: false, reason: "rate" }), {

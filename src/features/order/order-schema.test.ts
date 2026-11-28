@@ -55,3 +55,37 @@ describe("orderSchema", () => {
     ).toBe(false);
   });
 });
+
+describe("orderSchema signals", () => {
+  it("keeps valid signals and one-lines the referrer", () => {
+    const order = orderSchema.parse({
+      ...valid,
+      signals: {
+        timeZone: "Europe/Moscow",
+        screen: "390x844",
+        referrer: "https://yandex.ru/\nBcc: x",
+        onSiteMs: 61_000,
+        contactInput: "typed",
+        webdriver: false,
+      },
+    });
+    expect(order.signals).toEqual({
+      timeZone: "Europe/Moscow",
+      screen: "390x844",
+      referrer: "https://yandex.ru/ Bcc: x",
+      onSiteMs: 61_000,
+      contactInput: "typed",
+      webdriver: false,
+    });
+  });
+
+  it("drops malformed signals but keeps the order", () => {
+    const result = orderSchema.safeParse({
+      ...valid,
+      signals: { screen: "<script>", onSiteMs: -1 },
+    });
+    expect(result.success).toBe(true);
+    expect(result.data?.signals).toBeUndefined();
+    expect(result.data?.contact).toBe(valid.contact);
+  });
+});
