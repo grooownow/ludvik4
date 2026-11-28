@@ -110,5 +110,7 @@ above). The data live only in the mail and, truncated, in the function log.
 
 ## Status
 
-`in progress` — approved by the owner in chat 2026-11-28 (full IP, mark
+`shipped` 2026-11-28 (code on `main`; live once the owner uploads the function
+zip and redeploys ludvik4.ru — `docs/playbooks/order-form-yandex-cloud.md`).
+Approved by the owner in chat 2026-11-28 (full IP, mark
 without blocking).

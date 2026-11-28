@@ -6,6 +6,21 @@ writing detail here.
 
 ## Now
 
+**[DONE 2026-11-28 · ludvik4.ru, branch `feat/order-lead-signals`, merged to
+`main`] Order mail: technical data and a «[проверить]» mark.** Prompted by two
+template leads on 2026-11-27 ("отпишите в ватсап", different phones, no
+service) that passed every check, likely WhatsApp-account warming. Every order
+mail now ends with a technical-data block (full IP, User-Agent,
+Accept-Language, time zone, screen, referrer, time on site, contact typed or
+pasted); two or more suspicion reasons prefix the subject and the Telegram
+signal with `[проверить] `. Nothing is blocked; no cookies or storage. The
+function log gets the truncated IP and the reasons only. Privacy policy
+updated (edition 28 Nov 2026). Spec: `docs/specs/order-lead-signals.md`.
+**User action:** upload `cloud/order-function/dist/order-function.zip` to
+`ludvik4-order` and redeploy ludvik4.ru (`docs/playbooks/order-form-yandex-cloud.md`
+→ «Обновление 2026-11-28»). After a few weeks of marked leads, decide whether
+anything should be blocked.
+
 **[DONE 2026-11-27 · all sites] Social artwork replaced with the L4 set.**
 The approved light concept (01) now drives every link preview: ludvik4.ru
 (home, `/cases`, `/uslugi/*`, Organization logo), ludvik4.dev (root
