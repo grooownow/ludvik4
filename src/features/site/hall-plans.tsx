@@ -289,8 +289,8 @@ function plan(kind: HallExhibit, t: Record<string, string>) {
         ),
         notes: (
           <>
-            <An d="M152 60 V64" />
-            <Note x={152} y={52} mid>
+            <An d="M196 58 L180 70" />
+            <Note x={234} y={52} end>
               {t.review}
             </Note>
           </>
