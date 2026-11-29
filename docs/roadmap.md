@@ -6,6 +6,19 @@ writing detail here.
 
 ## Now
 
+**[DONE 2026-11-29 · ludvik4.dev, branch `feat/consulting-service`, merged to
+`main`] Consulting as a fifth service.** `/services/consulting` (EN/ES/RU) with
+three formats: consultation €60/hour (hands-on work €50/hour, 10-hour pack
+€500), reviews and design from €900 (AI review €900, technical audit from
+€1,000, system design from €1,200, AI agents in a dev team from €1,500), and a
+technical advisor at €440/month. Prices match the owner's business plan
+(section 4.1 of the brief). No training or courses are sold: AI is set up in
+the client's processes and shown to the team (automation packages now say so
+too). Home has six halls again (3 + 3), the new one with a `consult` plan
+drawing. Online shops are not a separate service: the apps tab covers them.
+FAQ, meta descriptions and the terms' payment clause mention consulting.
+Spec: `docs/specs/consulting-service.md`.
+
 **[DONE 2026-11-29 · ludvik4.dev, branch `feat/pricing-2027`, merged to
 `main`] 2027 prices, no animation service.** EN/ES/RU packages now carry the
 price list approved for the owner's residence business plan (landing pages
@@ -15,7 +28,7 @@ December" offers are gone. Animation is no longer sold as a service: tab,
 home hall, hero CTA (now "Start a project"), FAQ, meta and terms mentions
 removed; `/services/web-animation` (and `/es`, `/ru`) 308 to the services hub.
 "Web apps" is now "Apps and digital services" (slug `web-apps` kept). The home
-collection shows five halls (3 + 2 on desktop). ludvik4.ru is untouched.
+collection showed five halls (3 + 2 on desktop) until consulting made it six. ludvik4.ru is untouched.
 Spec: `docs/specs/pricing-2027.md`. Next (business plan, item A.3): a "How we
 work" page with the support subscription (€49/€89/€149).
 

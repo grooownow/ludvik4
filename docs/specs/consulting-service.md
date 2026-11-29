@@ -1,6 +1,6 @@
 # Spec: consulting-service — a Consulting service on ludvik4.dev
 
-Status: in progress (approved by the owner 2026-11-29)
+Status: shipped 2026-11-29 (approved by the owner 2026-11-29)
 
 ## Problem
 
