@@ -25,12 +25,13 @@ describe("international pricing", () => {
     ]);
   });
 
-  it("sells four services: animation is no longer one", () => {
+  it("sells five services: consulting last, animation no longer one", () => {
     expect(internationalPricingServices.map((s) => s.slug)).toEqual([
       "landing-pages",
       "website-packages",
       "web-apps",
       "automation-packages",
+      "consulting",
     ]);
     expect(getInternationalPricingService("web-apps")!.name).toBe(
       "Apps and digital services",
@@ -38,6 +39,37 @@ describe("international pricing", () => {
     expect(Object.keys(internationalOrderPrefills)).not.toContain(
       "web-animation",
     );
+  });
+
+  it("prices consulting by the hour, by the job and by the month", () => {
+    const consulting = getInternationalPricingService("consulting")!;
+    expect(consulting.name).toBe("Consulting");
+    expect(consulting.packages.map((p) => [p.name, p.price, p.term])).toEqual([
+      ["Consultation", "€60", "per hour"],
+      ["Reviews and design", "from €900", "1–4 weeks"],
+      ["Technical advisor", "€440", "per month, up to 8 hours"],
+    ]);
+    const items = consulting.packages.flatMap((p) => p.items).join(" ");
+    for (const price of [
+      "€50 an hour",
+      "€500",
+      "€900",
+      "from €1,000",
+      "from €1,200",
+      "from €1,500",
+    ]) {
+      expect(items).toContain(price);
+    }
+    expect(internationalOrderPrefills["consulting/basic"]).toBe(
+      "I'd like the Consultation package: Consulting (€60).",
+    );
+  });
+
+  it("sells no training: AI is set up and shown to the team", () => {
+    const text = JSON.stringify(
+      ["automation-packages", "consulting"].map(getInternationalPricingService),
+    );
+    expect(text).not.toMatch(/training|\bcourses?\b/i);
   });
 
   it("derives each 'from' price from the first package, without doubling", () => {

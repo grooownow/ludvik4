@@ -380,7 +380,7 @@ const AUTOMATION_PACKAGES: PackageText[] = [
       "Un bot para el equipo o para clientes en WhatsApp, Telegram u otra app de mensajería",
       "Conecta hasta 4 herramientas, por ejemplo Holded, Xero, QuickBooks, Odoo, HubSpot, Pipedrive, hojas de cálculo y otras",
       "Tú apruebas antes los pasos importantes, como un pago o el envío de un pedido",
-      "Formación del equipo",
+      "Enseñamos al equipo a usarlo",
       "2 meses de soporte",
     ],
     featured: true,
@@ -393,8 +393,72 @@ const AUTOMATION_PACKAGES: PackageText[] = [
       "Un asistente de IA en tu web con una base de conocimiento que creamos nosotros, o hasta 3 procesos conectados",
       "Traspaso a una persona del equipo en el momento oportuno",
       "Un panel con tus cifras: horas ahorradas, solicitudes, errores",
-      "Formación del equipo",
+      "Enseñamos al equipo a usarlo",
       "3 meses de soporte",
+    ],
+  },
+];
+
+const CONSULTING_BENEFITS = [
+  {
+    title: "Una mirada independiente",
+    text: "No revendemos herramientas ni cobramos comisiones de proveedores, así que el consejo responde a tu tarea, no a lo que nos conviene.",
+  },
+  {
+    title: "Conclusiones por escrito",
+    text: "Después de cada sesión recibes un resumen breve: qué hemos visto, qué hacer y en qué orden.",
+  },
+  {
+    title: "Lo configuramos y te lo enseñamos",
+    text: "Cuando llevamos la IA a tu trabajo, configuramos las herramientas en tus procesos reales y enseñamos a tu equipo a usarlas con sus propias tareas.",
+  },
+  {
+    title: "Manos a la obra si es más rápido",
+    text: "Si es más rápido arreglarlo que explicarlo, trabajamos nosotros mismos en tu código y tus servicios.",
+  },
+  {
+    title: "Se descuenta del proyecto",
+    text: "El análisis de IA y el diseño del sistema se descuentan si después nos encargas la implementación.",
+  },
+  {
+    title: "Tus datos, protegidos",
+    text: "Firmamos un acuerdo de confidencialidad antes de acceder a tu código o tus datos, y te damos una guía breve sobre qué datos pueden ir a herramientas de IA y cuáles no.",
+  },
+];
+
+const CONSULTING_PACKAGES: PackageText[] = [
+  {
+    name: "Consulta",
+    term: "por hora",
+    items: [
+      "Videollamada o reunión en Valencia",
+      "Preguntas sobre IA, tu web, tu aplicación, herramientas o tecnologías",
+      "Una segunda opinión sobre el presupuesto o los plazos de otro proveedor",
+      "Un resumen por escrito después de la llamada",
+      "Trabajo directo en tu código y tus servicios: 50 € la hora",
+      "Bono de 10 horas: 500 €, válido 2 meses",
+    ],
+  },
+  {
+    name: "Análisis y diseño",
+    term: "1–4 semanas",
+    items: [
+      "Análisis de IA de tu negocio: 900 €. Un plan por escrito de qué pasar a la IA, con qué herramientas, cuánto cuesta y qué aporta",
+      "IA en tus procesos: configuramos las herramientas en tus solicitudes, documentos e informes y enseñamos a tu equipo a usarlas. Al precio de un paquete de automatización o a 50 € la hora",
+      "Auditoría técnica de tu código e infraestructura: desde 1000 €",
+      "Diseño del sistema y especificación antes del desarrollo: desde 1200 €",
+      "Agentes de IA en tu equipo de desarrollo, configurados en tu repositorio y mostrados con vuestras tareas: desde 1500 €",
+    ],
+    featured: true,
+  },
+  {
+    name: "Asesor técnico",
+    term: "al mes, hasta 8 horas",
+    items: [
+      "Participación en las decisiones técnicas",
+      "Revisión del trabajo y los presupuestos de proveedores",
+      "Ayuda para contratar desarrolladores",
+      "Llamadas cuando las necesites",
     ],
   },
 ];
@@ -538,8 +602,8 @@ export const esPricingTexts: ServiceText[] = [
         text: "Los alumnos compran cursos y entregan tareas, los profesores las corrigen y tú ves los pagos y el progreso.",
       },
       {
-        title: "Un marketplace de productos digitales",
-        text: "Los creadores suben plantillas o presets, los compradores pagan y descargan, y tú te llevas una comisión.",
+        title: "Una tienda online o un marketplace",
+        text: "Catálogo, carrito y pago, con stock y envíos. En un marketplace, los vendedores suben sus productos y tú te llevas una comisión.",
       },
       {
         title: "Reserva de espacios",
@@ -595,6 +659,63 @@ export const esPricingTexts: ServiceText[] = [
     everywhereNote:
       "Los servidores, los modelos de IA y los servicios de pago se pagan aparte, normalmente desde 20 € al mes. Te decimos el importe exacto antes de empezar.",
     detailHref: "/services/workflow-automation",
+  },
+  {
+    seoTitle: "Consultoría de desarrollo web e IA: formatos y precios",
+    name: "Consultoría",
+    lead: "Una mirada independiente a tu tecnología y a cómo usas la IA. Te explicamos cómo llevar la IA al trabajo de tu equipo y a tu desarrollo, qué herramientas y arquitectura elegir y qué arreglar primero. Si es más rápido hacerlo que explicarlo, lo hacemos nosotros.",
+    needs: [
+      "Tu pregunta o tarea",
+      "Lo que usas hoy: herramientas, código, proveedores",
+      "Accesos, si trabajamos directamente (te enseñamos a compartirlos de forma segura)",
+    ],
+    related: [
+      {
+        text: "¿Ya sabes qué quieres automatizar?",
+        label: "Automatizaciones",
+        href: "/services/automation-packages",
+      },
+      {
+        text: "¿Listo para crear una aplicación o un servicio digital?",
+        label: "Aplicaciones y servicios digitales",
+        href: "/services/web-apps",
+      },
+    ],
+    examples: [
+      {
+        title: "Un negocio que quiere quitarse rutina con IA",
+        text: "Encontramos las tareas que puede asumir la IA, configuramos las herramientas y enseñamos al equipo a usarlas.",
+      },
+      {
+        title: "Una empresa con su propio equipo de IT",
+        text: "Una revisión independiente de las decisiones ya tomadas: código, arquitectura, servidores y costes.",
+      },
+      {
+        title: "Una startup antes de desarrollar",
+        text: "Qué construir primero, con qué tecnologías, cuánto tarda y cuánto cuesta.",
+      },
+      {
+        title: "Dudas sobre un presupuesto",
+        text: "Una segunda opinión sobre la estimación, los plazos o la propuesta de otro proveedor.",
+      },
+      {
+        title: "Un equipo de desarrollo que adopta agentes de IA",
+        text: "Reglas del proyecto, comprobaciones automáticas y tests, para que los agentes aceleren al equipo sin bajar la calidad.",
+      },
+      {
+        title: "Un producto que se ha vuelto lento o caro",
+        text: "Encontramos qué lo frena o encarece las facturas y planificamos los arreglos por orden de impacto.",
+      },
+    ],
+    benefits: CONSULTING_BENEFITS,
+    packages: CONSULTING_PACKAGES,
+    everywhere: [
+      "Un resumen por escrito",
+      "Acuerdo de confidencialidad si accedemos a código o datos",
+      "Registro de las horas dedicadas",
+    ],
+    everywhereNote:
+      "Las suscripciones a herramientas de terceros y servicios de IA se pagan aparte.",
   },
 ];
 

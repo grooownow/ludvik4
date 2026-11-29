@@ -181,7 +181,10 @@ export function EsTerms() {
           En las landing pages, sitios web y automatizaciones, pagas el 50 %
           antes de empezar el trabajo y el 50 % a la entrega. Las aplicaciones y
           los servicios digitales se pagan por fases, según lo establecido en el
-          contrato.
+          contrato. Las horas de consultoría se facturan después de cada sesión;
+          los bonos de horas y el plan mensual de asesor técnico se pagan por
+          adelantado; las auditorías y el diseño de sistemas se pagan el 50 %
+          antes de empezar y el 50 % a la entrega.
         </p>
       </Part>
       <Part title="4. Entrega y aceptación">

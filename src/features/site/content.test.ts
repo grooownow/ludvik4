@@ -75,7 +75,7 @@ describe("market content", () => {
 describe("exhibition home content", () => {
   it.each([
     ["ru", 6],
-    ["en", 5],
+    ["en", 6],
   ] as const)(
     "%s has %i halls, three steps and a hidden H1",
     (market, halls) => {

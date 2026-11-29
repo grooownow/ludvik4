@@ -119,6 +119,12 @@ export const esContent: MarketContent = {
           href: "/services/automation-packages",
         },
         {
+          name: "Consultoría",
+          line: "web e IA, una segunda opinión",
+          exhibit: "consult",
+          href: "/services/consulting",
+        },
+        {
           name: "¿Otra cosa?",
           line: "pregunta: seguro que se puede",
           exhibit: "question",

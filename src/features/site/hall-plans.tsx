@@ -19,6 +19,7 @@ const NOTES: Record<Lang, Record<string, string>> = {
     q1: "Q1",
     q4: "Q4",
     fps: "60 fps",
+    review: "second opinion",
   },
   ru: {
     hero: "экран · карточки",
@@ -30,6 +31,7 @@ const NOTES: Record<Lang, Record<string, string>> = {
     q1: "I кв",
     q4: "IV кв",
     fps: "60 кадр/с",
+    review: "второе мнение",
   },
   es: {
     hero: "portada · tarjetas",
@@ -41,6 +43,7 @@ const NOTES: Record<Lang, Record<string, string>> = {
     q1: "T1",
     q4: "T4",
     fps: "60 fps",
+    review: "segunda opinión",
   },
 };
 
@@ -269,6 +272,26 @@ function plan(kind: HallExhibit, t: Record<string, string>) {
             </Note>
             <Note x={120} y={158} mid>
               {t.fps}
+            </Note>
+          </>
+        ),
+      };
+    case "consult":
+      return {
+        art: (
+          <>
+            <Ln d="M20 24 H140 V136 H20 Z" />
+            <Ln d="M34 44 H110 M34 60 H124 M34 76 H96 M34 92 H118 M34 108 H88" />
+            <Ln d="M126 92 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0" />
+            <path className="ac" pathLength={1} d="M171 111 L200 140" />
+            <path className="ac" pathLength={1} d="M140 92 l8 8 l16 -16" />
+          </>
+        ),
+        notes: (
+          <>
+            <An d="M152 60 V64" />
+            <Note x={152} y={52} mid>
+              {t.review}
             </Note>
           </>
         ),

@@ -266,7 +266,10 @@ export function TermsView() {
         <p>
           For landing pages, websites and automations, you pay 50% before work
           starts and 50% on delivery. Apps and digital services are paid for in
-          stages set out in the agreement.
+          stages set out in the agreement. Consulting hours are invoiced after
+          each session; hour packs and the monthly advisor plan are paid in
+          advance; audits and system design are paid 50% before work starts and
+          50% on delivery.
         </p>
       </Part>
       <Part title="4. Delivery and acceptance">

@@ -4,9 +4,9 @@ import type { PricingCatalog, PricingCopy } from "./pricing-catalog";
 import type { PricingPackage, PricingService } from "./pricing-draft";
 import { localizePrice, withVat } from "./vat";
 
-// The international services and prices: the same five services and three
-// packages as /uslugi, adapted for clients in Spain, the EU and beyond. Prices
-// are fixed strings set by the owner (2026-10-31), excluding VAT; see
+// The international services and prices: landing pages, websites, apps,
+// automations and consulting, three packages each, for clients in Spain, the
+// EU and beyond. Prices are fixed strings set by the owner (2026-10-31), excluding VAT; see
 // docs/superpowers/specs/2026-10-31-en-storefront-parity-design.md. Each card adds the total with
 // 21% Spanish VAT for private clients; VAT details are in the written agreement.
 
@@ -393,7 +393,7 @@ const AUTOMATION_PACKAGES: PricingPackage[] = [
       "A bot for staff or clients on WhatsApp, Telegram or another messaging app",
       "Connects up to 4 tools, for example Holded, Xero, QuickBooks, Odoo, HubSpot, Pipedrive, spreadsheets and others",
       "You approve important steps first, such as a payment or sending an order",
-      "Team training",
+      "We show your team how to use it",
       "2 months of support",
     ],
     featured: true,
@@ -407,8 +407,75 @@ const AUTOMATION_PACKAGES: PricingPackage[] = [
       "An AI assistant on your site with a knowledge base we build, or up to 3 connected processes",
       "Handover to a team member at the right moment",
       "A dashboard with your numbers: hours saved, enquiries, errors",
-      "Team training",
+      "We show your team how to use it",
       "3 months of support",
+    ],
+  },
+];
+
+const CONSULTING_BENEFITS = [
+  {
+    title: "An independent view",
+    text: "We do not resell tools or take commissions from vendors, so the advice is about your task, not about what pays us.",
+  },
+  {
+    title: "A written outcome",
+    text: "After every session you get a short summary: what we found, what to do and in what order.",
+  },
+  {
+    title: "Set up, then shown",
+    text: "When we bring AI into your work, we set the tools up in your real processes and show your team how to use them on their own tasks.",
+  },
+  {
+    title: "Hands on when it is quicker",
+    text: "If it is faster to fix it than to explain it, we work in your code and services ourselves.",
+  },
+  {
+    title: "Credited to the project",
+    text: "The AI review and the system design are credited if you then order the implementation from us.",
+  },
+  {
+    title: "Your data stays safe",
+    text: "We sign a confidentiality agreement before we get access to your code or data, and give you a short guide on what data can and cannot go into AI tools.",
+  },
+];
+
+const CONSULTING_PACKAGES: PricingPackage[] = [
+  {
+    name: "Consultation",
+    price: "€60",
+    term: "per hour",
+    items: [
+      "A video call or a meeting in Valencia",
+      "Questions about AI, your site, app, tools or stack",
+      "A second opinion on another contractor's quote or deadlines",
+      "A written summary after the call",
+      "Hands-on work in your code and services: €50 an hour",
+      "A 10-hour pack: €500, valid for 2 months",
+    ],
+  },
+  {
+    name: "Reviews and design",
+    price: "from €900",
+    term: "1–4 weeks",
+    items: [
+      "AI review of your business: €900. A written plan of what to hand to AI, with which tools, at what cost and with what effect",
+      "Bringing AI into your processes: we set the tools up in your enquiries, documents and reports and show your team how to use them. Priced as an automation package or at €50 an hour",
+      "Technical audit of your code and infrastructure: from €1,000",
+      "System design and a spec before development: from €1,200",
+      "AI agents in your development team, set up in your repository and shown on your tasks: from €1,500",
+    ],
+    featured: true,
+  },
+  {
+    name: "Technical advisor",
+    price: "€440",
+    term: "per month, up to 8 hours",
+    items: [
+      "A say in technical decisions",
+      "Reviewing contractors' work and quotes",
+      "Help hiring developers",
+      "Calls when you need them",
     ],
   },
 ];
@@ -566,8 +633,8 @@ export const internationalPricingServices: PricingService[] = [
         text: "Students buy courses and hand in work, teachers review it, and you see payments and progress.",
       },
       {
-        title: "A marketplace for digital goods",
-        text: "Creators upload templates or presets, buyers pay and download, and you take a commission.",
+        title: "An online shop or a marketplace",
+        text: "A catalogue, basket and payment, with stock and delivery. In a marketplace, sellers add their own goods and you take a commission.",
       },
       {
         title: "Venue booking",
@@ -624,6 +691,64 @@ export const internationalPricingServices: PricingService[] = [
     everywhereNote:
       "Servers, AI models and paid services are paid for separately, usually from €20 a month. We tell you the exact amount before we start.",
     detailHref: "/services/workflow-automation",
+  }),
+  service({
+    slug: "consulting",
+    seoTitle: "Web Development and AI Consulting: Formats and Prices",
+    name: "Consulting",
+    lead: "An independent look at your tech and your use of AI. We explain how to bring AI into your team's work and your development, which tools and architecture to choose, and what to fix first. If it is quicker to do it than to explain it, we do it ourselves.",
+    needs: [
+      "Your question or task",
+      "What you use today: tools, code, contractors",
+      "Access, if we work hands on (we'll show you how to share it safely)",
+    ],
+    related: [
+      {
+        text: "Already know what to automate?",
+        label: "Automations",
+        href: "/services/automation-packages",
+      },
+      {
+        text: "Ready to build an app or a digital service?",
+        label: "Apps and digital services",
+        href: "/services/web-apps",
+      },
+    ],
+    examples: [
+      {
+        title: "An owner who wants AI to take over routine",
+        text: "We find the tasks AI can take on, set the tools up and show the team how to use them.",
+      },
+      {
+        title: "A company with its own IT",
+        text: "An independent review of the decisions already made: code, architecture, servers and costs.",
+      },
+      {
+        title: "A startup before development",
+        text: "What to build first, on which stack, how long it takes and what it costs.",
+      },
+      {
+        title: "A client unsure about a quote",
+        text: "A second opinion on another contractor's estimate, deadlines or proposal.",
+      },
+      {
+        title: "A development team adopting AI agents",
+        text: "Project rules, automatic checks and tests, so agents speed the team up without lowering quality.",
+      },
+      {
+        title: "A product that got slow or costly",
+        text: "We find what slows it down or drives up the bills and plan the fixes in order of impact.",
+      },
+    ],
+    benefits: CONSULTING_BENEFITS,
+    packages: CONSULTING_PACKAGES,
+    everywhere: [
+      "A written summary",
+      "A confidentiality agreement when we access code or data",
+      "A log of the hours spent",
+    ],
+    everywhereNote:
+      "Subscriptions to third-party tools and AI services are paid for separately.",
   }),
 ];
 

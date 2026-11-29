@@ -108,6 +108,12 @@ export const ruContent: MarketContent = {
           href: "/services/automation-packages",
         },
         {
+          name: "Консалтинг",
+          line: "веб и ИИ, второе мнение",
+          exhibit: "consult",
+          href: "/services/consulting",
+        },
+        {
           name: "Что-то ещё?",
           line: "спросите — скорее всего, это возможно",
           exhibit: "question",

@@ -43,7 +43,14 @@ export type NavLink = { href: string; label: string };
  *  are `[plain, accent]`: the accent half renders in the brand pink. */
 
 export type HallExhibit =
-  "browser" | "landing" | "app" | "gears" | "widget" | "motion" | "question";
+  | "browser"
+  | "landing"
+  | "app"
+  | "gears"
+  | "widget"
+  | "motion"
+  | "consult"
+  | "question";
 
 export type HomeContent = {
   /** The label next to the mascot, with its "an animation like this" button. */
@@ -737,6 +744,12 @@ const en: MarketContent = {
           line: "the boring parts, handled",
           exhibit: "gears",
           href: "/services/automation-packages",
+        },
+        {
+          name: "Consulting",
+          line: "web and AI, a second opinion",
+          exhibit: "consult",
+          href: "/services/consulting",
         },
         {
           name: "Something else?",

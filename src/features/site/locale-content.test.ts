@@ -158,7 +158,29 @@ describe("the Russian locale of ludvik4.dev", () => {
     expect(ru.pricingServices[2]!.name).toBe("Приложения и цифровые сервисы");
     expect(
       ru.pricingServices.flatMap((s) => s.packages.map((p) => p.promo)),
-    ).toEqual(Array(12).fill(undefined));
+    ).toEqual(Array(15).fill(undefined));
+  });
+
+  it("sells consulting at the English prices, without training", () => {
+    const ru = getLocaleBundle("ru");
+    const consulting = ru.pricingServices[4]!;
+    expect(consulting.slug).toBe("consulting");
+    expect(consulting.name).toBe("Консалтинг");
+    expect(
+      consulting.packages.map((p) => [p.price.replace(/\s/g, " "), p.term]),
+    ).toEqual([
+      ["60 €", "в час"],
+      ["от 900 €", "1–4 недели"],
+      ["440 €", "в месяц, до 8 часов"],
+    ]);
+    expect(
+      ru.pricingCatalog.vat
+        ?.cardTotal?.(consulting.packages[0]!.price)
+        ?.replace(/\s/g, " "),
+    ).toBe("72,60 € с НДС");
+    expect(JSON.stringify(ru.pricingServices.slice(3))).not.toMatch(
+      /обучени|курс(?!ор)/i,
+    );
   });
 });
 
@@ -179,6 +201,23 @@ describe("the Spanish locale", () => {
     );
     expect(
       es.pricingServices.flatMap((s) => s.packages.map((p) => p.promo)),
-    ).toEqual(Array(12).fill(undefined));
+    ).toEqual(Array(15).fill(undefined));
+  });
+
+  it("sells consulting at the English prices, without training", () => {
+    const es = getLocaleBundle("es");
+    const consulting = es.pricingServices[4]!;
+    expect(consulting.slug).toBe("consulting");
+    expect(consulting.name).toBe("Consultoría");
+    expect(
+      consulting.packages.map((p) => [p.price.replace(/\s/g, " "), p.term]),
+    ).toEqual([
+      ["60 €", "por hora"],
+      ["desde 900 €", "1–4 semanas"],
+      ["440 €", "al mes, hasta 8 horas"],
+    ]);
+    expect(JSON.stringify(es.pricingServices.slice(3))).not.toMatch(
+      /formaci[oó]n|\bcursos?\b/i,
+    );
   });
 });

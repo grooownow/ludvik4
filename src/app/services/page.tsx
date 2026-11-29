@@ -11,7 +11,7 @@ import { env } from "@/lib/env";
 // Services and prices (EN only): the hub, first tab open. Each tab also has
 // its own page, /services/<slug>.
 const description =
-  "Landing pages, websites, apps and digital services, and automations: what each package includes, timelines and prices in euros.";
+  "Landing pages, websites, apps and digital services, automations and consulting: what each package includes, timelines and prices in euros.";
 
 export const metadata: Metadata = {
   title: "Services and Prices",

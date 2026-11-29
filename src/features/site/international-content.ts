@@ -632,7 +632,7 @@ export const internationalFaq = [
   {
     question: "How much does a project cost?",
     answer:
-      "Every service has three packages with published prices in euros: landing pages from €300, websites from €800, automations from €600, and apps and digital services from €2,500. The final price is fixed in a written agreement once the scope is agreed.",
+      "Every service has three packages with published prices in euros: landing pages from €300, websites from €800, automations from €600, and apps and digital services from €2,500. Consulting is €60 an hour, and hands-on work in your own systems is €50 an hour. The final price is fixed in a written agreement once the scope is agreed.",
   },
   {
     question: "How does a project start?",
