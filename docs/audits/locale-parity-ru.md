@@ -71,3 +71,14 @@ Compared paragraph by paragraph (`privacy-page.tsx`, `legal-en.tsx` vs `locales/
 | **total** | **13** |                                                                                                                                                                                                                                                         |
 
 No price, package, term or VAT mismatch exists: RU prices are derived from English at build time and every in-text figure matches. Consulting is fully present in RU. The structural root cause of the two medium case findings is that `/ru/work/*` reuses the ludvik4.ru gallery copy (`case-gallery.ts`) instead of RU texts written from `enTexts`.
+
+## Resolution (2026-11-30, branch `feat/locale-parity`)
+
+- Guides: translated (`/ru/guides/*`, noindex like the rest of /ru); menu and service pages link to them.
+- Blog: next stage, agreed with the owner.
+- noindex/hreflang/sitemap: unchanged pending the owner's decision (recommended: keep).
+- Case pages: share their cover image.
+- smallFriendFiles home card: Russian screenshot and the `/ru` app.
+- Package terms: «срок:» prefix dropped everywhere.
+- «философия» → «видение», «вашу технику» → «ваши технологии», «IT-специалистом» → «IT-отделом».
+- Gridfin and qa-pilot on /ru/work: no Russian-landing claim; «Открыть лендинг (на английском)».

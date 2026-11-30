@@ -80,5 +80,7 @@ and EUR prices (`/services`), Spain stated openly, and Spanish/EU legal pages
 became trilingual: English at the root, Spanish under `/es`, Russian under
 `/ru` (noindex; flag `RU_LOCALE_ENABLED` in `src/lib/i18n.ts`), with a header
 language switch and browser-language detection
-(`docs/superpowers/specs/2026-10-31-multilingual-dev-design.md`). Blog and
-guides stay English.
+(`docs/superpowers/specs/2026-10-31-multilingual-dev-design.md`). The blog
+stays English; since 2026-11-30 the planning guides exist in all three
+languages, and every page is kept at parity with English
+(`docs/audits/locale-parity-es.md`, `docs/audits/locale-parity-ru.md`).

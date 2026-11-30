@@ -6,6 +6,27 @@ writing detail here.
 
 ## Now
 
+**[DONE 2026-11-30 · ludvik4.dev, branch `feat/locale-parity`, merged to
+`main`] Language parity EN / ES / RU and the free first consultation.**
+Audit: `docs/audits/locale-parity-es.md`, `docs/audits/locale-parity-ru.md`
+(prices, packages and VAT already matched everywhere). Shipped on all three
+languages: package totals name the rate («incl. VAT (21%)», «IVA incl.
+(21%)», «с НДС (21%)»); a free first consultation (a call of up to 30
+minutes, owner's choice; consulting stays €60/h beyond it) above the packages
+on every service page, under the home's closing button, in step one, on
+/contact and in the form («Your idea or task»). The three planning guides are
+translated (`/es/guides`, `/ru/guides`, hreflang, ES sitemap). Audit fixes:
+work-index meta retranslated from the live EN copy (one shared object), case
+pages share their cover on /es and /ru, founder-led back in two ES
+descriptions, RU terms without «срок:», three RU translation slips, the RU
+smallFriendFiles card opens the Russian app, RU Gridfin/qa-pilot no longer
+claim a Russian landing and label theirs English. ludvik4.ru untouched
+(owner). Left as is: ES nav «Estudio» vs home «Sobre mí»; legal pages on /es
+and /ru keep no share banner (`locale-seo.ts` keeps campaign art on the home).
+**Open (owner):** /ru stays noindex unless the owner decides otherwise
+(recommended: keep, it would compete with ludvik4.ru). **Next stage
+(agreed):** translate the seven EN blog articles into ES and RU.
+
 **[DONE 2026-11-29 · ludvik4.dev, branch `feat/consulting-service`, merged to
 `main`] Consulting as a fifth service.** `/services/consulting` (EN/ES/RU) with
 three formats: consultation €60/hour (hands-on work €50/hour, 10-hour pack

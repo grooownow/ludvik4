@@ -88,3 +88,13 @@ Compared paragraph by paragraph: `legal-en.tsx:111-319` and `privacy-page.tsx:26
 | low      | 6     | Home share title/description wording; "About" → "Estudio"; case pages lack og:image; qa-pilot "(en inglés)" label (informational); "Founder-led" dropped from two service descriptions; ES legal pages lose the default og:image |
 
 What is at parity: every translatable route, the home (6 halls incl. Consulting, order, CTAs), nav/footer/mobile menu/language switch, all 5 pricing tabs incl. Consulting (prices, packages, items, terms, VAT come from EN by construction and every in-text number matches), the 3 service detail pages, the 4 case pages (texts and 30 screen captions), About, Contact + lead form labels and server messages, the 4 legal pages (incl. the new consulting payment clause), 404, hreflang and sitemap coverage.
+
+## Resolution (2026-11-30, branch `feat/locale-parity`)
+
+- Guides: translated (`/es/guides/*`), menu and service pages link to them.
+- Blog: next stage, agreed with the owner.
+- Work index meta: retranslated from the live EN copy; EN route reads the same object.
+- Service detail related guide: now the Spanish guide.
+- Case pages: share their cover image.
+- Founder-led: restored in the two service descriptions; home description says "diseñamos y desarrollamos".
+- Left as is: «Estudio» vs «Sobre mí»; ES legal pages keep no share banner (campaign art stays on the home, `locale-seo.ts`); qa-pilot "(en inglés)" is accurate.

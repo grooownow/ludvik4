@@ -33,6 +33,8 @@ visitor in their language the first time they arrive.
   build must stay as it is (the RU-build comparison gate stays).
 - Blog articles, the blog index, guides, `/gridfin`, `/qa-pilot`: stay in
   English. The switch on those pages leads to the home of the other language.
+  (Superseded for the guides on 2026-11-30: they are translated, see
+  `docs/audits/locale-parity-es.md`.)
 - No new prices, packages or legal facts. Content = the current EN site.
 - No translation service, no i18n library (the copy already lives in typed
   modules; we extend them).

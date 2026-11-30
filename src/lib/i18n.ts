@@ -102,7 +102,7 @@ export function isTranslatedPath(path: string): boolean {
 
 /**
  * Where the language switch leads from `pathname`: the same page in `target`
- * when it is translated, else the target's home (blog, guides, Gridfin…).
+ * when it is translated, else the target's home (blog, Gridfin, qa-pilot).
  */
 export function switchHref(pathname: string, target: Locale): string {
   const { path } = splitLocale(pathname);
