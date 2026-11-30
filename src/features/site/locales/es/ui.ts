@@ -79,6 +79,24 @@ export const esUi: UiCopy = {
     updated: "12 de noviembre de 2026",
     back: "Volver a Ludvik4",
   },
+  guides: {
+    crumb: "Guías",
+    eyebrow: "Herramientas para decidir",
+    title: "Guías prácticas para planificar un producto digital",
+    lead: "Plantillas breves y reutilizables para aclarar el brief de una web, elegir qué automatizar primero y fijar un límite creíble para tu MVP antes de empezar el desarrollo.",
+    open: "Abrir la guía",
+    scopeTitle: "Convierte la plantilla en un alcance de trabajo",
+    scopeBody:
+      "La guía es una ayuda para planificar, no un presupuesto. La página del servicio relacionado explica los entregables habituales, el proceso y los límites básicos de este tipo de proyecto.",
+    meta: {
+      title: "Guías para planificar un producto digital",
+      description:
+        "Plantillas prácticas de Ludvik4 para planificar una web, priorizar la automatización de procesos y acotar un MVP en torno a un recorrido completo de usuario.",
+      ogTitle: "Guías para planificar un producto digital — Ludvik4",
+      ogDescription:
+        "Herramientas prácticas para decidir en proyectos de webs, automatización y MVP.",
+    },
+  },
   notFound: {
     title: "Página no encontrada",
     body: "La página que buscas no existe o se ha movido.",

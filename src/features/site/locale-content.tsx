@@ -2,8 +2,10 @@ import type { ComponentType } from "react";
 import type { Locale } from "@/lib/i18n";
 import { enContent, type MarketContent } from "./content";
 import {
+  type InternationalGuide,
   type InternationalServicePage,
   type InternationalWorkItem,
+  internationalGuides,
   internationalServicePages,
   internationalWork,
 } from "./international-content";
@@ -17,6 +19,7 @@ import {
 import { CookiePolicyView, LegalNoticeView, TermsView } from "./legal-en";
 import { localizeHrefs } from "./localize";
 import { esContent } from "./locales/es/content";
+import { esGuides } from "./locales/es/guides";
 import { esServicePages, esWork } from "./locales/es/international-content";
 import {
   EsCookiePolicy,
@@ -27,6 +30,7 @@ import {
 import { esPricingCopy, esPricingTexts } from "./locales/es/pricing";
 import { esUi } from "./locales/es/ui";
 import { ruContent } from "./locales/ru/content";
+import { ruGuides } from "./locales/ru/guides";
 import { ruServicePages, ruWork } from "./locales/ru/international-content";
 import {
   RuCookiePolicy,
@@ -50,6 +54,8 @@ export type LocaleBundle = {
   ui: UiCopy;
   servicePages: InternationalServicePage[];
   work: InternationalWorkItem[];
+  /** The planning guides (parity audit 2026-11-30: every language has them). */
+  guides: InternationalGuide[];
   pricingServices: PricingService[];
   pricingCatalog: PricingCatalog;
   orderPrefills: Record<string, string>;
@@ -82,6 +88,7 @@ function bundle(
     locale,
     content: localizeHrefs(locale, rest.content),
     servicePages: localizeHrefs(locale, rest.servicePages),
+    guides: localizeHrefs(locale, rest.guides),
     work,
     pricingServices,
     pricingCatalog: buildInternationalCatalog(
@@ -99,6 +106,7 @@ const BUNDLES: Record<Locale, LocaleBundle> = {
     ui: enUi,
     servicePages: internationalServicePages,
     work: internationalWork,
+    guides: internationalGuides,
     pricingServices: internationalPricingServices,
     pricingCopy: enPricingLocaleCopy,
     legal: {
@@ -113,6 +121,7 @@ const BUNDLES: Record<Locale, LocaleBundle> = {
     ui: esUi,
     servicePages: esServicePages,
     work: esWork,
+    guides: esGuides,
     pricingServices: localizePricingServices("es", esPricingTexts),
     pricingCopy: esPricingCopy,
     legal: {
@@ -127,6 +136,7 @@ const BUNDLES: Record<Locale, LocaleBundle> = {
     ui: ruUi,
     servicePages: ruServicePages,
     work: ruWork,
+    guides: ruGuides,
     pricingServices: localizePricingServices("ru", ruPricingTexts),
     pricingCopy: ruPricingCopy,
     legal: {

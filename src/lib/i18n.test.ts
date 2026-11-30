@@ -22,8 +22,8 @@ describe("localizeHref", () => {
       "https://t.me/ludvik4work",
     );
     expect(localizeHref("es", "/es/services")).toBe("/es/services");
-    // English-only pages keep their English URL.
-    expect(localizeHref("es", "/guides")).toBe("/guides");
+    // English-only pages keep their English URL; the guides are translated.
+    expect(localizeHref("es", "/guides")).toBe("/es/guides");
     expect(localizeHref("ru", "/blog/some-post")).toBe("/blog/some-post");
   });
 });
@@ -48,7 +48,7 @@ describe("splitLocale", () => {
 });
 
 describe("isTranslatedPath", () => {
-  it("covers the storefront and leaves blog, guides and Gridfin out", () => {
+  it("covers the storefront and the guides, and leaves blog and Gridfin out", () => {
     for (const path of [
       "/",
       "/services",
@@ -61,10 +61,19 @@ describe("isTranslatedPath", () => {
       "/cookies",
       "/legal-notice",
       "/terms-of-service",
+      "/guides",
+      "/guides/website-project-brief",
+      "/guides/mvp-scope-one-user-journey",
     ]) {
       expect(isTranslatedPath(path), path).toBe(true);
     }
-    for (const path of ["/blog", "/blog/x", "/guides", "/gridfin", "/terms"]) {
+    for (const path of [
+      "/blog",
+      "/blog/x",
+      "/guides/unknown",
+      "/gridfin",
+      "/terms",
+    ]) {
       expect(isTranslatedPath(path), path).toBe(false);
     }
   });
@@ -102,7 +111,8 @@ describe("switchHref", () => {
 
   it("falls back to the target home on an English-only page", () => {
     expect(switchHref("/blog/some-article", "es")).toBe("/es");
-    expect(switchHref("/guides", "en")).toBe("/");
+    expect(switchHref("/gridfin", "en")).toBe("/");
+    expect(switchHref("/es/guides", "ru")).toBe("/ru/guides");
   });
 });
 

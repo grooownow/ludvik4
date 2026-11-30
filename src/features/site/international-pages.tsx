@@ -10,7 +10,6 @@ import type {
   InternationalGuide,
   InternationalServicePage,
 } from "./international-content";
-import { internationalGuides } from "./international-content";
 import { publicUrl } from "./seo";
 import { Eyebrow, Section, SiteFooter, SiteHeader } from "./site-chrome";
 
@@ -106,8 +105,10 @@ export function InternationalServiceView({
     baseUrl,
     localizeHref(locale, `/services/${service.slug}`),
   );
-  const relatedGuide = internationalGuides.find(
-    (guide) => guide.relatedService.href === `/services/${service.slug}`,
+  const relatedGuide = getLocaleBundle(locale).guides.find(
+    (guide) =>
+      guide.relatedService.href ===
+      localizeHref(locale, `/services/${service.slug}`),
   );
   const jsonLd = {
     "@context": "https://schema.org",
@@ -219,7 +220,9 @@ export function InternationalServiceView({
                 {ui.service.guideBody}
               </p>
               <Link
-                href={`/guides/${relatedGuide.slug}` as Route}
+                href={
+                  localizeHref(locale, `/guides/${relatedGuide.slug}`) as Route
+                }
                 className="text-primary mt-5 inline-block font-mono text-sm font-semibold"
               >
                 {relatedGuide.title} →
@@ -288,10 +291,16 @@ export function InternationalAboutView({ locale = "en" }: { locale?: Locale }) {
   );
 }
 
-function GuideCard({ guide }: { guide: InternationalGuide }) {
+function GuideCard({
+  guide,
+  locale,
+}: {
+  guide: InternationalGuide;
+  locale: Locale;
+}) {
   return (
     <Link
-      href={`/guides/${guide.slug}` as Route}
+      href={localizeHref(locale, `/guides/${guide.slug}`) as Route}
       className="border-border bg-card hover:border-primary/60 block rounded-2xl border p-6 transition-colors"
     >
       <p className="text-muted-foreground font-mono text-xs font-semibold tracking-widest uppercase">
@@ -302,35 +311,41 @@ function GuideCard({ guide }: { guide: InternationalGuide }) {
         {guide.summary}
       </p>
       <span className="text-primary mt-5 inline-block font-mono text-sm font-semibold">
-        Open the guide →
+        {getLocaleBundle(locale).ui.guides.open} →
       </span>
     </Link>
   );
 }
 
-export function InternationalGuideIndexView() {
+export function InternationalGuideIndexView({
+  locale = "en",
+}: {
+  locale?: Locale;
+}) {
+  const { ui, guides } = getLocaleBundle(locale);
   return (
-    <InternationalShell>
+    <InternationalShell locale={locale}>
       <div className="mx-auto max-w-5xl px-6 py-14">
-        <Breadcrumbs homeLabel="Home" items={[{ label: "Guides" }]} />
+        <LocaleBreadcrumbs
+          locale={locale}
+          items={[{ label: ui.guides.crumb }]}
+        />
         <div className="mt-10 max-w-3xl">
-          <Eyebrow>Decision tools</Eyebrow>
+          <Eyebrow>{ui.guides.eyebrow}</Eyebrow>
           <h1 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
-            Practical guides for planning a digital product
+            {ui.guides.title}
           </h1>
           <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
-            Short, reusable worksheets for clarifying a website brief, choosing
-            an automation opportunity, and defining a credible MVP boundary
-            before development starts.
+            {ui.guides.lead}
           </p>
         </div>
         <div className="mt-10 grid gap-5">
-          {internationalGuides.map((guide) => (
-            <GuideCard key={guide.slug} guide={guide} />
+          {guides.map((guide) => (
+            <GuideCard key={guide.slug} guide={guide} locale={locale} />
           ))}
         </div>
       </div>
-      <EnquiryCta />
+      <EnquiryCta locale={locale} />
     </InternationalShell>
   );
 }
@@ -338,11 +353,19 @@ export function InternationalGuideIndexView() {
 export function InternationalGuideView({
   guide,
   baseUrl,
+  locale = "en",
 }: {
   guide: InternationalGuide;
   baseUrl: string;
+  locale?: Locale;
 }) {
-  const url = publicUrl("en", baseUrl, `/guides/${guide.slug}`);
+  const { ui } = getLocaleBundle(locale);
+  const home = `${baseUrl}${localizeHref(locale, "/")}`.replace(/(.)\/$/, "$1");
+  const url = publicUrl(
+    "en",
+    baseUrl,
+    localizeHref(locale, `/guides/${guide.slug}`),
+  );
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -356,7 +379,7 @@ export function InternationalGuideView({
         dateModified: "2026-08-11",
         author: { "@id": `${baseUrl}/#organization` },
         publisher: { "@id": `${baseUrl}/#organization` },
-        inLanguage: "en",
+        inLanguage: locale,
         mainEntityOfPage: url,
       },
       {
@@ -365,14 +388,14 @@ export function InternationalGuideView({
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
-            item: `${baseUrl}/`,
+            name: ui.breadcrumbs.home,
+            item: locale === "en" ? `${baseUrl}/` : home,
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Guides",
-            item: `${baseUrl}/guides`,
+            name: ui.guides.crumb,
+            item: `${baseUrl}${localizeHref(locale, "/guides")}`,
           },
           {
             "@type": "ListItem",
@@ -386,16 +409,16 @@ export function InternationalGuideView({
   };
 
   return (
-    <InternationalShell>
+    <InternationalShell locale={locale}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
       <div className="mx-auto max-w-5xl px-6 py-14">
-        <Breadcrumbs
-          homeLabel="Home"
+        <LocaleBreadcrumbs
+          locale={locale}
           items={[
-            { label: "Guides", href: "/guides" as Route },
+            { label: ui.guides.crumb, href: "/guides" },
             { label: guide.title },
           ]}
         />
@@ -479,12 +502,10 @@ export function InternationalGuideView({
 
           <section className="border-pink-soft border-t pt-10">
             <h2 className="text-2xl font-semibold tracking-tight">
-              Turn the worksheet into a delivery scope
+              {ui.guides.scopeTitle}
             </h2>
             <p className="text-muted-foreground mt-4 max-w-3xl leading-relaxed">
-              The guide is a planning aid, not an estimate. The related service
-              page explains the normal deliverables, process, and baseline
-              boundaries for this kind of engagement.
+              {ui.guides.scopeBody}
             </p>
             <Link
               href={guide.relatedService.href as Route}
@@ -495,7 +516,7 @@ export function InternationalGuideView({
           </section>
         </div>
       </Section>
-      <EnquiryCta />
+      <EnquiryCta locale={locale} />
     </InternationalShell>
   );
 }

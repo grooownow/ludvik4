@@ -54,7 +54,7 @@ export function localizeHref(locale: Locale, href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   if (locale === DEFAULT_LOCALE) return href;
   if (splitLocale(href).locale !== DEFAULT_LOCALE) return href;
-  // Blog, guides, Gridfin and qa-pilot exist in English only.
+  // Blog, Gridfin and qa-pilot exist in English only.
   if (!isTranslatedPath(href)) return href;
   const prefix = localePrefix(locale);
   if (href === "/") return prefix;
@@ -90,6 +90,8 @@ const TRANSLATED = [
   // Every ludvik4.dev work (DEV_CASE_SLUGS in src/features/site/case-slugs.ts).
   /^\/work(\/(smallfriendfiles|gridfin|secret-santa|qa-pilot))?$/,
   /^\/(about|contact|privacy|cookies|legal-notice|terms-of-service)$/,
+  // The planning guides (internationalGuides in src/features/site).
+  /^\/guides(\/(website-project-brief|automation-priority-scorecard|mvp-scope-one-user-journey))?$/,
 ];
 
 /** Whether an English path has Spanish and Russian versions. */

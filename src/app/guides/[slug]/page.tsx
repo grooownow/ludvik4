@@ -4,6 +4,7 @@ import {
   getInternationalGuide,
   InternationalGuideView,
   internationalGuides,
+  languageAlternates,
 } from "@/features/site";
 import { env } from "@/lib/env";
 
@@ -29,7 +30,7 @@ export async function generateMetadata({
   return {
     title: guide.title,
     description: guide.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...languageAlternates(path) },
     openGraph: {
       title: guide.title,
       description: guide.description,

@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { getInternationalGuide } from "./international-content";
+import { getLocaleBundle } from "./locale-content";
 import {
   InternationalGuideIndexView,
   InternationalGuideView,
@@ -37,4 +38,47 @@ describe("International guides", () => {
     ).toHaveAttribute("href", "/services/workflow-automation");
     expect(container.innerHTML).toContain('"@type":"Article"');
   });
+
+  it.each([
+    ["es", "Guías", "Abrir la guía"],
+    ["ru", "Гайды", "Открыть гайд"],
+  ] as const)(
+    "%s: the hub and a guide speak the language and link within it",
+    (locale, crumb, open) => {
+      const { container, unmount } = render(
+        <InternationalGuideIndexView locale={locale} />,
+      );
+      const main = container.querySelector("main")!;
+      expect(main).toHaveTextContent(crumb);
+      expect(main).toHaveTextContent(open);
+      expect(main).not.toHaveTextContent(/Open the guide|Decision tools/);
+      const cards = [...main.querySelectorAll('a[href*="/guides/"]')];
+      expect(cards).toHaveLength(3);
+      for (const a of cards) {
+        expect(a.getAttribute("href")).toMatch(
+          new RegExp(`^/${locale}/guides/`),
+        );
+      }
+      unmount();
+
+      const guide = getLocaleBundle(locale).guides[1]!;
+      const page = render(
+        <InternationalGuideView
+          guide={guide}
+          baseUrl="https://ludvik4.dev"
+          locale={locale}
+        />,
+      );
+      const pageMain = page.container.querySelector("main")!;
+      expect(pageMain).not.toHaveTextContent(
+        /Turn the worksheet into a delivery scope/,
+      );
+      expect(
+        page.container.querySelector(
+          `a[href="/${locale}/services/workflow-automation"]`,
+        ),
+      ).not.toBeNull();
+      expect(page.container.innerHTML).toContain(`"inLanguage":"${locale}"`);
+    },
+  );
 });

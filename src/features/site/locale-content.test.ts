@@ -260,3 +260,36 @@ describe("ludvik4.dev/ru matches EN where the ludvik4.ru copy differed", () => {
     }
   });
 });
+
+// Parity audit 2026-11-30: the planning guides exist in every language, with
+// the English structure, and link within the reader's language.
+describe.each(["es", "ru"] as const)("%s planning guides", (locale) => {
+  const enGuides = getLocaleBundle("en").guides;
+  const guides = getLocaleBundle(locale).guides;
+
+  it("mirror the English guides: same slugs, sections, rows and decisions", () => {
+    expect(guides.map((g) => g.slug)).toEqual(enGuides.map((g) => g.slug));
+    guides.forEach((guide, i) => {
+      const source = enGuides[i]!;
+      expect(guide.sections.map((s) => s.items.length)).toEqual(
+        source.sections.map((s) => s.items.length),
+      );
+      expect(guide.worksheet).toHaveLength(source.worksheet.length);
+      expect(guide.decisions).toHaveLength(source.decisions.length);
+      expect(guide.title).not.toBe(source.title);
+    });
+  });
+
+  it("send the reader to the service page in the same language", () => {
+    for (const guide of guides) {
+      expect(guide.relatedService.href).toMatch(
+        new RegExp(`^/${locale}/services/`),
+      );
+    }
+  });
+
+  it("are linked from the menu in the same language", () => {
+    const nav = getLocaleBundle(locale).content.nav.links;
+    expect(nav.map((l) => l.href)).toContain(`/${locale}/guides`);
+  });
+});

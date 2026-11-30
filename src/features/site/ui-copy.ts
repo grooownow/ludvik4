@@ -65,6 +65,17 @@ export type UiCopy = {
     back: string;
   };
   notFound: { title: string; body: string; cta: string };
+  /** The planning guides' chrome (/guides and its pages). */
+  guides: {
+    crumb: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    open: string;
+    scopeTitle: string;
+    scopeBody: string;
+    meta: PageMeta & { ogTitle: string; ogDescription: string };
+  };
   meta: {
     services: PageMeta;
     about: PageMeta & { ogTitle: string; ogDescription: string };
@@ -159,6 +170,24 @@ export const enUi: UiCopy = {
     updatedLabel: "Last updated:",
     updated: "12 November 2026",
     back: "Back to Ludvik4",
+  },
+  guides: {
+    crumb: "Guides",
+    eyebrow: "Decision tools",
+    title: "Practical guides for planning a digital product",
+    lead: "Short, reusable worksheets for clarifying a website brief, choosing an automation opportunity, and defining a credible MVP boundary before development starts.",
+    open: "Open the guide",
+    scopeTitle: "Turn the worksheet into a delivery scope",
+    scopeBody:
+      "The guide is a planning aid, not an estimate. The related service page explains the normal deliverables, process, and baseline boundaries for this kind of engagement.",
+    meta: {
+      title: "Digital Product Planning Guides",
+      description:
+        "Practical Ludvik4 worksheets for planning a website, prioritising workflow automation, and scoping an MVP around one complete user journey.",
+      ogTitle: "Digital Product Planning Guides — Ludvik4",
+      ogDescription:
+        "Practical decision tools for website, automation, and MVP projects.",
+    },
   },
   notFound: {
     title: "Page not found",

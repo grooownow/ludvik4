@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { InternationalGuideIndexView } from "@/features/site";
+import {
+  InternationalGuideIndexView,
+  languageAlternates,
+  uiFor,
+} from "@/features/site";
 import { env } from "@/lib/env";
 
+// The same copy object the /es and /ru guides pages translate.
+const meta = uiFor("en").guides.meta;
+
 export const metadata: Metadata = {
-  title: "Digital Product Planning Guides",
-  description:
-    "Practical Ludvik4 worksheets for planning a website, prioritising workflow automation, and scoping an MVP around one complete user journey.",
-  alternates: { canonical: "/guides" },
+  title: meta.title,
+  description: meta.description,
+  alternates: { canonical: "/guides", ...languageAlternates("/guides") },
   openGraph: {
-    title: "Digital Product Planning Guides — Ludvik4",
-    description:
-      "Practical decision tools for website, automation, and MVP projects.",
+    title: meta.ogTitle,
+    description: meta.ogDescription,
     url: "/guides",
   },
 };
