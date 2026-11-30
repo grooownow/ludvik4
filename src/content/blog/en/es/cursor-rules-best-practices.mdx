@@ -1,0 +1,202 @@
+---
+title: "Cómo escribir Cursor Rules breves que de verdad se apliquen"
+description: "Cursor Rules en la práctica: Always Apply, activación inteligente, por globs o manual, menos duplicación e instrucciones conectadas a comprobaciones reales."
+date: "2026-09-23"
+draft: true
+cover: /blog/cursor-rules-best-practices/card.jpg
+coverAlt: "Un conjunto compacto de Cursor Rules conectado a cuatro modos de activación con alcance"
+---
+
+Unas buenas Cursor Rules son instrucciones de proyecto breves, con un alcance
+claro y un resultado verificable. Le dan al agente el contexto que necesita
+para los archivos o el procedimiento en curso, sin pretender sustituir a la
+documentación, las especificaciones, los tests y la CI.
+
+La mayoría de los conjuntos de reglas no fallan por falta de detalle. Crecen
+hasta convertirse en un historial de todos los errores anteriores, se cargan
+todas a la vez y empiezan a contradecirse entre sí. El agente recibe más tokens
+y menos claridad.
+
+## Elige primero el mecanismo de activación
+
+Las [Cursor Project Rules](https://cursor.com/docs/rules) viven en
+`.cursor/rules/*.mdc`. El frontmatter controla cuándo entra una regla en el
+contexto. La elección de la activación forma parte del significado de la regla,
+no es un detalle de implementación. Para ver dónde termina lo que vale para todo
+el proyecto y empieza lo específico de cada herramienta, consulta
+[AGENTS.md vs CLAUDE.md vs Cursor
+Rules](/blog/agents-md-vs-claude-md-vs-cursor-rules).
+
+### Always Apply
+
+Reserva este modo para un conjunto pequeño de invariantes realmente globales:
+
+- el gestor de paquetes y el comando principal de desarrollo;
+- el lenguaje principal y el formateador;
+- un límite de arquitectura crítico;
+- la secuencia obligatoria de gates antes de un release;
+- la prohibición de editar archivos generados.
+
+Una regla que solo afecta a la base de datos no debería estar siempre activa.
+El contexto global es el más caro, porque compite con todas las tareas.
+
+### Apply to Specific Files
+
+Usa patrones cuando el alcance se puede expresar con una ruta:
+
+- `src/db/**` para esquemas y migraciones;
+- `src/**/*.test.*` para las convenciones de testing;
+- `src/app/**/page.tsx` para los límites de las rutas;
+- `infra/**` para la configuración de despliegue.
+
+El patrón debe identificar los archivos en los que hay que aplicar la
+instrucción, no todos los archivos que el texto mencione de pasada.
+
+### Apply Intelligently
+
+Este modo encaja con conocimiento temático que no tiene una ruta estable: una
+revisión de rendimiento, una auditoría de accesibilidad o el manejo de una API
+externa. La descripción tiene que indicar un disparador concreto; si no, el
+agente no puede decidir cuándo pedir la regla.
+
+### Apply Manually
+
+Usa reglas manuales para procedimientos poco frecuentes, como un release, una
+actualización de dependencias, la revisión de un incidente o una migración de
+versión mayor. Estas instrucciones no tienen por qué ocupar el contexto de una
+tarea normal de desarrollo de una funcionalidad.
+
+## Una regla, un contrato
+
+Un archivo `project-rules.mdc` que cubre React, SQL, Git, despliegue y tono de
+voz no se puede acotar correctamente. Dividir por contratos mantiene las reglas
+breves y hace explícita la activación:
+
+```text
+.cursor/rules/
+  architecture.mdc
+  database-migrations.mdc
+  frontend-accessibility.mdc
+  testing.mdc
+  release.mdc
+```
+
+El nombre debe decir qué protege la regla. `important.mdc` y `misc.mdc`
+esconden la intención e invitan a ir añadiendo más cosas sin relación entre sí.
+
+## Escribe instrucciones observables
+
+«Escribe código de alta calidad» no se puede verificar. «Valida los datos de la
+petición con el esquema del proyecto antes de usarlos en cada ruta del
+servidor» establece un límite observable.
+
+Una regla sólida contiene:
+
+1. **Contexto:** dónde se aplica.
+2. **Acción:** qué debe hacer o evitar el agente.
+3. **Verificación:** qué comando o test demuestra el resultado.
+4. **Excepción:** dónde la regla no se aplica a propósito.
+5. **Referencia:** dónde vive el contrato completo, si es largo.
+
+Por ejemplo:
+
+```md
+---
+description: Validate external input in server routes and actions
+globs: "src/app/**/{route,actions}.ts"
+alwaysApply: false
+---
+
+- Parse request data with the project schema before use.
+- Return the existing typed validation error; do not invent a second format.
+- Run `pnpm test --filter server-input` after changing this boundary.
+- Full contract: `docs/rules/security.md`.
+```
+
+La regla no repite el documento de seguridad. Aporta la parte relevante y
+nombra la comprobación.
+
+## No guardes hechos que el repositorio ya expone
+
+Un agente puede leer `package.json`, los tipos instalados y el código vecino.
+Las reglas aportan valor con el contexto que no es obvio: por qué existe un
+límite de arquitectura, una secuencia obligatoria, un caso límite peligroso o
+un comando que es fácil pasar por alto.
+
+Malos candidatos:
+
+- la lista completa de dependencias;
+- documentación del framework copiada;
+- un mapa de todos los directorios;
+- un estilo que ya impone un formateador;
+- los requisitos de una funcionalidad concreta en curso;
+- ejemplos largos que ya están en el código.
+
+Buenos candidatos:
+
+- «el middleware no hace llamadas de red porque se ejecuta en el límite del
+  edge»;
+- «una migración ya aplicada no se edita nunca; se crea una migración nueva»;
+- «un test nuevo solo está terminado después de demostrar una ejecución en la
+  que falla»;
+- «esta operación externa requiere una clave de idempotencia».
+
+## AGENTS.md y Cursor Rules no deberían competir
+
+Cursor admite archivos `AGENTS.md` en la raíz y anidados como instrucciones en
+Markdown plano. Un reparto útil es este:
+
+- `AGENTS.md` para el mapa del proyecto, los comandos y las invariantes
+  globales;
+- `.cursor/rules/*.mdc` para el contexto selectivo y los procedimientos
+  específicos de Cursor;
+- `docs/specs/` para el contrato de un cambio concreto;
+- lint, tests y hooks para la verificación automática.
+
+Cuando el mismo párrafo se copia en varios archivos, elige un documento
+canónico y deja referencias breves. La duplicación no aporta fiabilidad; lo que
+crea son varias versiones futuras de la regla.
+
+## Una regla no es enforcement
+
+Las Cursor Rules colocan instrucciones en el contexto del modelo. No garantizan
+que todas las acciones las cumplan. Lleva a las herramientas las restricciones
+que se pueden comprobar automáticamente:
+
+- un formateador para el formato;
+- un linter para los límites estáticos;
+- un type checker para la forma de los datos y de la API;
+- tests para el comportamiento;
+- hooks para las llamadas prohibidas o las precondiciones obligatorias;
+- la CI para la secuencia final de gates.
+
+Las reglas explican cómo pasar las comprobaciones y por qué existen. Eso es
+esencial, pero es otro papel.
+
+## Cómo reducir un conjunto de reglas existente
+
+Audítalo en este orden:
+
+1. Haz una lista de todas las reglas Always Apply.
+2. Pregúntate si cada una es relevante para todas las tareas.
+3. Separa los procedimientos acotados por ruta, por relevancia y manuales.
+4. Elimina los hechos que el agente puede descubrir en el código.
+5. Resuelve las contradicciones en torno a una única fuente canónica.
+6. Conecta cada afirmación crítica con una comprobación.
+7. Añade un aviso de revisión a las reglas sobre APIs de herramientas que
+   cambian rápido.
+
+Después de la reducción, prueba con una tarea real. ¿Puede el agente identificar
+la regla relevante y el gate obligatorio sin cargar instrucciones que no vienen
+al caso?
+
+No añadas una regla después de cada error. Primero clasifica la causa: si falta
+contexto del proyecto, va en una regla; un requisito ambiguo va en la
+especificación; una comprobación ausente va en los tests o en los gates; un
+cambio en la API de una herramienta va en la integración; una excepción
+razonable necesita un límite más estrecho.
+
+¿Necesitas convertir un prompt enorme de Cursor en un sistema de trabajo para el
+repositorio? [Describe el proyecto y las reglas actuales](/#contact). Puedo
+ayudarte a separar los contextos, eliminar la duplicación y conectar las
+restricciones críticas con gates que se puedan hacer cumplir.

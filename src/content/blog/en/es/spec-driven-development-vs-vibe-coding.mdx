@@ -1,0 +1,164 @@
+---
+title: "Spec-driven development vs vibe coding: qué cambia después del prototipo"
+description: "Comparativa práctica de spec-driven development y vibe coding: velocidad de exploración, intención duradera, tests, revisión y paso del prototipo al producto."
+date: "2026-08-15"
+draft: true
+---
+
+Spec-driven development y vibe coding son dos modos de desarrollo de software
+asistido por IA con formas distintas de preservar la intención. En spec-driven
+development, el comportamiento esperado se escribe como un contrato verificable
+que guía la planificación, la implementación y la validación. En vibe coding, la
+intención evoluciona en una conversación con el modelo y el resultado se juzga
+en un ciclo interactivo rápido.
+
+Los dos modos pueden producir código útil. La pregunta decisiva es **qué tiene
+que sobrevivir a la sesión actual**: solo una idea descubierta o, además, un
+contrato reproducible para el siguiente cambio.
+
+## Qué es vibe coding
+
+Andrej Karpathy acuñó el término [vibe
+coding](https://x.com/karpathy/status/1886192184808149383) en 2025 para
+describir una forma de trabajar en la que el desarrollador acepta las
+sugerencias del modelo, ejecuta el resultado, le pasa los errores y sigue
+adelante sin entender cada línea.
+
+No es sinónimo de cualquier desarrollo asistido por IA. Cuando un ingeniero
+define los requisitos, lee el diff, comprueba los invariantes y responde del
+resultado, la IA es una herramienta de implementación. El vibe coding empieza
+cuando el contrato principal vive en la conversación y en la impresión de que el
+resultado parece funcionar.
+
+Este modo es útil para explorar:
+
+- comprobar si una integración es viable;
+- construir un prototipo de interfaz desechable;
+- comparar enfoques para un problema de procesamiento de datos;
+- crear un script interno de bajo riesgo;
+- descubrir incógnitas antes de fijar los requisitos.
+
+Su punto fuerte es la poca distancia entre una hipótesis y un resultado
+observable.
+
+## Qué es spec-driven development
+
+Spec-driven development convierte la especificación en un contrato activo entre
+la intención y la implementación. Describe el comportamiento observable, los
+límites, los caminos de error y los criterios de aceptación antes de que el
+agente elija el código.
+
+[GitHub Spec Kit](https://github.github.com/spec-kit/) empaqueta una versión de
+este flujo como `Spec → Plan → Tasks → Implement`. Cada artefacto acota el
+espacio de soluciones: la spec recoge el qué y el porqué, el plan explica cómo
+encaja en el sistema, las tareas ordenan los cambios y la implementación se
+valida frente a la intención original.
+
+SDD no exige saberlo todo de antemano. Las incógnitas se convierten en preguntas
+explícitas. Las decisiones entran en el plan. Un descubrimiento hecho durante la
+implementación vuelve a la especificación cuando cambia el comportamiento
+esperado.
+
+## El límite después del prototipo
+
+Un prototipo responde a si una idea puede funcionar y qué sensación transmite.
+Una versión de producto tiene que responder a otras preguntas:
+
+- ¿Qué pasa con una entrada no válida?
+- ¿Qué datos se guardan y quién puede verlos?
+- ¿Qué pasa cuando una integración no está disponible?
+- ¿Qué comportamiento cuenta como regresión?
+- ¿Cómo continuará el trabajo otro ingeniero?
+- ¿Cómo se puede revertir el cambio de forma segura?
+
+El contexto de la conversación puede bastar mientras estas preguntas no
+importen. En cuanto el resultado tiene usuarios, datos, dinero o una obligación
+de soporte, la intención implícita se convierte en un riesgo. Pasar a SDD no es
+admitir que el prototipo era malo. Refleja que la ambigüedad ha empezado a salir
+más cara.
+
+## Qué cambia en el flujo de trabajo
+
+### Un prompt se convierte en un contrato
+
+Una petición de vibe coding puede optimizar el resultado más inmediato: «añade
+la subida de CSV y muestra un gráfico». Un contrato SDD define los formatos
+permitidos, los errores de parseo, los estados vacíos, las expectativas de
+accesibilidad y los criterios de aceptación para darlo por terminado.
+
+### Una ejecución correcta deja de ser la única comprobación
+
+Un prototipo puede aceptarse tras probar a mano un único camino. Una release
+necesita tests de contrato, análisis estático, revisión y un build de
+producción. Un test tiene que poder fallar cuando se incumple el requisito; si
+no, no demuestra el comportamiento.
+
+### El diff pasa a ser algo de lo que hay que rendir cuentas
+
+La velocidad de generación no elimina los cambios colaterales. SDD limita en el
+plan los puntos que se tocan y exige explicar las desviaciones. Eso reduce la
+probabilidad de que un agente cambie en silencio la arquitectura o la forma de
+los datos mientras añade una funcionalidad.
+
+### Las decisiones sobreviven al chat
+
+Una nueva sesión del agente no debería reconstruir los requisitos a partir del
+código y de suposiciones. Las especificaciones, las decisiones de arquitectura y
+las reglas del proyecto se convierten en memoria externa. La conversación sigue
+siendo material de trabajo, no la única fuente de verdad.
+
+## SDD no es waterfall ni BDD
+
+A veces se confunde SDD con una especificación enorme que se termina antes de
+escribir una sola línea de código. A diferencia de waterfall, puede ser
+iterativo: el contrato se refina a medida que aparecen restricciones y la
+entrega puede avanzar en pequeñas porciones verticales.
+
+BDD expresa el comportamiento mediante ejemplos y escenarios; TDD empieza por un
+test ejecutable. Ambos pueden formar parte de SDD, pero ninguno es el sistema
+completo. La spec une propósito, límites y criterios de aceptación. BDD y TDD
+aportan formas de verificar partes de ese contrato.
+
+## Un enfoque híbrido práctico
+
+Un proceso disciplinado no necesita prohibir el vibe coding. Puede limitarlo a
+la fase de exploración:
+
+1. Formula la hipótesis y el riesgo aceptable.
+2. Construye un prototipo desechable en una rama o un directorio aislados.
+3. Anota lo aprendido: restricciones de la API, decisiones de UX y forma de los
+   datos.
+4. Decide qué código sirve como evidencia y qué código está listo para
+   producción.
+5. Escribe la spec del producto y los criterios de aceptación antes de
+   implementar.
+6. Implementa, demuestra que los tests pueden fallar y revisa el diff frente a
+   la spec.
+
+Así se conserva la velocidad de exploración sin arrastrar decisiones
+accidentales a producción.
+
+## Cuándo la transición es imprescindible
+
+Un contrato duradero importa sobre todo cuando un cambio afecta a:
+
+- autenticación, permisos o datos personales;
+- pagos, cuotas u operaciones irreversibles;
+- migraciones de datos y compatibilidad;
+- varios sistemas o equipos;
+- una API pública;
+- un flujo de trabajo que otra persona tendrá que operar después de la entrega.
+
+Un experimento visual puede necesitar solo unos pocos criterios precisos. Un
+flujo crítico necesita más profundidad. La cantidad de especificación debe
+depender del coste de un fallo, no del gusto por el ceremonial.
+
+El vibe coding optimiza el descubrimiento del siguiente resultado. Spec-driven
+development optimiza la intención duradera, la verificación y la mantenibilidad.
+Usa el primero cuando el código te ayuda a encontrar la respuesta; usa el
+segundo cuando el código se convierte en una obligación.
+
+Si un prototipo ha demostrado la idea y el siguiente paso es una primera versión
+acotada, [describe el proyecto](/#contact). Puedo ayudarte a convertir el
+recorrido de usuario, las incógnitas y los límites de fallo en un contrato apto
+para llevar a producción.
