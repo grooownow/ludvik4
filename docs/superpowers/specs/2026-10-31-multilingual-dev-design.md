@@ -94,7 +94,9 @@ Open Graph text.
 - ES pages: indexable, in the sitemap, with `hreflang` alternates
   `en` / `es` / `x-default` (→ EN) on every translated page.
 - RU pages: `noindex, follow`, not in the sitemap, no `hreflang` entry
-  (ludvik4.ru is the Russian site in search).
+  (ludvik4.ru is the Russian site in search). **Superseded 2026-11-30:** the
+  owner opened /ru for search; RU pages are indexed, in the sitemap and in
+  hreflang like ES (`src/features/site/locale-seo.ts`).
 - Canonical of each localized page is itself.
 
 ## `<html lang>`

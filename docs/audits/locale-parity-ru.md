@@ -74,9 +74,9 @@ No price, package, term or VAT mismatch exists: RU prices are derived from Engli
 
 ## Resolution (2026-11-30, branch `feat/locale-parity`)
 
-- Guides: translated (`/ru/guides/*`, noindex like the rest of /ru); menu and service pages link to them.
+- Guides: translated (`/ru/guides/*`, indexed with the rest of /ru since `feat/ru-indexing`); menu and service pages link to them.
 - Blog: next stage, agreed with the owner.
-- noindex/hreflang/sitemap: unchanged pending the owner's decision (recommended: keep).
+- noindex/hreflang/sitemap: owner opened /ru for search the same day (branch `feat/ru-indexing`): indexed, in the sitemap and hreflang.
 - Case pages: share their cover image.
 - smallFriendFiles home card: Russian screenshot and the `/ru` app.
 - Package terms: «срок:» prefix dropped everywhere.

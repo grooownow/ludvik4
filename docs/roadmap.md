@@ -23,9 +23,10 @@ smallFriendFiles card opens the Russian app, RU Gridfin/qa-pilot no longer
 claim a Russian landing and label theirs English. ludvik4.ru untouched
 (owner). Left as is: ES nav «Estudio» vs home «Sobre mí»; legal pages on /es
 and /ru keep no share banner (`locale-seo.ts` keeps campaign art on the home).
-**Open (owner):** /ru stays noindex unless the owner decides otherwise
-(recommended: keep, it would compete with ludvik4.ru). **Next stage
-(agreed):** translate the seven EN blog articles into ES and RU.
+**Follow-up 2026-11-30 (branch `feat/ru-indexing`):** the owner opened /ru
+for search («мы сейчас не работаем с сайтом в зоне ру»): RU pages are
+indexable, in the sitemap and in every hreflang set (en/es/ru/x-default).
+**Next stage (agreed):** translate the seven EN blog articles into ES and RU.
 
 **[DONE 2026-11-29 · ludvik4.dev, branch `feat/consulting-service`, merged to
 `main`] Consulting as a fifth service.** `/services/consulting` (EN/ES/RU) with
@@ -257,8 +258,9 @@ switch leads to that language's home). Header language switch (EN/ES/RU,
 burger-menu glass panel) saves the choice in the `ludvik4_lang` cookie +
 localStorage; `src/middleware.ts` opens a visitor's saved language, else the
 browser language (`Accept-Language`), EN build only, never for bots.
-Feature flag: `RU_LOCALE_ENABLED` in `src/lib/i18n.ts` (on). `/ru` is
-`noindex` and out of hreflang/sitemap; ES is in both. Prices are never typed
+Feature flag: `RU_LOCALE_ENABLED` in `src/lib/i18n.ts` (on). `/ru` was
+`noindex` and out of hreflang/sitemap until 2026-11-30; since then ES and RU
+are both indexed, in the sitemap and in hreflang. Prices are never typed
 in translations: ES/RU take the EN price by position (`1500 €`,
 `от 1 500 €`), VAT label per language. Spanish uses «tú» (es-ES); Russian
 reuses approved ludvik4.ru wording minus everything Russia-specific. The lead

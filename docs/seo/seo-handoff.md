@@ -194,6 +194,7 @@ Russian owner review copy: `tmp-review/seo-plan-spain-2026-11-12.ru.md`
 - Current root sitemap: 54 URLs (35 EN/root, 19 ES), all 200/indexable/self-
   canonical in the raw crawl. All ES pairs have reciprocal EN/ES/x-default
   alternates. `/ru` stays intentionally noindex and outside the sitemap.
+  (Superseded 2026-11-30: /ru is indexed, in the sitemap and hreflang.)
 - GSC root sitemap: Success, 54 discovered, last read 2026-11-12. Gridfin
   sitemap: Success, 8 discovered, last read 2026-11-11. No resubmission needed
   for the unchanged root sitemap.

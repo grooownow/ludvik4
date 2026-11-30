@@ -78,7 +78,8 @@ international storefront took over the RU offer: five services with packages
 and EUR prices (`/services`), Spain stated openly, and Spanish/EU legal pages
 (`/legal-notice`, `/cookies`, `/terms-of-service`). The same day ludvik4.dev
 became trilingual: English at the root, Spanish under `/es`, Russian under
-`/ru` (noindex; flag `RU_LOCALE_ENABLED` in `src/lib/i18n.ts`), with a header
+`/ru` (flag `RU_LOCALE_ENABLED` in `src/lib/i18n.ts`; indexed, in the sitemap
+and hreflang since 2026-11-30, noindex before), with a header
 language switch and browser-language detection
 (`docs/superpowers/specs/2026-10-31-multilingual-dev-design.md`). The blog
 stays English; since 2026-11-30 the planning guides exist in all three

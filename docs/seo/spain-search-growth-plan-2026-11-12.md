@@ -94,6 +94,8 @@ Reconcile them as the first implementation task after reviewing this plan.
    optional service files return non-HTML responses. All 19 ES pages have
    reciprocal EN/ES/x-default hreflang. Russian `/ru` remains intentionally
    noindex and outside the sitemap. Do not remove that boundary as an SEO fix.
+   (Superseded 2026-11-30: the owner opened /ru for search; it is now in the
+   sitemap and hreflang.)
 2. **A specific EN exception persists.** `/services/workflow-automation` is
    discovered but not indexed in GSC. `/qa-pilot` and `/gridfin/pt-br` share
    that aggregate state. Investigate the EN automation page's value and links;
