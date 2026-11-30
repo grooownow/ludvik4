@@ -262,7 +262,7 @@ export function buildSitemap(
     }
   }
 
-  // ludvik4.dev's Spanish pages (Russian ones are noindex: never listed).
+  // ludvik4.dev's translated pages, in every indexed language (/es, /ru).
   if (market === "en") {
     for (const locale of sitemapLocales()) {
       for (const entry of [...entries]) {

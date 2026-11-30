@@ -7,7 +7,7 @@ describe("market-scoped SEO service files", () => {
 
     expect(body).toContain("Owner: Ludvik4");
     expect(body).toContain("Site: https://ludvik4.dev/");
-    expect(body).toContain("Language: English");
+    expect(body).toContain("Language: English, Spanish (/es), Russian (/ru)");
     expect(body).toContain("Sitemap: https://ludvik4.dev/sitemap.xml");
     expect(body).toContain("LLM overview: https://ludvik4.dev/llms.txt");
     expect(body).not.toContain("ludvik4.ru");

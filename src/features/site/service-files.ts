@@ -13,7 +13,7 @@ Location: ${isEnglish ? "Valencia, Spain · Remote · Worldwide" : "Remote"}
 
 /* SITE */
 
-Language: ${isEnglish ? "English" : "Russian"}
+Language: ${isEnglish ? "English, Spanish (/es), Russian (/ru)" : "Russian"}
 Primary topic: websites, business workflow automation, MVP development, web applications, and AI-assisted development
 Canonical URL: ${root}/
 Sitemap: ${root}/sitemap.xml

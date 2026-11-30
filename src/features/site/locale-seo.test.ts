@@ -55,11 +55,12 @@ describe("locale SEO", () => {
     ).not.toHaveProperty("images");
   });
 
-  it("links English and Spanish with hreflang, x-default to English", () => {
+  it("links English, Spanish and Russian with hreflang, x-default to English", () => {
     expect(languageAlternates("/services")).toEqual({
       languages: {
         en: "/services",
         es: "/es/services",
+        ru: "/ru/services",
         "x-default": "/services",
       },
     });
@@ -83,12 +84,20 @@ describe("locale SEO", () => {
     expect(page.robots).toBeUndefined();
   });
 
-  it("keeps Russian pages out of search and out of hreflang", () => {
+  // Opened for search by the owner on 2026-11-30 (it was noindex before).
+  it("indexes Russian pages too, canonical to themselves, in hreflang", () => {
     const page = localePageMetadata("ru", "/about", meta);
     expect(page.alternates?.canonical).toBe("/ru/about");
-    expect(page.alternates?.languages).toBeUndefined();
-    expect(page.robots).toMatchObject({ index: false, follow: true });
-    expect(localeLayoutMetadata("ru").robots).toMatchObject({ index: false });
+    expect(page.alternates?.languages).toMatchObject({
+      en: "/about",
+      es: "/es/about",
+      ru: "/ru/about",
+    });
+    expect(page.robots).toBeUndefined();
+    expect(localeLayoutMetadata("ru").robots).toMatchObject({ index: true });
+    expect(localeLayoutMetadata("ru").alternates?.languages).toMatchObject({
+      ru: "/ru",
+    });
     expect(localeLayoutMetadata("es").robots).toMatchObject({ index: true });
   });
 

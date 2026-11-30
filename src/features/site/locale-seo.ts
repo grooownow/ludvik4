@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { z } from "zod";
 import {
+  enabledLocales,
   type Locale,
   localizeHref,
   prefixedLocales,
-  RU_LOCALE_ENABLED,
 } from "@/lib/i18n";
 import { getLocaleBundle } from "./locale-content";
 import { SHARE_IMAGES } from "./share-images";
@@ -12,9 +12,10 @@ import type { PageMeta } from "./ui-copy";
 
 // Search surfaces of ludvik4.dev's languages
 // (docs/superpowers/specs/2026-10-31-multilingual-dev-design.md → Search):
-// - EN and ES pages link each other with hreflang (x-default → EN);
-// - RU pages are noindex and stay out of hreflang and the sitemap, so they
-//   never compete with ludvik4.ru.
+// - every enabled language (EN, ES, RU) is indexed, in the sitemap, and
+//   linked to its twins with hreflang (x-default → EN). The owner opened /ru
+//   for search on 2026-11-30: ludvik4.dev is the site being promoted, so its
+//   Russian pages no longer stay hidden behind ludvik4.ru.
 
 /** The `[locale]` route segment, validated: only the enabled prefixes. */
 export function parseLocaleParam(value: unknown): Exclude<Locale, "en"> | null {
@@ -26,15 +27,17 @@ export function parseLocaleParam(value: unknown): Exclude<Locale, "en"> | null {
   return parsed.success ? parsed.data : null;
 }
 
-/** Languages that appear in hreflang: English and Spanish. */
-const INDEXED: Locale[] = ["en", "es"];
+/** Languages that are indexed and appear in hreflang: every enabled one. */
+function indexedLocales(): Locale[] {
+  return enabledLocales();
+}
 
 /** hreflang alternates for an English path that has translations. */
 export function languageAlternates(path: string) {
   return {
     languages: {
       ...Object.fromEntries(
-        INDEXED.map((locale) => [locale, localizeHref(locale, path)]),
+        indexedLocales().map((locale) => [locale, localizeHref(locale, path)]),
       ),
       "x-default": path,
     },
@@ -43,7 +46,7 @@ export function languageAlternates(path: string) {
 
 /** Whether a locale's pages may be indexed. */
 export function isIndexedLocale(locale: Locale): boolean {
-  return INDEXED.includes(locale);
+  return indexedLocales().includes(locale);
 }
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -53,8 +56,8 @@ const OG_LOCALE: Record<Locale, string> = {
 };
 
 /**
- * Metadata of a translated page: canonical to itself, hreflang for indexed
- * languages, noindex for Russian.
+ * Metadata of a translated page: canonical to itself, hreflang to its twins
+ * in every indexed language.
  */
 export function localePageMetadata(
   locale: Locale,
@@ -144,5 +147,5 @@ export function localeHomeMetadata(locale: Locale): Metadata {
 
 /** Locales listed in the sitemap besides English. */
 export function sitemapLocales(): Locale[] {
-  return prefixedLocales(RU_LOCALE_ENABLED).filter(isIndexedLocale);
+  return prefixedLocales().filter(isIndexedLocale);
 }

@@ -111,8 +111,8 @@ describe("buildSitemap", () => {
       `${baseURL}/blog/github-spec-kit-vs-application-skeleton`,
       `${baseURL}/blog/spec-driven-development-vs-vibe-coding`,
       `${baseURL}/blog/agents-md-vs-claude-md-vs-cursor-rules`,
-      // The Spanish storefront mirrors every translated page; Russian is
-      // noindex on ludvik4.dev and never listed.
+      // The Spanish and Russian storefronts mirror every translated page
+      // (/ru indexed since 2026-11-30).
       `${baseURL}/es`,
       `${baseURL}/es/contact`,
       `${baseURL}/es/services/websites`,
@@ -138,8 +138,32 @@ describe("buildSitemap", () => {
       `${baseURL}/es/legal-notice`,
       `${baseURL}/es/cookies`,
       `${baseURL}/es/terms-of-service`,
+      `${baseURL}/ru`,
+      `${baseURL}/ru/contact`,
+      `${baseURL}/ru/services/websites`,
+      `${baseURL}/ru/services/workflow-automation`,
+      `${baseURL}/ru/services/mvp-development`,
+      `${baseURL}/ru/work`,
+      `${baseURL}/ru/work/smallfriendfiles`,
+      `${baseURL}/ru/work/gridfin`,
+      `${baseURL}/ru/work/secret-santa`,
+      `${baseURL}/ru/work/qa-pilot`,
+      `${baseURL}/ru/services`,
+      `${baseURL}/ru/services/landing-pages`,
+      `${baseURL}/ru/services/website-packages`,
+      `${baseURL}/ru/services/web-apps`,
+      `${baseURL}/ru/services/automation-packages`,
+      `${baseURL}/ru/services/consulting`,
+      `${baseURL}/ru/about`,
+      `${baseURL}/ru/guides`,
+      `${baseURL}/ru/guides/website-project-brief`,
+      `${baseURL}/ru/guides/automation-priority-scorecard`,
+      `${baseURL}/ru/guides/mvp-scope-one-user-journey`,
+      `${baseURL}/ru/privacy`,
+      `${baseURL}/ru/legal-notice`,
+      `${baseURL}/ru/cookies`,
+      `${baseURL}/ru/terms-of-service`,
     ]);
-    expect(urls.some((url) => url.includes("/ru"))).toBe(false);
   });
 });
 
