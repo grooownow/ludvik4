@@ -6,18 +6,14 @@ writing detail here.
 
 ## Now
 
-**[IN REVIEW 2026-11-30 · ludvik4.dev, branch `feat/blog-i18n`, merged to
-`main`] The blog in Spanish and Russian.** All seven EN articles are
-translated (`src/content/blog/en/es/`, `en/ru/`, same filenames) and ship as
-`draft: true`: nothing is visible yet. The routes `/es/blog`, `/ru/blog` and
-their articles, hreflang on EN articles, sitemap twins and in-language links
-are built and were smoke-tested with the drafts flipped locally.
-**Pending (owner):** read the review copies in `tmp-review/blog-es/` and
-`tmp-review/blog-ru/`. **To publish:** flip both languages' files to
-`draft: false`, list the slugs in `TRANSLATED_BLOG_SLUGS`
-(`src/lib/i18n.ts`), extend the EN sitemap expectation in
-`src/app/sitemap.test.ts`, run the gates, push
-(`docs/rules/content.md` → Translations).
+**[DONE 2026-11-30 · ludvik4.dev, `main`] The blog in Spanish and
+Russian.** All seven EN articles are published at `/es/blog` and `/ru/blog`
+(`src/content/blog/en/es/`, `en/ru/`, same filenames), with hreflang
+en/es/ru on every article, sitemap twins and in-language links. The owner
+skipped reading the texts and approved publishing on trust; the Spanish
+articles were edited for natural es-ES by an independent native-level review
+agent before publishing (log kept out of the repo). New translations follow
+`docs/rules/content.md` → Translations.
 
 **[DONE 2026-11-30 · ludvik4.dev, branch `feat/locale-parity`, merged to
 `main`] Language parity EN / ES / RU and the free first consultation.**
