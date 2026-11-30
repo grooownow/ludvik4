@@ -186,11 +186,11 @@ export const enUi: UiCopy = {
       ogTitle: "Contact — Ludvik4",
     },
     work: {
-      title: "Selected Work",
+      title: "Work",
       description:
-        "Selected Ludvik4 work with public evidence, including developer products, documentation, and inspectable code.",
-      ogTitle: "Selected Work — Ludvik4",
-      ogDescription: "Digital products with public, inspectable evidence.",
+        "Ludvik4 studio projects with their real screens: the smallFriendFiles pet medical file, the Gridfin starter kit, an online Secret Santa game and the qa-pilot plugin.",
+      ogTitle: "Ludvik4 work",
+      ogDescription: "Digital products shown screen by screen.",
     },
     caseStudy: (title) => ({
       title: `${title} — Case Study`,

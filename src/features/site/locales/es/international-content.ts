@@ -8,7 +8,7 @@ export const esServicePages: InternationalServicePage[] = [
     slug: "websites",
     title: "Diseño y desarrollo de sitios web",
     description:
-      "Diseño y desarrollo web para startups y pequeños negocios: estrategia, estructura de textos, desarrollo adaptable, base SEO, analítica y lanzamiento.",
+      "Diseño y desarrollo web con su fundadora al frente, para startups y pequeños negocios: estrategia, estructura de textos, desarrollo adaptable, base SEO, analítica y lanzamiento.",
     eyebrow: "Webs",
     h1: "Diseño y desarrollo web para una oferta clara",
     lead: "Un sitio web o una landing page enfocados, que explican qué haces, dan al visitante un siguiente paso claro y quedan listos para publicar en tu dominio.",
@@ -86,7 +86,7 @@ export const esServicePages: InternationalServicePage[] = [
     slug: "mvp-development",
     title: "Desarrollo de MVP y aplicaciones web a medida",
     description:
-      "Desarrollo de MVP y aplicaciones web a medida para fundadores y equipos pequeños: alcance, UX/UI, frontend, backend, pruebas y lanzamiento.",
+      "Desarrollo de MVP y aplicaciones web a medida con su fundadora al frente, para fundadores y equipos pequeños: alcance, UX/UI, frontend, backend, pruebas y lanzamiento.",
     eyebrow: "Aplicaciones web",
     h1: "Desarrollo de MVP en torno a un recorrido de usuario completo",
     lead: "Una primera versión lista para producción que resuelve de principio a fin un problema importante, con un alcance lo bastante acotado para lanzar, aprender y ampliar sin funciones especulativas.",

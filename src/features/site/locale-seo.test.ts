@@ -65,6 +65,17 @@ describe("locale SEO", () => {
     });
   });
 
+  it("gives a translated case page its cover as share image, like EN", () => {
+    const page = localePageMetadata("es", "/work/gridfin", {
+      ...meta,
+      images: ["/cases/gridfin/es/cover.webp"],
+    });
+    expect(page.openGraph).toMatchObject({
+      images: ["/cases/gridfin/es/cover.webp"],
+      locale: "es_ES",
+    });
+  });
+
   it("indexes Spanish pages, canonical to themselves", () => {
     const page = localePageMetadata("es", "/about", meta);
     expect(page.alternates?.canonical).toBe("/es/about");

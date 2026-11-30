@@ -45,6 +45,7 @@ export async function generateMetadata({
     title: titles.title,
     ogTitle: titles.ogTitle,
     description: g.line,
+    images: [site.seo(slug as (typeof DEV_CASE_SLUGS)[number]).image],
   });
 }
 

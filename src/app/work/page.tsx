@@ -4,17 +4,20 @@ import {
   CasesIndexView,
   enCaseSite,
   languageAlternates,
+  uiFor,
 } from "@/features/site";
 import { env } from "@/lib/env";
 
+// The same copy object the /es and /ru work pages translate.
+const meta = uiFor("en").meta.work;
+
 export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Ludvik4 studio projects with their real screens: the smallFriendFiles pet medical file, the Gridfin starter kit, an online Secret Santa game and the qa-pilot plugin.",
+  title: meta.title,
+  description: meta.description,
   alternates: { canonical: "/work", ...languageAlternates("/work") },
   openGraph: {
-    title: "Ludvik4 work",
-    description: "Digital products shown screen by screen.",
+    title: meta.ogTitle,
+    description: meta.ogDescription,
     url: "/work",
   },
 };

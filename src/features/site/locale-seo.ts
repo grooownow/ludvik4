@@ -59,7 +59,12 @@ const OG_LOCALE: Record<Locale, string> = {
 export function localePageMetadata(
   locale: Locale,
   path: string,
-  meta: PageMeta & { ogTitle?: string; ogDescription?: string },
+  meta: PageMeta & {
+    ogTitle?: string;
+    ogDescription?: string;
+    /** Share images of this page, e.g. a case cover (as the EN page has). */
+    images?: string[];
+  },
 ): Metadata {
   const url = localizeHref(locale, path);
   const indexed = isIndexedLocale(locale);
@@ -75,6 +80,7 @@ export function localePageMetadata(
       description: meta.ogDescription ?? meta.description,
       url,
       locale: OG_LOCALE[locale],
+      ...(meta.images ? { images: meta.images } : {}),
     },
     ...(indexed ? {} : { robots: { index: false, follow: true } }),
   };

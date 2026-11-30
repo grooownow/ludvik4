@@ -105,11 +105,11 @@ export const esUi: UiCopy = {
       ogTitle: "Contacto — Ludvik4",
     },
     work: {
-      title: "Proyectos seleccionados",
+      title: "Proyectos",
       description:
-        "Proyectos seleccionados de Ludvik4 que puedes comprobar públicamente: productos para desarrolladores, documentación y código a la vista.",
-      ogTitle: "Proyectos seleccionados — Ludvik4",
-      ogDescription: "Productos digitales con pruebas públicas y verificables.",
+        "Proyectos del estudio Ludvik4 con sus pantallas reales: el historial médico de mascotas smallFriendFiles, el kit de inicio Gridfin, un juego online de amigo invisible y el plugin qa-pilot.",
+      ogTitle: "Proyectos de Ludvik4",
+      ogDescription: "Productos digitales, pantalla a pantalla.",
     },
     caseStudy: (title) => ({
       title: `${title} — Caso de estudio`,
@@ -136,5 +136,5 @@ export const esUi: UiCopy = {
         "Cómo trabaja Ludvik4 con sus clientes: alcance, pago, derechos y desistimiento.",
     },
   },
-  vatLabel: "IVA incl.",
+  vatLabel: "IVA incl. (21%)",
 };

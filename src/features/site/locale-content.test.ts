@@ -190,7 +190,7 @@ describe("the Spanish locale", () => {
     const plus = es.pricingServices[0]!.packages[1]!;
     expect(plus.price).toBe("550 €");
     expect(es.pricingCatalog.vat?.cardTotal?.(plus.price)).toBe(
-      "665,50 € IVA incl.",
+      "665,50 € IVA incl. (21%)",
     );
   });
 
@@ -219,5 +219,31 @@ describe("the Spanish locale", () => {
     expect(JSON.stringify(es.pricingServices.slice(3))).not.toMatch(
       /formaci[oó]n|\bcursos?\b/i,
     );
+  });
+});
+
+// The owner's offer of 2026-11-30, in every ludvik4.dev language: a free
+// first consultation (up to 30 minutes), above the packages, under the home's
+// closing button, in step one, on /contact and in the form; VAT with its rate.
+describe.each([
+  { locale: "en", free: /free/i, rate: "(21%)" },
+  { locale: "es", free: /gratis/i, rate: "(21%)" },
+] as const)("$locale: free first consultation", ({ locale, free, rate }) => {
+  const { content, pricingCatalog } = getLocaleBundle(locale);
+
+  it("is promised above the packages, up to 30 minutes", () => {
+    expect(pricingCatalog.copy.freeConsult).toMatch(free);
+    expect(pricingCatalog.copy.freeConsult).toMatch(/30/);
+  });
+
+  it("is promised on the home, on /contact and in the form", () => {
+    expect(content.home.closing.note).toMatch(free);
+    expect(content.home.steps.items[0]!.body).toMatch(free);
+    expect(content.contact.body).toMatch(free);
+    expect(content.contact.form?.labels.messagePlaceholder).toMatch(free);
+  });
+
+  it("names the VAT rate under each price", () => {
+    expect(pricingCatalog.vat?.cardTotal?.("€100")).toContain(rate);
   });
 });

@@ -67,6 +67,7 @@ export {
 } from "./international-pages";
 export { buildHumansTxt, buildSecurityTxt } from "./service-files";
 export { getLocaleBundle, type LocaleBundle } from "./locale-content";
+export { uiFor } from "./ui-for";
 export {
   LocaleContact,
   LocaleHome,

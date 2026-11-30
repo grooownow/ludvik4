@@ -734,6 +734,8 @@ export const esPricingCopy: PricingLocaleCopy = {
     needsTail: "Del resto nos encargamos nosotros.",
     tech: "Por dentro",
     packages: "Paquetes",
+    freeConsult:
+      "La primera consulta es gratis: una llamada de hasta 30 minutos para hablar de tu tarea.",
     popular: "El más elegido",
     order: "Lo quiero",
     everywhereLabel: "En todos los paquetes:",
@@ -770,7 +772,7 @@ export const esPricingCopy: PricingLocaleCopy = {
       text: "Los puntos forman una palabra y se dispersan al acercar el cursor.",
     },
   ],
-  vatLabel: "IVA incl.",
+  vatLabel: "IVA incl. (21%)",
   jsonLd: { homeLabel: "Inicio", hubLabel: "Servicios" },
   prefill: {
     pack: (pack, service, price) =>

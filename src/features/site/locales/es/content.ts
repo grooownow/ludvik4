@@ -4,8 +4,8 @@ import { enContent, TELEGRAM_URL, type MarketContent } from "../../content";
 const ES_LEAD_LABELS: LeadFormLabels = {
   nameLabel: "Nombre",
   nameOptional: "opcional",
-  messageLabel: "Tu proyecto",
-  messagePlaceholder: "Cuéntanos qué necesitas…",
+  messageLabel: "Tu idea o tarea",
+  messagePlaceholder: "Descríbela y recibe una consulta gratis…",
   contactLabel: "Cómo contactarte",
   contactPlaceholder: "email, teléfono o enlace de mensajería",
   submit: "Enviar consulta",
@@ -21,7 +21,7 @@ export const esContent: MarketContent = {
   title: "Diseño web a medida, automatización y apps web — Ludvik4",
   shareTitle: "Ludvik4 — estudio de producto web con su fundadora al frente",
   description:
-    "Estudio de producto web en España con su fundadora al frente: webs a medida, automatizaciones, MVP y aplicaciones web para clientes de todo el mundo.",
+    "Estudio de producto web en España con su fundadora al frente: diseñamos y desarrollamos webs a medida, automatizaciones, MVP y aplicaciones web para clientes de todo el mundo.",
   keywords: [
     "diseño web",
     "desarrollo web a medida",
@@ -138,7 +138,7 @@ export const esContent: MarketContent = {
         {
           n: "01",
           title: "Hablamos",
-          body: "Damos forma al problema y acordamos alcance y precio.",
+          body: "Una primera consulta gratis: damos forma al problema y acordamos alcance y precio.",
         },
         {
           n: "02",
@@ -170,13 +170,14 @@ export const esContent: MarketContent = {
       lead: "Hacemos lo que necesitas",
       title: "¿Tienes algo en mente?",
       cta: "Hablemos de tu proyecto",
+      note: "La primera consulta es gratis.",
     },
     footerReach: "España · Todo el mundo",
   },
   contact: {
     eyebrow: "Contacto",
     title: "Cuéntanos qué debería funcionar mejor",
-    body: "Describe el problema, en qué punto estás y el resultado que buscas. Lo revisamos y te proponemos un primer paso sensato.",
+    body: "Describe tu idea o tarea, en qué punto estás y el resultado que buscas. Lo revisamos y te proponemos un primer paso sensato. La primera consulta es gratis.",
     telegramText: "O escríbenos por Telegram → t.me/ludvik4work",
     form: {
       labels: ES_LEAD_LABELS,
