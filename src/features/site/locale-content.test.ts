@@ -240,7 +240,7 @@ describe.each([
     expect(content.home.closing.note).toMatch(free);
     expect(content.home.steps.items[0]!.body).toMatch(free);
     expect(content.contact.body).toMatch(free);
-    expect(content.contact.form?.labels.messagePlaceholder).toMatch(free);
+    expect(content.contact.form?.labels?.messagePlaceholder).toMatch(free);
   });
 
   it("names the VAT rate under each price", () => {
