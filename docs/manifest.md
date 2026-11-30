@@ -81,7 +81,9 @@ became trilingual: English at the root, Spanish under `/es`, Russian under
 `/ru` (flag `RU_LOCALE_ENABLED` in `src/lib/i18n.ts`; indexed, in the sitemap
 and hreflang since 2026-11-30, noindex before), with a header
 language switch and browser-language detection
-(`docs/superpowers/specs/2026-10-31-multilingual-dev-design.md`). The blog
-stays English; since 2026-11-30 the planning guides exist in all three
+(`docs/superpowers/specs/2026-10-31-multilingual-dev-design.md`). The blog's
+Spanish and Russian translations exist as drafts awaiting the owner's review
+(`src/content/blog/en/{es,ru}/`, routes `/es/blog`, `/ru/blog`); since
+2026-11-30 the planning guides exist in all three
 languages, and every page is kept at parity with English
 (`docs/audits/locale-parity-es.md`, `docs/audits/locale-parity-ru.md`).

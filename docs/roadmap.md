@@ -6,6 +6,19 @@ writing detail here.
 
 ## Now
 
+**[IN REVIEW 2026-11-30 · ludvik4.dev, branch `feat/blog-i18n`, merged to
+`main`] The blog in Spanish and Russian.** All seven EN articles are
+translated (`src/content/blog/en/es/`, `en/ru/`, same filenames) and ship as
+`draft: true`: nothing is visible yet. The routes `/es/blog`, `/ru/blog` and
+their articles, hreflang on EN articles, sitemap twins and in-language links
+are built and were smoke-tested with the drafts flipped locally.
+**Pending (owner):** read the review copies in `tmp-review/blog-es/` and
+`tmp-review/blog-ru/`. **To publish:** flip both languages' files to
+`draft: false`, list the slugs in `TRANSLATED_BLOG_SLUGS`
+(`src/lib/i18n.ts`), extend the EN sitemap expectation in
+`src/app/sitemap.test.ts`, run the gates, push
+(`docs/rules/content.md` → Translations).
+
 **[DONE 2026-11-30 · ludvik4.dev, branch `feat/locale-parity`, merged to
 `main`] Language parity EN / ES / RU and the free first consultation.**
 Audit: `docs/audits/locale-parity-es.md`, `docs/audits/locale-parity-ru.md`
@@ -26,7 +39,8 @@ and /ru keep no share banner (`locale-seo.ts` keeps campaign art on the home).
 **Follow-up 2026-11-30 (branch `feat/ru-indexing`):** the owner opened /ru
 for search («мы сейчас не работаем с сайтом в зоне ру»): RU pages are
 indexable, in the sitemap and in every hreflang set (en/es/ru/x-default).
-**Next stage (agreed):** translate the seven EN blog articles into ES and RU.
+**Next stage (agreed):** translate the seven EN blog articles into ES and RU
+(done as drafts, see the entry above).
 
 **[DONE 2026-11-29 · ludvik4.dev, branch `feat/consulting-service`, merged to
 `main`] Consulting as a fifth service.** `/services/consulting` (EN/ES/RU) with

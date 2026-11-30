@@ -44,6 +44,17 @@ suggestions.
 - RU articles are Russian; EN articles are original English localizations for
   the international storefront. Tech terms and product names stay in their
   original form; primary English sources are preferred in both markets.
+- **Translations (ludvik4.dev):** every EN article gets a Spanish (es-ES,
+  «tú») and a Russian translation with the same filename in
+  `src/content/blog/en/es/` and `src/content/blog/en/ru/`. Same date, cover,
+  structure and link targets as the EN file (internal links stay English
+  paths; the page localizes them; only `/gridfin/en` → `/gridfin/es` in ES).
+  The RU translation sells the EU offer: nothing Russia-specific, and no text
+  copied from the ludvik4.ru article of the same slug.
+  `src/features/blog/locale-articles.test.ts` enforces all of this. Both
+  languages publish together: flip both files to `draft: false` and add the
+  slug to `TRANSLATED_BLOG_SLUGS` (`src/lib/i18n.ts`) — that list turns on
+  the routes, hreflang, sitemap twins and the language switch.
 - General AI-assisted development articles belong to Ludvik4 Blog. Commercial
   planning worksheets stay in `/guides`; Gridfin product internals and
   operating guidance stay under `/gridfin/<locale>/` (ADR 0006).
