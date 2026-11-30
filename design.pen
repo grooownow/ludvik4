@@ -1,5 +1,5 @@
 {
-  "version": "2.21",
+  "version": "2.25",
   "children": [
     {
       "type": "frame",
@@ -9494,6 +9494,3116 @@
           },
           "width": 1304,
           "height": 680
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "iwECO",
+      "x": 11486,
+      "y": 0,
+      "name": "Ludvik4 — баннеры для шеринга",
+      "width": 2480,
+      "height": 1452,
+      "fill": "#F6F2F4",
+      "layout": "none",
+      "children": [
+        {
+          "type": "frame",
+          "id": "kyO23",
+          "x": 24,
+          "y": 90,
+          "name": "01 — Светлый вариант",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "$surface-primary",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "yuuhb",
+              "x": 48,
+              "y": 51,
+              "name": "Акцент шапки",
+              "fill": "$accent-primary",
+              "width": 10,
+              "height": 10
+            },
+            {
+              "type": "text",
+              "id": "rrRGE",
+              "x": 70,
+              "y": 42,
+              "name": "Название агентства",
+              "fill": "$foreground-primary",
+              "content": "Ludvik4 Digital Agency",
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "650",
+              "letterSpacing": -0.35
+            },
+            {
+              "type": "text",
+              "id": "h6ebSX",
+              "x": 900,
+              "y": 44,
+              "name": "01 / TECHNICAL",
+              "fill": "$technical-charcoal-soft",
+              "textGrowth": "fixed-width",
+              "width": 252,
+              "content": "01 / TECHNICAL",
+              "textAlign": "right",
+              "fontFamily": "$font-caption",
+              "fontSize": 16,
+              "fontWeight": "normal",
+              "letterSpacing": 1.2
+            },
+            {
+              "type": "rectangle",
+              "id": "sapus",
+              "x": 48,
+              "y": 86,
+              "name": "Линия шапки",
+              "fill": "$technical-rose-line",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "NC1yr",
+              "x": 638,
+              "y": 111,
+              "name": "Монограмма 01 — типографический чертёж",
+              "clip": true,
+              "width": 514,
+              "height": 471,
+              "fill": "$technical-rose-wash",
+              "stroke": "$technical-rose-line",
+              "strokeWidth": 1,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "yZ0Hv",
+                  "x": 32,
+                  "y": 0,
+                  "name": "Вертикаль сетки 1",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "TSKlU",
+                  "x": 64,
+                  "y": 0,
+                  "name": "Вертикаль сетки 2",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "IXxpJ",
+                  "x": 96,
+                  "y": 0,
+                  "name": "Вертикаль сетки 3",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "lxi6g",
+                  "x": 128,
+                  "y": 0,
+                  "name": "Вертикаль сетки 4",
+                  "fill": "#F3B9D58C",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "aLqGB",
+                  "x": 160,
+                  "y": 0,
+                  "name": "Вертикаль сетки 5",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hteWr",
+                  "x": 192,
+                  "y": 0,
+                  "name": "Вертикаль сетки 6",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "oO0eu",
+                  "x": 224,
+                  "y": 0,
+                  "name": "Вертикаль сетки 7",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "j06an",
+                  "x": 256,
+                  "y": 0,
+                  "name": "Вертикаль сетки 8",
+                  "fill": "#F3B9D58C",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "yXQKy",
+                  "x": 288,
+                  "y": 0,
+                  "name": "Вертикаль сетки 9",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "DWMPZ",
+                  "x": 320,
+                  "y": 0,
+                  "name": "Вертикаль сетки 10",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "eRRqA",
+                  "x": 352,
+                  "y": 0,
+                  "name": "Вертикаль сетки 11",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "P25j3",
+                  "x": 384,
+                  "y": 0,
+                  "name": "Вертикаль сетки 12",
+                  "fill": "#F3B9D58C",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zqS6O",
+                  "x": 416,
+                  "y": 0,
+                  "name": "Вертикаль сетки 13",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "M0XcZD",
+                  "x": 448,
+                  "y": 0,
+                  "name": "Вертикаль сетки 14",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Ai5s9",
+                  "x": 480,
+                  "y": 0,
+                  "name": "Вертикаль сетки 15",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "MnyfA",
+                  "x": 0,
+                  "y": 32,
+                  "name": "Горизонталь сетки 1",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "X8us3",
+                  "x": 0,
+                  "y": 64,
+                  "name": "Горизонталь сетки 2",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "D6sgr",
+                  "x": 0,
+                  "y": 96,
+                  "name": "Горизонталь сетки 3",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "MWkmZ",
+                  "x": 0,
+                  "y": 128,
+                  "name": "Горизонталь сетки 4",
+                  "fill": "#F3B9D58C",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "OWCQs",
+                  "x": 0,
+                  "y": 160,
+                  "name": "Горизонталь сетки 5",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "fHyUi",
+                  "x": 0,
+                  "y": 192,
+                  "name": "Горизонталь сетки 6",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "FJy7o",
+                  "x": 0,
+                  "y": 224,
+                  "name": "Горизонталь сетки 7",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "VHVie",
+                  "x": 0,
+                  "y": 256,
+                  "name": "Горизонталь сетки 8",
+                  "fill": "#F3B9D58C",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "N1BLK",
+                  "x": 0,
+                  "y": 288,
+                  "name": "Горизонталь сетки 9",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "FxbcT",
+                  "x": 0,
+                  "y": 320,
+                  "name": "Горизонталь сетки 10",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "vRDFo",
+                  "x": 0,
+                  "y": 352,
+                  "name": "Горизонталь сетки 11",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "KI7Es",
+                  "x": 0,
+                  "y": 384,
+                  "name": "Горизонталь сетки 12",
+                  "fill": "#F3B9D58C",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "B4bey",
+                  "x": 0,
+                  "y": 416,
+                  "name": "Горизонталь сетки 13",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "DGTEF",
+                  "x": 0,
+                  "y": 448,
+                  "name": "Горизонталь сетки 14",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "u00cw",
+                  "x": 32,
+                  "y": 128,
+                  "name": "Направляющая 0",
+                  "fill": "$technical-rose-line",
+                  "width": 450,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "i62m81",
+                  "x": 32,
+                  "y": 320,
+                  "name": "Направляющая 1",
+                  "fill": "$technical-rose-line",
+                  "width": 450,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "K3lR2N",
+                  "x": 256,
+                  "y": 32,
+                  "name": "Ось монограммы",
+                  "fill": "$technical-rose-line",
+                  "width": 1,
+                  "height": 384
+                },
+                {
+                  "type": "frame",
+                  "id": "ps2pe",
+                  "x": 0,
+                  "y": 33,
+                  "name": "Оптический центр L4",
+                  "width": 514,
+                  "height": 360,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pEODy",
+                      "name": "L4 — основной набор",
+                      "fill": "$foreground-primary",
+                      "content": "L4",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 276,
+                      "fontWeight": "850",
+                      "letterSpacing": -17
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "XP9qD",
+                  "x": 26,
+                  "y": 128,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "yvZ8x",
+                  "x": 32,
+                  "y": 122,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "sxsq0",
+                  "x": 474,
+                  "y": 128,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "bcFpY",
+                  "x": 480,
+                  "y": 122,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "jy7SU",
+                  "x": 26,
+                  "y": 320,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "mCkcP",
+                  "x": 32,
+                  "y": 314,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Zu1zw",
+                  "x": 474,
+                  "y": 320,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n4cuE",
+                  "x": 480,
+                  "y": 314,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Fa15g",
+                  "x": 250,
+                  "y": 384,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zW8Xs",
+                  "x": 256,
+                  "y": 378,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "I0bxo",
+                  "x": 0,
+                  "y": 423,
+                  "name": "Плашка подписи",
+                  "fill": "#FFF8FB",
+                  "width": 514,
+                  "height": 48
+                },
+                {
+                  "type": "rectangle",
+                  "id": "M44K4",
+                  "x": 0,
+                  "y": 423,
+                  "name": "Линия подписи",
+                  "fill": "$technical-rose-line",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "text",
+                  "id": "M78aK",
+                  "x": 19,
+                  "y": 439,
+                  "name": "FIG. 01  /  L4",
+                  "fill": "$technical-charcoal-soft",
+                  "content": "FIG. 01  /  L4",
+                  "fontFamily": "$font-caption",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "MHqk4",
+                  "x": 478,
+                  "y": 436,
+                  "name": "+",
+                  "fill": "#A42669",
+                  "content": "+",
+                  "fontFamily": "$font-caption",
+                  "fontSize": 19,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "g1QX6",
+              "x": 48,
+              "y": 116,
+              "name": "Заголовок",
+              "fill": "$foreground-primary",
+              "textGrowth": "fixed-width",
+              "width": 585,
+              "content": "Цифровые продукты для бизнеса",
+              "lineHeight": 1.07,
+              "fontFamily": "$font-heading",
+              "fontSize": 54,
+              "fontWeight": "600",
+              "letterSpacing": -1.25
+            },
+            {
+              "type": "frame",
+              "id": "jd61E",
+              "x": 48,
+              "y": 258,
+              "name": "Список услуг",
+              "layout": "vertical",
+              "gap": 9,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "t0EcXM",
+                  "name": "Сайты и приложения",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "cFhFj",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "C21yR",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Сайты и приложения",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KYdCf",
+                  "name": "Автоматизация задач",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "GtmxT",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "NmNkw",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Автоматизация задач",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RoNZl",
+                  "name": "Аудит и обновление вашего сайта",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "S0i12",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "wh1LL",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Аудит и обновление вашего сайта",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e8xuS",
+                  "name": "Видимость в поисковиках и нейросетях",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "CS1hm",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "bNtlz",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Видимость в поисковиках и нейросетях",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "mM3HM",
+              "x": 48,
+              "y": 482,
+              "name": "Кнопка «Расскажите идею»",
+              "width": 322,
+              "height": 68,
+              "fill": "$accent-primary",
+              "cornerRadius": 4,
+              "padding": [
+                0,
+                23
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "M1ks6",
+                  "name": "Текст кнопки",
+                  "fill": "$foreground-primary",
+                  "content": "Расскажите идею",
+                  "fontFamily": "$font-body",
+                  "fontSize": 27,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.75
+                },
+                {
+                  "type": "icon",
+                  "id": "jtdMM",
+                  "name": "Стрелка кнопки",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "arrow-up-right",
+                  "library": "lucide",
+                  "fill": "$foreground-primary"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "x3sPu",
+              "x": 48,
+              "y": 562,
+              "name": "Примечание о цене",
+              "fill": "$foreground-secondary",
+              "content": "Цена по договоренности",
+              "fontFamily": "$font-caption",
+              "fontSize": 18,
+              "fontWeight": "normal",
+              "letterSpacing": -0.45
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T9pMGB",
+          "x": 1256,
+          "y": 90,
+          "name": "02 — Контрастный вариант",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "#110910",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "wz6mx",
+              "x": 0,
+              "y": 0,
+              "name": "Шёлковый фон интро",
+              "fill": [
+                {
+                  "type": "gradient",
+                  "gradientType": "linear",
+                  "enabled": true,
+                  "rotation": 270,
+                  "size": {
+                    "height": 1
+                  },
+                  "colors": [
+                    {
+                      "color": "#110910",
+                      "position": 0
+                    },
+                    {
+                      "color": "#40112D",
+                      "position": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "shader",
+                  "enabled": true,
+                  "url": "silk.glsl",
+                  "uniforms": {
+                    "u_color1": "#080509",
+                    "u_color2": "#1D0919",
+                    "u_color3": "#5A123C",
+                    "u_color4": "#A92066"
+                  }
+                }
+              ],
+              "width": 1200,
+              "height": 630
+            },
+            {
+              "type": "rectangle",
+              "id": "paRly",
+              "x": 0,
+              "y": 0,
+              "name": "Затемнение под текстом",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 270,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#100910",
+                    "position": 0
+                  },
+                  {
+                    "color": "#100910F5",
+                    "position": 0.42
+                  },
+                  {
+                    "color": "#10091065",
+                    "position": 0.64
+                  },
+                  {
+                    "color": "#10091000",
+                    "position": 1
+                  }
+                ]
+              },
+              "width": 1200,
+              "height": 630
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 5,
+              "id": "ehEtm",
+              "x": 48,
+              "y": 51,
+              "name": "Акцент шапки",
+              "fill": "$accent-primary",
+              "width": 10,
+              "height": 10
+            },
+            {
+              "type": "text",
+              "id": "aQtpc",
+              "x": 70,
+              "y": 42,
+              "name": "Название агентства",
+              "fill": "#FFF5FB",
+              "content": "Ludvik4 Digital Agency",
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "650",
+              "letterSpacing": -0.35
+            },
+            {
+              "type": "text",
+              "id": "VxylG",
+              "x": 900,
+              "y": 44,
+              "name": "02 / STUDIO CHROME",
+              "fill": "#FFD7EC",
+              "textGrowth": "fixed-width",
+              "width": 252,
+              "content": "02 / STUDIO CHROME",
+              "textAlign": "right",
+              "fontFamily": "$font-caption",
+              "fontSize": 16,
+              "fontWeight": "normal",
+              "letterSpacing": 1.2
+            },
+            {
+              "type": "rectangle",
+              "id": "hUhvp",
+              "x": 48,
+              "y": 86,
+              "name": "Линия шапки",
+              "fill": "#684356",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "wX5uz",
+              "x": 635,
+              "y": 112,
+              "name": "Монограмма 02 — хромовое интро",
+              "width": 517,
+              "height": 470,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "XL2ry",
+                  "x": 47,
+                  "y": 12,
+                  "name": "Внешняя орбита",
+                  "width": 434,
+                  "height": 434,
+                  "stroke": "#FF78BE58",
+                  "strokeWidth": 1
+                },
+                {
+                  "type": "ellipse",
+                  "id": "X64ih2",
+                  "x": 67,
+                  "y": 32,
+                  "name": "Внутренняя орбита",
+                  "width": 394,
+                  "height": 394,
+                  "stroke": "#FF78BE29",
+                  "strokeWidth": 1
+                },
+                {
+                  "type": "ellipse",
+                  "id": "eWKS6",
+                  "x": 51,
+                  "y": 14,
+                  "name": "Розовый ореол",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "radial",
+                    "enabled": true,
+                    "rotation": 0,
+                    "size": {
+                      "width": 1,
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#D51A8460",
+                        "position": 0
+                      },
+                      {
+                        "color": "#C9217B45",
+                        "position": 0.56
+                      },
+                      {
+                        "color": "#D51A8400",
+                        "position": 1
+                      }
+                    ],
+                    "center": {
+                      "x": 0.53,
+                      "y": 0.52
+                    }
+                  },
+                  "width": 430,
+                  "height": 430
+                },
+                {
+                  "type": "frame",
+                  "id": "XZwNL",
+                  "x": 0,
+                  "y": 16,
+                  "name": "Ребро хрома",
+                  "width": 517,
+                  "height": 425,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "QRBSt",
+                      "name": "L4 — Ребро хрома",
+                      "fill": "#6C1D50",
+                      "content": "L4",
+                      "fontFamily": "Kodchasan",
+                      "fontSize": 326,
+                      "fontWeight": "700",
+                      "letterSpacing": -25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ur6fe",
+                  "x": 0,
+                  "y": 9,
+                  "name": "Лицевая поверхность",
+                  "width": 517,
+                  "height": 425,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "klztn",
+                      "name": "L4 — Лицевая поверхность",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 0,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#E047A3",
+                            "position": 0
+                          },
+                          {
+                            "color": "#8A1B63",
+                            "position": 0.23
+                          },
+                          {
+                            "color": "#F16CB9",
+                            "position": 0.43
+                          },
+                          {
+                            "color": "#70204F",
+                            "position": 0.495
+                          },
+                          {
+                            "color": "#FFC8E9",
+                            "position": 0.515
+                          },
+                          {
+                            "color": "#FFF0FA",
+                            "position": 0.68
+                          },
+                          {
+                            "color": "#FF78C8",
+                            "position": 0.83
+                          },
+                          {
+                            "color": "#B92782",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "content": "L4",
+                      "fontFamily": "Kodchasan",
+                      "fontSize": 326,
+                      "fontWeight": "700",
+                      "letterSpacing": -25
+                    }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "U0UgX",
+                  "x": 100,
+                  "y": 80,
+                  "name": "Блик на орбите",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "sparkle",
+                  "library": "lucide",
+                  "fill": "#FFC2E5"
+                },
+                {
+                  "type": "icon",
+                  "id": "TJ5x0",
+                  "x": 455,
+                  "y": 104,
+                  "name": "Блик на орбите",
+                  "width": 23,
+                  "height": 23,
+                  "icon": "sparkle",
+                  "library": "lucide",
+                  "fill": "#FFC2E5"
+                },
+                {
+                  "type": "icon",
+                  "id": "cA4zH",
+                  "x": 404,
+                  "y": 399,
+                  "name": "Блик на орбите",
+                  "width": 12,
+                  "height": 12,
+                  "icon": "sparkle",
+                  "library": "lucide",
+                  "fill": "#FFC2E5"
+                },
+                {
+                  "type": "text",
+                  "id": "LgDdS",
+                  "x": 327,
+                  "y": 429,
+                  "name": "FIG. 02  /  L4",
+                  "fill": "#FFD7EC",
+                  "textGrowth": "fixed-width",
+                  "width": 190,
+                  "content": "FIG. 02  /  L4",
+                  "textAlign": "right",
+                  "fontFamily": "$font-caption",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "PeqKQ",
+              "x": 48,
+              "y": 116,
+              "name": "Заголовок",
+              "fill": "#FFF5FB",
+              "textGrowth": "fixed-width",
+              "width": 585,
+              "content": "Цифровые продукты для бизнеса",
+              "lineHeight": 1.02,
+              "fontFamily": "$font-heading",
+              "fontSize": 54,
+              "fontWeight": "700",
+              "letterSpacing": -2.45
+            },
+            {
+              "type": "frame",
+              "id": "M9lFF",
+              "x": 48,
+              "y": 278,
+              "name": "Список услуг",
+              "layout": "vertical",
+              "gap": 13,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "FPkuV",
+                  "name": "Сайты и приложения",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "ByCoF",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "d8m5j6",
+                      "name": "Услуга",
+                      "fill": "#E7D3E1",
+                      "content": "Сайты и приложения",
+                      "fontFamily": "$font-body",
+                      "fontSize": 23,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "S55Nl",
+                  "name": "Автоматизация задач",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "yvUHk",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "g6CH8S",
+                      "name": "Услуга",
+                      "fill": "#E7D3E1",
+                      "content": "Автоматизация задач",
+                      "fontFamily": "$font-body",
+                      "fontSize": 23,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "z6EBr",
+                  "name": "Аудит и обновление вашего сайта",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "uSlwb",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZdbwN",
+                      "name": "Услуга",
+                      "fill": "#E7D3E1",
+                      "content": "Аудит и обновление вашего сайта",
+                      "fontFamily": "$font-body",
+                      "fontSize": 23,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "i9p2c",
+                  "name": "Видимость в поисковиках и нейросетях",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "NpNpw",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "bpSCc",
+                      "name": "Услуга",
+                      "fill": "#E7D3E1",
+                      "content": "Видимость в поисковиках и нейросетях",
+                      "fontFamily": "$font-body",
+                      "fontSize": 23,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DjSiM",
+              "x": 48,
+              "y": 482,
+              "name": "Кнопка «Расскажите идею»",
+              "width": 322,
+              "height": 68,
+              "fill": "#FFE0F2",
+              "cornerRadius": 34,
+              "padding": [
+                0,
+                23
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "blWKw",
+                  "name": "Текст кнопки",
+                  "fill": "$foreground-primary",
+                  "content": "Расскажите идею",
+                  "fontFamily": "$font-body",
+                  "fontSize": 27,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.75
+                },
+                {
+                  "type": "icon",
+                  "id": "K766jg",
+                  "name": "Стрелка кнопки",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "arrow-up-right",
+                  "library": "lucide",
+                  "fill": "$foreground-primary"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "fcz3G",
+              "x": 48,
+              "y": 562,
+              "name": "Примечание о цене",
+              "fill": "#E7D3E1",
+              "content": "Цена по договоренности",
+              "fontFamily": "$font-caption",
+              "fontSize": 18,
+              "fontWeight": "normal",
+              "letterSpacing": -0.45
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jWDpe",
+          "x": 24,
+          "y": 766,
+          "name": "03 — Терминал",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "#170E18",
+          "layout": "none",
+          "children": [
+            {
+              "type": "text",
+              "id": "jsXEo",
+              "x": 48,
+              "y": 41,
+              "name": "Бренд",
+              "fill": "#FFF3F9",
+              "content": "Ludvik4 Digital Agency",
+              "fontFamily": "Geist Mono",
+              "fontSize": 25,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "c0P27",
+              "x": 988,
+              "y": 44,
+              "name": "Индекс панели",
+              "fill": "#FF91CD",
+              "content": "[ L4 / 03 ]",
+              "fontFamily": "Geist Mono",
+              "fontSize": 21,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "rectangle",
+              "id": "hbYDU",
+              "x": 48,
+              "y": 87,
+              "name": "Верхний разделитель",
+              "fill": "#56344D",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "text",
+              "id": "tz65W",
+              "x": 47,
+              "y": 110,
+              "name": "Заголовок",
+              "fill": "#FFF3F9",
+              "textGrowth": "fixed-width",
+              "width": 696,
+              "content": "Цифровые продукты\nдля бизнеса",
+              "lineHeight": 1.04,
+              "fontFamily": "Geist",
+              "fontSize": 62,
+              "fontWeight": "700",
+              "letterSpacing": -2.8
+            },
+            {
+              "type": "text",
+              "id": "BH42Y",
+              "x": 49,
+              "y": 280,
+              "name": "Маркер 1",
+              "fill": "#FF4FB6",
+              "content": ">",
+              "fontFamily": "Geist Mono",
+              "fontSize": 24,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "gesL3",
+              "x": 81,
+              "y": 278,
+              "name": "Услуга 1",
+              "fill": "#E4C6D7",
+              "content": "Сайты и приложения",
+              "fontFamily": "Geist",
+              "fontSize": 27,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "JxKkI",
+              "x": 49,
+              "y": 322,
+              "name": "Маркер 2",
+              "fill": "#FF4FB6",
+              "content": ">",
+              "fontFamily": "Geist Mono",
+              "fontSize": 24,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "JQNPP",
+              "x": 81,
+              "y": 320,
+              "name": "Услуга 2",
+              "fill": "#E4C6D7",
+              "content": "Автоматизация задач",
+              "fontFamily": "Geist",
+              "fontSize": 27,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "lHqjN",
+              "x": 49,
+              "y": 364,
+              "name": "Маркер 3",
+              "fill": "#FF4FB6",
+              "content": ">",
+              "fontFamily": "Geist Mono",
+              "fontSize": 24,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "WzgUv",
+              "x": 81,
+              "y": 362,
+              "name": "Услуга 3",
+              "fill": "#E4C6D7",
+              "content": "Аудит и обновление вашего сайта",
+              "fontFamily": "Geist",
+              "fontSize": 27,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "K4NnT",
+              "x": 49,
+              "y": 406,
+              "name": "Маркер 4",
+              "fill": "#FF4FB6",
+              "content": ">",
+              "fontFamily": "Geist Mono",
+              "fontSize": 24,
+              "fontWeight": "700"
+            },
+            {
+              "type": "text",
+              "id": "bUlxD",
+              "x": 81,
+              "y": 404,
+              "name": "Услуга 4",
+              "fill": "#E4C6D7",
+              "content": "Видимость в поисковиках и нейросетях",
+              "fontFamily": "Geist",
+              "fontSize": 27,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "xZVUX",
+              "x": 754,
+              "y": 112,
+              "name": "Сетка терминала",
+              "clip": true,
+              "width": 398,
+              "height": 351,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "radial",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "width": 1.2,
+                  "height": 1.2
+                },
+                "colors": [
+                  {
+                    "color": "#522040",
+                    "position": 0
+                  },
+                  {
+                    "color": "#201323",
+                    "position": 1
+                  }
+                ],
+                "center": {
+                  "x": 0.55,
+                  "y": 0.57
+                }
+              },
+              "stroke": "#56344D",
+              "strokeWidth": 1,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "UMFLL",
+                  "x": 0,
+                  "y": 28,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "z5o46C",
+                  "x": 0,
+                  "y": 56,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "wkXRq",
+                  "x": 0,
+                  "y": 84,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hA9OX",
+                  "x": 0,
+                  "y": 112,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "jRsXJ",
+                  "x": 0,
+                  "y": 140,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "DwT2F",
+                  "x": 0,
+                  "y": 168,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "IjwOC",
+                  "x": 0,
+                  "y": 196,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "F6hARj",
+                  "x": 0,
+                  "y": 224,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "IEIQd",
+                  "x": 0,
+                  "y": 252,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "EV49a",
+                  "x": 0,
+                  "y": 280,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "qTtGf",
+                  "x": 0,
+                  "y": 308,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "N0Hmo",
+                  "x": 0,
+                  "y": 336,
+                  "name": "Линия сетки — горизонталь",
+                  "fill": "#82446C35",
+                  "width": 398,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hdWHh",
+                  "x": 31,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "UDh6D",
+                  "x": 59,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "F9EdYZ",
+                  "x": 87,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "y4ubEV",
+                  "x": 115,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "SxG3C",
+                  "x": 143,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "JA4Je",
+                  "x": 171,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "oaatl",
+                  "x": 199,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Wr3ob",
+                  "x": 227,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "T235J",
+                  "x": 255,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "EHX5k",
+                  "x": 283,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "WyQON",
+                  "x": 311,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "u2JOsJ",
+                  "x": 339,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "o9ESA",
+                  "x": 367,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "rectangle",
+                  "id": "UCKCf",
+                  "x": 395,
+                  "y": 0,
+                  "name": "Линия сетки — вертикаль",
+                  "fill": "#82446C35",
+                  "width": 1,
+                  "height": 351
+                },
+                {
+                  "type": "text",
+                  "id": "cUICB",
+                  "x": 21,
+                  "y": 17,
+                  "name": "Подпись монограммы",
+                  "fill": "#FF9FD3",
+                  "content": "> LUDVIK4",
+                  "fontFamily": "Geist Mono",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Nyj6a",
+                  "x": 49,
+                  "y": 53,
+                  "name": "Монограмма терминала",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#FFD3EB",
+                        "position": 0
+                      },
+                      {
+                        "color": "#FF79C8",
+                        "position": 0.43
+                      },
+                      {
+                        "color": "#FF329E",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "content": "L4",
+                  "lineHeight": 1,
+                  "fontFamily": "Geist Mono",
+                  "fontSize": 226,
+                  "fontWeight": "900",
+                  "letterSpacing": -12
+                },
+                {
+                  "type": "rectangle",
+                  "id": "HEyZr",
+                  "x": 308,
+                  "y": 255,
+                  "name": "Курсор терминала",
+                  "fill": "#FF4FB6",
+                  "width": 46,
+                  "height": 12
+                },
+                {
+                  "type": "text",
+                  "id": "s4gOn",
+                  "x": 331,
+                  "y": 313,
+                  "name": "Индекс монограммы",
+                  "fill": "#E4A3C9",
+                  "content": "[03]",
+                  "fontFamily": "Geist Mono",
+                  "fontSize": 17,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "bfuxv",
+              "x": 48,
+              "y": 491,
+              "name": "Нижний разделитель",
+              "fill": "#56344D",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "HMwr0",
+              "x": 48,
+              "y": 514,
+              "name": "Кнопка «Расскажите идею»",
+              "width": 373,
+              "height": 70,
+              "fill": "#FF4FB6",
+              "cornerRadius": 5,
+              "padding": [
+                0,
+                23
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YWTlG",
+                  "name": "Текст кнопки",
+                  "fill": "#170E18",
+                  "content": "Расскажите идею",
+                  "fontFamily": "Geist",
+                  "fontSize": 30,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "icon",
+                  "id": "R301q",
+                  "name": "Стрелка кнопки",
+                  "width": 28,
+                  "height": 28,
+                  "icon": "arrow-up-right",
+                  "library": "lucide",
+                  "fill": "#170E18"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "K47I5B",
+              "x": 443,
+              "y": 536,
+              "name": "Условие о цене",
+              "fill": "#E4C6D7",
+              "content": "Цена по договоренности",
+              "fontFamily": "Geist",
+              "fontSize": 21,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "NVqKY",
+              "x": 1015,
+              "y": 537,
+              "name": "Адрес сайта",
+              "fill": "#FF91CD",
+              "content": "ludvik4.ru",
+              "fontFamily": "Geist Mono",
+              "fontSize": 22,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IMpLG",
+          "x": 1256,
+          "y": 766,
+          "name": "04 — Розовый тираж",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "#FF4FB6",
+          "layout": "none",
+          "children": [
+            {
+              "type": "text",
+              "id": "b5RW3",
+              "x": 48,
+              "y": 43,
+              "name": "Бренд",
+              "fill": "#21121C",
+              "content": "Ludvik4 Digital Agency",
+              "fontFamily": "Geist",
+              "fontSize": 25,
+              "fontWeight": "650"
+            },
+            {
+              "type": "text",
+              "id": "wZrex",
+              "x": 1014,
+              "y": 47,
+              "name": "Адрес сайта",
+              "fill": "#21121C",
+              "content": "ludvik4.ru",
+              "fontFamily": "Geist Mono",
+              "fontSize": 21,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "rectangle",
+              "id": "HmhQS",
+              "x": 48,
+              "y": 91,
+              "name": "Линия шапки",
+              "fill": "#9E2869",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "text",
+              "id": "UQDRL",
+              "x": 45,
+              "y": 116,
+              "name": "Заголовок",
+              "fill": "#21121C",
+              "textGrowth": "fixed-width",
+              "width": 886,
+              "content": "Цифровые продукты\nдля бизнеса",
+              "lineHeight": 1.01,
+              "fontFamily": "Geist",
+              "fontSize": 78,
+              "fontWeight": "800",
+              "letterSpacing": -3.7
+            },
+            {
+              "type": "frame",
+              "id": "TCof0",
+              "x": 924,
+              "y": 109,
+              "name": "Печать «L в четвёртой степени»",
+              "width": 223,
+              "height": 223,
+              "fill": "#21121C",
+              "cornerRadius": 112,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "sW9WQ",
+                  "name": "Монограмма L⁴",
+                  "fill": "#FFF1F8",
+                  "content": "L⁴",
+                  "lineHeight": 1,
+                  "fontFamily": "Geist",
+                  "fontSize": 140,
+                  "fontWeight": "800",
+                  "letterSpacing": -10
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "twkEu",
+              "x": 48,
+              "y": 335,
+              "name": "Линия секции услуг",
+              "fill": "#9E2869",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "rectangle",
+              "id": "t6JYIF",
+              "x": 586,
+              "y": 349,
+              "name": "Колонки услуг",
+              "fill": "#9E2869",
+              "width": 1,
+              "height": 129
+            },
+            {
+              "type": "rectangle",
+              "id": "LqWNa",
+              "x": 48,
+              "y": 411,
+              "name": "Ряды услуг",
+              "fill": "#9E2869",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "ellipse",
+              "id": "ukvwl",
+              "x": 48,
+              "y": 373,
+              "name": "Маркер услуги 1",
+              "fill": "#21121C",
+              "width": 9,
+              "height": 9
+            },
+            {
+              "type": "text",
+              "id": "dNsbX",
+              "x": 71,
+              "y": 359,
+              "name": "Услуга 1",
+              "fill": "#21121C",
+              "content": "Сайты и приложения",
+              "fontFamily": "Geist",
+              "fontSize": 26,
+              "fontWeight": "520"
+            },
+            {
+              "type": "ellipse",
+              "id": "Pgcv8",
+              "x": 611,
+              "y": 373,
+              "name": "Маркер услуги 2",
+              "fill": "#21121C",
+              "width": 9,
+              "height": 9
+            },
+            {
+              "type": "text",
+              "id": "C3QJj",
+              "x": 634,
+              "y": 359,
+              "name": "Услуга 2",
+              "fill": "#21121C",
+              "content": "Аудит и обновление вашего сайта",
+              "fontFamily": "Geist",
+              "fontSize": 26,
+              "fontWeight": "520"
+            },
+            {
+              "type": "ellipse",
+              "id": "BITvG",
+              "x": 48,
+              "y": 442,
+              "name": "Маркер услуги 3",
+              "fill": "#21121C",
+              "width": 9,
+              "height": 9
+            },
+            {
+              "type": "text",
+              "id": "IFKVp",
+              "x": 71,
+              "y": 428,
+              "name": "Услуга 3",
+              "fill": "#21121C",
+              "content": "Автоматизация задач",
+              "fontFamily": "Geist",
+              "fontSize": 26,
+              "fontWeight": "520"
+            },
+            {
+              "type": "ellipse",
+              "id": "H3WJ0",
+              "x": 611,
+              "y": 442,
+              "name": "Маркер услуги 4",
+              "fill": "#21121C",
+              "width": 9,
+              "height": 9
+            },
+            {
+              "type": "text",
+              "id": "OLfhm",
+              "x": 634,
+              "y": 428,
+              "name": "Услуга 4",
+              "fill": "#21121C",
+              "content": "Видимость в поисковиках и нейросетях",
+              "fontFamily": "Geist",
+              "fontSize": 26,
+              "fontWeight": "520"
+            },
+            {
+              "type": "rectangle",
+              "id": "ZhGH2",
+              "x": 48,
+              "y": 481,
+              "name": "Линия нижней секции",
+              "fill": "#9E2869",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "K71QG0",
+              "x": 48,
+              "y": 509,
+              "name": "Кнопка «Расскажите идею»",
+              "width": 447,
+              "height": 76,
+              "fill": "#21121C",
+              "cornerRadius": 38,
+              "padding": [
+                0,
+                26
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "DoBDs",
+                  "name": "Текст кнопки",
+                  "fill": "#FFF1F8",
+                  "content": "Расскажите идею",
+                  "fontFamily": "Geist",
+                  "fontSize": 34,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "icon",
+                  "id": "jLZPB",
+                  "name": "Стрелка кнопки",
+                  "width": 32,
+                  "height": 32,
+                  "icon": "arrow-up-right",
+                  "library": "lucide",
+                  "fill": "#FFF1F8"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "Oj4AJ",
+              "x": 526,
+              "y": 535,
+              "name": "Условие о цене",
+              "fill": "#21121C",
+              "content": "Цена по договоренности",
+              "fontFamily": "Geist",
+              "fontSize": 22,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "fg54j",
+          "x": 24,
+          "y": 20,
+          "name": "Заголовок подборки",
+          "fill": "#1A1A1A",
+          "content": "Ludvik4 / концепции для шеринга",
+          "fontFamily": "Geist",
+          "fontSize": 36,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "NoftA",
+          "x": 1912,
+          "y": 34,
+          "name": "Размер и этап",
+          "fill": "#4B5563",
+          "content": "4 КОНЦЕПЦИИ  /  1200 × 630  /  РАУНД 01",
+          "fontFamily": "Geist Mono",
+          "fontSize": 21,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "aqgoG",
+          "x": 24,
+          "y": 729,
+          "name": "01  /  СВЕТЛЫЙ",
+          "fill": "#4B5563",
+          "content": "01  /  СВЕТЛЫЙ",
+          "fontFamily": "Geist Mono",
+          "fontSize": 21,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "t78qac",
+          "x": 1256,
+          "y": 729,
+          "name": "02  /  КОНТРАСТНЫЙ",
+          "fill": "#4B5563",
+          "content": "02  /  КОНТРАСТНЫЙ",
+          "fontFamily": "Geist Mono",
+          "fontSize": 21,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "n5cZq",
+          "x": 24,
+          "y": 1407,
+          "name": "03  /  ТЕРМИНАЛ",
+          "fill": "#4B5563",
+          "content": "03  /  ТЕРМИНАЛ",
+          "fontFamily": "Geist Mono",
+          "fontSize": 21,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "XEWp4",
+          "x": 1256,
+          "y": 1407,
+          "name": "04  /  РОЗОВЫЙ ТИРАЖ",
+          "fill": "#4B5563",
+          "content": "04  /  РОЗОВЫЙ ТИРАЖ",
+          "fontFamily": "Geist Mono",
+          "fontSize": 21,
+          "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "W7CK0F",
+      "x": 11486,
+      "y": 1552,
+      "name": "Ludvik4 — готовые баннеры для соцсетей",
+      "width": 4536,
+      "height": 2090,
+      "fill": "#F6F2F4",
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "RnL4z",
+          "x": 24,
+          "y": 21,
+          "name": "Заголовок подборки",
+          "fill": "$foreground-primary",
+          "content": "Ludvik4 / 01 — Светлый вариант",
+          "fontFamily": "$font-heading",
+          "fontSize": 40,
+          "fontWeight": "700"
+        },
+        {
+          "type": "text",
+          "id": "JskKK",
+          "x": 3560,
+          "y": 37,
+          "name": "Примечание к подборке",
+          "fill": "$technical-charcoal-soft",
+          "content": "УТВЕРЖДЁННОЕ НАПРАВЛЕНИЕ  /  4 ФОРМАТА",
+          "fontFamily": "$font-caption",
+          "fontSize": 22,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "jhGqU",
+          "x": 24,
+          "y": 142,
+          "name": "Превью ссылки — 1200 × 630",
+          "clip": true,
+          "width": 1200,
+          "height": 630,
+          "fill": "$surface-primary",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "PFrpS",
+              "x": 48,
+              "y": 51,
+              "name": "Акцент шапки",
+              "fill": "$accent-primary",
+              "width": 10,
+              "height": 10
+            },
+            {
+              "type": "text",
+              "id": "T60HBM",
+              "x": 70,
+              "y": 42,
+              "name": "Название агентства",
+              "fill": "$foreground-primary",
+              "content": "Ludvik4 Digital Agency",
+              "fontFamily": "$font-body",
+              "fontSize": 22,
+              "fontWeight": "650",
+              "letterSpacing": -0.35
+            },
+            {
+              "type": "text",
+              "id": "CEWwQ",
+              "x": 900,
+              "y": 44,
+              "name": "01 / TECHNICAL",
+              "fill": "$technical-charcoal-soft",
+              "textGrowth": "fixed-width",
+              "width": 252,
+              "content": "01 / TECHNICAL",
+              "textAlign": "right",
+              "fontFamily": "$font-caption",
+              "fontSize": 16,
+              "fontWeight": "normal",
+              "letterSpacing": 1.2
+            },
+            {
+              "type": "rectangle",
+              "id": "v1qsw",
+              "x": 48,
+              "y": 86,
+              "name": "Линия шапки",
+              "fill": "$technical-rose-line",
+              "width": 1104,
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "fsD9J",
+              "x": 638,
+              "y": 111,
+              "name": "Монограмма 01 — типографический чертёж",
+              "clip": true,
+              "width": 514,
+              "height": 471,
+              "fill": "$technical-rose-wash",
+              "stroke": "$technical-rose-line",
+              "strokeWidth": 1,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "b0nF3s",
+                  "x": 32,
+                  "y": 0,
+                  "name": "Вертикаль сетки 1",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "R3kbzc",
+                  "x": 64,
+                  "y": 0,
+                  "name": "Вертикаль сетки 2",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "m89ueH",
+                  "x": 96,
+                  "y": 0,
+                  "name": "Вертикаль сетки 3",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "CLpo9",
+                  "x": 128,
+                  "y": 0,
+                  "name": "Вертикаль сетки 4",
+                  "fill": "#F3B9D58C",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "nfcBj",
+                  "x": 160,
+                  "y": 0,
+                  "name": "Вертикаль сетки 5",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "tl8dg",
+                  "x": 192,
+                  "y": 0,
+                  "name": "Вертикаль сетки 6",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "M1AVB",
+                  "x": 224,
+                  "y": 0,
+                  "name": "Вертикаль сетки 7",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "GPbKA",
+                  "x": 256,
+                  "y": 0,
+                  "name": "Вертикаль сетки 8",
+                  "fill": "#F3B9D58C",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "h7Ang",
+                  "x": 288,
+                  "y": 0,
+                  "name": "Вертикаль сетки 9",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "y1Bstw",
+                  "x": 320,
+                  "y": 0,
+                  "name": "Вертикаль сетки 10",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "IxTsO",
+                  "x": 352,
+                  "y": 0,
+                  "name": "Вертикаль сетки 11",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "tlGAq",
+                  "x": 384,
+                  "y": 0,
+                  "name": "Вертикаль сетки 12",
+                  "fill": "#F3B9D58C",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "jTaja",
+                  "x": 416,
+                  "y": 0,
+                  "name": "Вертикаль сетки 13",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "LGKbO",
+                  "x": 448,
+                  "y": 0,
+                  "name": "Вертикаль сетки 14",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "GpX6W",
+                  "x": 480,
+                  "y": 0,
+                  "name": "Вертикаль сетки 15",
+                  "fill": "#F6CFE366",
+                  "width": 1,
+                  "height": 471
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Ks42S",
+                  "x": 0,
+                  "y": 32,
+                  "name": "Горизонталь сетки 1",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "W7cB1k",
+                  "x": 0,
+                  "y": 64,
+                  "name": "Горизонталь сетки 2",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "h8Mlk2",
+                  "x": 0,
+                  "y": 96,
+                  "name": "Горизонталь сетки 3",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "tEN6V",
+                  "x": 0,
+                  "y": 128,
+                  "name": "Горизонталь сетки 4",
+                  "fill": "#F3B9D58C",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "DvgyM",
+                  "x": 0,
+                  "y": 160,
+                  "name": "Горизонталь сетки 5",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "YrwyG",
+                  "x": 0,
+                  "y": 192,
+                  "name": "Горизонталь сетки 6",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "VNqQN",
+                  "x": 0,
+                  "y": 224,
+                  "name": "Горизонталь сетки 7",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "V7JBjU",
+                  "x": 0,
+                  "y": 256,
+                  "name": "Горизонталь сетки 8",
+                  "fill": "#F3B9D58C",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "SKg2q",
+                  "x": 0,
+                  "y": 288,
+                  "name": "Горизонталь сетки 9",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "GCx5M",
+                  "x": 0,
+                  "y": 320,
+                  "name": "Горизонталь сетки 10",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "R6lfH3",
+                  "x": 0,
+                  "y": 352,
+                  "name": "Горизонталь сетки 11",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hmNog",
+                  "x": 0,
+                  "y": 384,
+                  "name": "Горизонталь сетки 12",
+                  "fill": "#F3B9D58C",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "L7ZFP",
+                  "x": 0,
+                  "y": 416,
+                  "name": "Горизонталь сетки 13",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "gtbBY",
+                  "x": 0,
+                  "y": 448,
+                  "name": "Горизонталь сетки 14",
+                  "fill": "#F6CFE366",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ZJKMq",
+                  "x": 32,
+                  "y": 128,
+                  "name": "Направляющая 0",
+                  "fill": "$technical-rose-line",
+                  "width": 450,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "C1mFh",
+                  "x": 32,
+                  "y": 320,
+                  "name": "Направляющая 1",
+                  "fill": "$technical-rose-line",
+                  "width": 450,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "L6FTJb",
+                  "x": 256,
+                  "y": 32,
+                  "name": "Ось монограммы",
+                  "fill": "$technical-rose-line",
+                  "width": 1,
+                  "height": 384
+                },
+                {
+                  "type": "frame",
+                  "id": "svbpE",
+                  "x": 0,
+                  "y": 33,
+                  "name": "Оптический центр L4",
+                  "width": 514,
+                  "height": 360,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hcr7a",
+                      "name": "L4 — основной набор",
+                      "fill": "$foreground-primary",
+                      "content": "L4",
+                      "fontFamily": "$font-heading",
+                      "fontSize": 276,
+                      "fontWeight": "850",
+                      "letterSpacing": -17
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "eHmXf",
+                  "x": 26,
+                  "y": 128,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Y2TLU8",
+                  "x": 32,
+                  "y": 122,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ls7uc",
+                  "x": 474,
+                  "y": 128,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "xgQRG",
+                  "x": 480,
+                  "y": 122,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Je7Yh",
+                  "x": 26,
+                  "y": 320,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "J1swfq",
+                  "x": 32,
+                  "y": 314,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "NwAq5",
+                  "x": 474,
+                  "y": 320,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zr8hW",
+                  "x": 480,
+                  "y": 314,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "wpk8v",
+                  "x": 250,
+                  "y": 384,
+                  "name": "Крестовина по X",
+                  "fill": "$accent-primary",
+                  "width": 13,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "L7TN8R",
+                  "x": 256,
+                  "y": 378,
+                  "name": "Крестовина по Y",
+                  "fill": "$accent-primary",
+                  "width": 1,
+                  "height": 13
+                },
+                {
+                  "type": "rectangle",
+                  "id": "PFiMN",
+                  "x": 0,
+                  "y": 423,
+                  "name": "Плашка подписи",
+                  "fill": "#FFF8FB",
+                  "width": 514,
+                  "height": 48
+                },
+                {
+                  "type": "rectangle",
+                  "id": "g2leo",
+                  "x": 0,
+                  "y": 423,
+                  "name": "Линия подписи",
+                  "fill": "$technical-rose-line",
+                  "width": 514,
+                  "height": 1
+                },
+                {
+                  "type": "text",
+                  "id": "Gybdg",
+                  "x": 19,
+                  "y": 439,
+                  "name": "FIG. 01  /  L4",
+                  "fill": "$technical-charcoal-soft",
+                  "content": "FIG. 01  /  L4",
+                  "fontFamily": "$font-caption",
+                  "fontSize": 14,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "wDcZr",
+                  "x": 478,
+                  "y": 436,
+                  "name": "+",
+                  "fill": "#A42669",
+                  "content": "+",
+                  "fontFamily": "$font-caption",
+                  "fontSize": 19,
+                  "fontWeight": "normal",
+                  "letterSpacing": 1.2
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "rKK19",
+              "x": 48,
+              "y": 116,
+              "name": "Заголовок",
+              "fill": "$foreground-primary",
+              "textGrowth": "fixed-width",
+              "width": 585,
+              "content": "Цифровые продукты для бизнеса",
+              "lineHeight": 1.07,
+              "fontFamily": "$font-heading",
+              "fontSize": 54,
+              "fontWeight": "600",
+              "letterSpacing": -1.25
+            },
+            {
+              "type": "frame",
+              "id": "jfgiw",
+              "x": 48,
+              "y": 258,
+              "name": "Список услуг",
+              "layout": "vertical",
+              "gap": 9,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SOzul",
+                  "name": "Сайты и приложения",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "wkwQK",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "r7QPo",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Сайты и приложения",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BEQaO",
+                  "name": "Автоматизация задач",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "sYeO3",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "wKSiT",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Автоматизация задач",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jW8ni",
+                  "name": "Аудит и обновление вашего сайта",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "XnlGS",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "zP2u4",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Аудит и обновление вашего сайта",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "asfXX",
+                  "name": "Видимость в поисковиках и нейросетях",
+                  "gap": 13,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "f2MEh",
+                      "name": "Маркер",
+                      "fill": "$accent-primary",
+                      "width": 7,
+                      "height": 7
+                    },
+                    {
+                      "type": "text",
+                      "id": "q2rQEO",
+                      "name": "Услуга",
+                      "fill": "$foreground-primary",
+                      "content": "Видимость в поисковиках и нейросетях",
+                      "fontFamily": "$font-body",
+                      "fontSize": 29,
+                      "fontWeight": "500",
+                      "letterSpacing": -0.25
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "q4ydMm",
+              "x": 48,
+              "y": 482,
+              "name": "Кнопка «Расскажите идею»",
+              "width": 322,
+              "height": 68,
+              "fill": "$accent-primary",
+              "cornerRadius": 4,
+              "padding": [
+                0,
+                23
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "LaU1q",
+                  "name": "Текст кнопки",
+                  "fill": "$foreground-primary",
+                  "content": "Расскажите идею",
+                  "fontFamily": "$font-body",
+                  "fontSize": 27,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.75
+                },
+                {
+                  "type": "icon",
+                  "id": "YjLy5",
+                  "name": "Стрелка кнопки",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "arrow-up-right",
+                  "library": "lucide",
+                  "fill": "$foreground-primary"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "uXq4T",
+              "x": 48,
+              "y": 562,
+              "name": "Примечание о цене",
+              "fill": "$foreground-secondary",
+              "content": "Цена по договоренности",
+              "fontFamily": "$font-caption",
+              "fontSize": 18,
+              "fontWeight": "normal",
+              "letterSpacing": -0.45
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "ICIMu",
+          "x": 24,
+          "y": 104,
+          "name": "1200 × 630  /  ССЫЛКИ · TELEGRAM · FACEBOOK · WHATSAPP · VK · LINKEDIN · X",
+          "fill": "$technical-charcoal-soft",
+          "content": "1200 × 630  /  ССЫЛКИ · TELEGRAM · FACEBOOK · WHATSAPP · VK · LINKEDIN · X",
+          "fontFamily": "$font-caption",
+          "fontSize": 20,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "X6sWxJ",
+          "x": 1256,
+          "y": 104,
+          "name": "1080 × 1080  /  THREADS · TELEGRAM · WHATSAPP",
+          "fill": "$technical-charcoal-soft",
+          "content": "1080 × 1080  /  THREADS · TELEGRAM · WHATSAPP",
+          "fontFamily": "$font-caption",
+          "fontSize": 20,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "aleBn",
+          "x": 2368,
+          "y": 104,
+          "name": "1080 × 1350  /  INSTAGRAM · FACEBOOK · THREADS",
+          "fill": "$technical-charcoal-soft",
+          "content": "1080 × 1350  /  INSTAGRAM · FACEBOOK · THREADS",
+          "fontFamily": "$font-caption",
+          "fontSize": 20,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "Dp3Mh",
+          "x": 3480,
+          "y": 104,
+          "name": "1080 × 1920  /  STORIES · СТАТУСЫ",
+          "fill": "$technical-charcoal-soft",
+          "content": "1080 × 1920  /  STORIES · СТАТУСЫ",
+          "fontFamily": "$font-caption",
+          "fontSize": 20,
+          "fontWeight": "normal"
         }
       ]
     }
