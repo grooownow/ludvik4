@@ -31,7 +31,7 @@ function InternationalShell({
 }
 
 /** Breadcrumbs in the page's language, starting at that language's home. */
-function LocaleBreadcrumbs({
+export function LocaleBreadcrumbs({
   locale,
   items,
 }: {

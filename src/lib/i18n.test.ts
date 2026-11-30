@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   detectLocaleRedirect,
   enabledLocales,
+  isTranslatedBlogPath,
   isTranslatedPath,
   localeFromAcceptLanguage,
   localizeHref,
@@ -67,15 +68,29 @@ describe("isTranslatedPath", () => {
     ]) {
       expect(isTranslatedPath(path), path).toBe(true);
     }
-    for (const path of [
-      "/blog",
-      "/blog/x",
-      "/guides/unknown",
-      "/gridfin",
-      "/terms",
-    ]) {
+    for (const path of ["/blog/x", "/guides/unknown", "/gridfin", "/terms"]) {
       expect(isTranslatedPath(path), path).toBe(false);
     }
+  });
+
+  it("translates the blog only for articles published in both languages", () => {
+    const slugs = ["agents-md-vs-claude-md-vs-cursor-rules"];
+    expect(isTranslatedBlogPath("/blog", slugs)).toBe(true);
+    expect(
+      isTranslatedBlogPath(
+        "/blog/agents-md-vs-claude-md-vs-cursor-rules",
+        slugs,
+      ),
+    ).toBe(true);
+    expect(
+      isTranslatedBlogPath("/blog/cursor-rules-best-practices", slugs),
+    ).toBe(false);
+    expect(isTranslatedBlogPath("/blog/a/b", slugs)).toBe(false);
+    // Nothing published yet: the blog, index included, stays English.
+    expect(isTranslatedBlogPath("/blog", [])).toBe(false);
+    expect(
+      isTranslatedBlogPath("/blog/agents-md-vs-claude-md-vs-cursor-rules", []),
+    ).toBe(false);
   });
 
   it("translates every ludvik4.dev case page, and nothing else under /work", () => {

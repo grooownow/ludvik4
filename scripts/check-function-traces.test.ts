@@ -20,6 +20,8 @@ describe("findTraceViolations", () => {
       ["node_modules/next/dist/server/next.js", 4 * MB],
       ["src/content/blog/cursor-rules.mdx", 20_000],
       ["src/content/blog/en/cursor-rules-best-practices.mdx", 20_000],
+      ["src/content/blog/en/es/cursor-rules-best-practices.mdx", 20_000],
+      ["src/content/blog/en/ru/cursor-rules-best-practices.mdx", 20_000],
       ["public/social/ludvik4-en-link-1200x630.png", 2 * MB],
     ]);
     expect(findTraceViolations([lean])).toEqual([]);
@@ -32,9 +34,10 @@ describe("findTraceViolations", () => {
       ["design.pen", 1000],
       ["src/content/blog/cursor-rules/card.png", 1000],
       ["public/gridfin/en/index.html", 1000],
+      ["src/content/blog/en/de/cursor-rules-best-practices.mdx", 1000],
     ]);
     const violations = findTraceViolations([leaky]);
-    expect(violations).toHaveLength(4);
+    expect(violations).toHaveLength(5);
     expect(violations[0]).toContain(
       "app/blog/page: ships project file docs/roadmap.md",
     );

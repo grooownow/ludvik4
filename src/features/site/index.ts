@@ -65,6 +65,11 @@ export {
   InternationalGuideView,
   InternationalServiceView,
 } from "./international-pages";
+export {
+  formatArticleDate,
+  LocaleArticleView,
+  LocaleBlogIndexView,
+} from "./locale-blog-pages";
 export { buildHumansTxt, buildSecurityTxt } from "./service-files";
 export { getLocaleBundle, type LocaleBundle } from "./locale-content";
 export { uiFor } from "./ui-for";

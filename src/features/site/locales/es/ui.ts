@@ -97,6 +97,49 @@ export const esUi: UiCopy = {
         "Herramientas prácticas para decidir en proyectos de webs, automatización y MVP.",
     },
   },
+  blog: {
+    crumb: "Artículos",
+    eyebrow: "Artículos",
+    title: "Desarrollo asistido por IA, analizado en la práctica",
+    intro:
+      "Comparativas prácticas y notas de ingeniería sobre coding agents, especificaciones, reglas, tests y quality gates.",
+    empty: "Los primeros artículos están en preparación.",
+    homeLink: "Volver al inicio",
+    allArticles: "Todos los artículos",
+    sourceEyebrow: "Sobre este artículo",
+    sourceBody:
+      "Ludvik4 publica notas prácticas de ingeniería a partir de proyectos de webs, automatizaciones de procesos, MVP y sistemas de desarrollo asistido por IA. Los enlaces de abajo conectan el método con trabajos que puedes revisar y con la planificación de proyectos.",
+    ctaTitle: "¿Estás planificando un producto o un proceso?",
+    ctaBody:
+      "Describe el problema y el resultado que necesitas. Te propondré un primer paso sensato.",
+    ctaLabel: "Hablemos de tu proyecto",
+    related: [
+      {
+        href: "/about",
+        title: "Con la fundadora al frente",
+        description:
+          "Cómo encajan el alcance por escrito, los tests y los quality gates en el modelo del estudio.",
+      },
+      {
+        href: "/work/qa-pilot",
+        title: "qa-pilot",
+        description:
+          "Revisa un flujo de calidad open source para el desarrollo asistido por IA.",
+      },
+      {
+        href: "/guides/mvp-scope-one-user-journey",
+        title: "Define tu MVP en torno a un único recorrido",
+        description:
+          "Una plantilla para convertir una idea de producto en una primera versión enfocada.",
+      },
+    ],
+    meta: {
+      title: "Artículos",
+      description:
+        "Artículos de Ludvik4 sobre coding agents con IA, spec-driven development, controles de ingeniería y productos digitales enfocados.",
+      ogTitle: "Artículos de Ludvik4",
+    },
+  },
   notFound: {
     title: "Página no encontrada",
     body: "La página que buscas no existe o se ha movido.",

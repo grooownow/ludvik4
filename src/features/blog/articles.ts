@@ -100,6 +100,34 @@ export function getPublishedArticleBySlug(
   return getPublishedArticles(dir).find((article) => article.slug === slug);
 }
 
+/**
+ * ludvik4.dev's languages. English articles live in `en/`; their Spanish and
+ * Russian translations keep the same filename in `en/es/` and `en/ru/`.
+ */
+export type ArticleLocale = "en" | "es" | "ru";
+
+/** The non-recursive content directory of one ludvik4.dev language. */
+export function getLocaleArticleDir(locale: ArticleLocale): string {
+  return locale === "en"
+    ? EN_CONTENT_DIR
+    : path.join(/*turbopackIgnore: true*/ EN_CONTENT_DIR, locale);
+}
+
+/** Published articles of one ludvik4.dev language, newest first. */
+export function getPublishedArticlesForLocale(
+  locale: ArticleLocale,
+): Article[] {
+  return getPublishedArticles(getLocaleArticleDir(locale));
+}
+
+/** A published article in one ludvik4.dev language, or undefined. */
+export function getPublishedArticleBySlugForLocale(
+  locale: ArticleLocale,
+  slug: string,
+): Article | undefined {
+  return getPublishedArticleBySlug(slug, getLocaleArticleDir(locale));
+}
+
 /** A published market-localized article, or undefined for drafts/unknown slugs. */
 export function getPublishedArticleBySlugForMarket(
   market: ArticleMarket,

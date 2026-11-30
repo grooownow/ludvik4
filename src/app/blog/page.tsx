@@ -6,10 +6,12 @@ import {
   Breadcrumbs,
   canonicalPath,
   getMarketContent,
+  languageAlternates,
   publicUrl,
   SiteHeader,
 } from "@/features/site";
 import { env } from "@/lib/env";
+import { isTranslatedPath } from "@/lib/i18n";
 import { jsonLdString } from "@/lib/json-ld";
 
 const marketContent = getMarketContent(env.SITE_MARKET);
@@ -49,7 +51,11 @@ const copy = isRu
 export const metadata: Metadata = {
   title: copy.metadataTitle,
   description: copy.metadataDescription,
-  alternates: { canonical: canonicalPath(env.SITE_MARKET, "/blog") },
+  alternates: {
+    canonical: canonicalPath(env.SITE_MARKET, "/blog"),
+    // ludvik4.dev links its Spanish and Russian blog once they are published.
+    ...(!isRu && isTranslatedPath("/blog") ? languageAlternates("/blog") : {}),
+  },
   openGraph: {
     title: copy.shareTitle,
     description: copy.metadataDescription,

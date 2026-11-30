@@ -37,8 +37,9 @@ export type TracePolicy = {
 export const policy: TracePolicy = {
   allowedProjectFiles: [
     // Blog articles, read at build time by src/features/blog/articles.ts and
-    // pulled in explicitly via outputFileTracingIncludes in next.config.ts.
-    /^src\/content\/blog\/(?:en\/)?[^/]+\.mdx$/,
+    // pulled in explicitly via outputFileTracingIncludes in next.config.ts:
+    // RU (root), EN (en/) and ludvik4.dev's translations (en/es/, en/ru/).
+    /^src\/content\/blog\/(?:en\/(?:(?:es|ru)\/)?)?[^/]+\.mdx$/,
     // Link-preview artwork, read by src/app/opengraph-image.tsx through
     // literal paths (one per market).
     /^public\/social\/ludvik4-(?:en|ru)-link-1200x630\.png$/,

@@ -54,7 +54,7 @@ export function localizeHref(locale: Locale, href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   if (locale === DEFAULT_LOCALE) return href;
   if (splitLocale(href).locale !== DEFAULT_LOCALE) return href;
-  // Blog, Gridfin and qa-pilot exist in English only.
+  // Gridfin, qa-pilot and untranslated articles exist in English only.
   if (!isTranslatedPath(href)) return href;
   const prefix = localePrefix(locale);
   if (href === "/") return prefix;
@@ -81,6 +81,25 @@ export function splitLocale(pathname: string): {
   };
 }
 
+/**
+ * Blog articles published in Spanish and Russian (src/content/blog/en/es/ and
+ * en/ru/, same filenames). A slug joins this list when both translations are
+ * published (draft: false); src/features/blog/locale-articles.test.ts keeps the
+ * list and the content in sync. While it is empty /blog stays English-only.
+ */
+export const TRANSLATED_BLOG_SLUGS: readonly string[] = [];
+
+/** Whether a clean English blog path (`/blog`, `/blog/<slug>`) is translated. */
+export function isTranslatedBlogPath(
+  clean: string,
+  slugs: readonly string[] = TRANSLATED_BLOG_SLUGS,
+): boolean {
+  if (slugs.length === 0) return false;
+  if (clean === "/blog") return true;
+  const slug = /^\/blog\/([a-z0-9-]+)$/.exec(clean)?.[1];
+  return slug !== undefined && slugs.includes(slug);
+}
+
 // The English storefront paths that exist in every language. Slugs are the
 // same in every locale, so a pattern is enough and the middleware needs no
 // content module.
@@ -97,12 +116,16 @@ const TRANSLATED = [
 /** Whether an English path has Spanish and Russian versions. */
 export function isTranslatedPath(path: string): boolean {
   const clean = path.split(/[?#]/)[0]!.replace(/(.)\/$/, "$1");
-  return TRANSLATED.some((pattern) => pattern.test(clean));
+  return (
+    TRANSLATED.some((pattern) => pattern.test(clean)) ||
+    isTranslatedBlogPath(clean)
+  );
 }
 
 /**
  * Where the language switch leads from `pathname`: the same page in `target`
- * when it is translated, else the target's home (blog, Gridfin, qa-pilot).
+ * when it is translated, else the target's home (Gridfin, qa-pilot,
+ * untranslated articles).
  */
 export function switchHref(pathname: string, target: Locale): string {
   const { path } = splitLocale(pathname);

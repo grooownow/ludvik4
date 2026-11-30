@@ -65,6 +65,24 @@ export type UiCopy = {
     back: string;
   };
   notFound: { title: string; body: string; cta: string };
+  /** The blog's chrome (/blog and its articles), ludvik4.dev only. */
+  blog: {
+    crumb: string;
+    eyebrow: string;
+    title: string;
+    intro: string;
+    empty: string;
+    homeLink: string;
+    allArticles: string;
+    sourceEyebrow: string;
+    sourceBody: string;
+    ctaTitle: string;
+    ctaBody: string;
+    ctaLabel: string;
+    /** Cards under every article: English paths, localized when rendered. */
+    related: { href: string; title: string; description: string }[];
+    meta: PageMeta & { ogTitle: string };
+  };
   /** The planning guides' chrome (/guides and its pages). */
   guides: {
     crumb: string;
@@ -187,6 +205,49 @@ export const enUi: UiCopy = {
       ogTitle: "Digital Product Planning Guides — Ludvik4",
       ogDescription:
         "Practical decision tools for website, automation, and MVP projects.",
+    },
+  },
+  blog: {
+    crumb: "Articles",
+    eyebrow: "Articles",
+    title: "AI-assisted development, examined in practice",
+    intro:
+      "Practical comparisons and engineering notes on coding agents, specifications, rules, tests, and quality gates.",
+    empty: "The first articles are in progress.",
+    homeLink: "Back to home",
+    allArticles: "All articles",
+    sourceEyebrow: "About this article",
+    sourceBody:
+      "Ludvik4 publishes practical engineering notes from building websites, workflow automations, MVPs, and AI-assisted development systems. The links below connect the method to inspectable work and project planning.",
+    ctaTitle: "Planning a product or workflow?",
+    ctaBody:
+      "Describe the problem and the outcome you need. I will suggest a sensible first step.",
+    ctaLabel: "Discuss your project",
+    related: [
+      {
+        href: "/about",
+        title: "Founder-led delivery",
+        description:
+          "How written scope, tests, and quality gates fit the studio model.",
+      },
+      {
+        href: "/work/qa-pilot",
+        title: "qa-pilot",
+        description:
+          "Inspect an open-source quality workflow for AI-assisted development.",
+      },
+      {
+        href: "/guides/mvp-scope-one-user-journey",
+        title: "Scope one complete user journey",
+        description:
+          "A worksheet for turning a product idea into a focused first release.",
+      },
+    ],
+    meta: {
+      title: "Articles",
+      description:
+        "Ludvik4 articles on AI coding agents, spec-driven development, engineering controls, and building focused digital products.",
+      ogTitle: "Ludvik4 Articles",
     },
   },
   notFound: {
