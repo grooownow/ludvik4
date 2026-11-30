@@ -289,7 +289,7 @@ describe.each(["es", "ru"] as const)("%s planning guides", (locale) => {
   });
 
   it("are linked from the menu in the same language", () => {
-    const nav = getLocaleBundle(locale).content.nav.links;
+    const nav = getLocaleBundle(locale).content.nav.links ?? [];
     expect(nav.map((l) => l.href)).toContain(`/${locale}/guides`);
   });
 });
