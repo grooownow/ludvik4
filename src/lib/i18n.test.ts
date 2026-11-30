@@ -184,7 +184,19 @@ describe("detectLocaleRedirect", () => {
       detectLocaleRedirect({ ...base, userAgent: "Googlebot/2.1" }),
     ).toBeNull();
     expect(detectLocaleRedirect({ ...base, pathname: "/ru/about" })).toBeNull();
-    expect(detectLocaleRedirect({ ...base, pathname: "/blog" })).toBeNull();
+    expect(detectLocaleRedirect({ ...base, pathname: "/qa-pilot" })).toBeNull();
+  });
+
+  it("sends a Spanish browser to the translated blog", () => {
+    expect(detectLocaleRedirect({ ...base, pathname: "/blog" })).toBe(
+      "/es/blog",
+    );
+    expect(
+      detectLocaleRedirect({
+        ...base,
+        pathname: "/blog/cursor-rules-best-practices",
+      }),
+    ).toBe("/es/blog/cursor-rules-best-practices");
   });
 
   it("keeps Russian visitors on English while the RU locale is off", () => {

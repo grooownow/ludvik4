@@ -87,7 +87,15 @@ export function splitLocale(pathname: string): {
  * published (draft: false); src/features/blog/locale-articles.test.ts keeps the
  * list and the content in sync. While it is empty /blog stays English-only.
  */
-export const TRANSLATED_BLOG_SLUGS: readonly string[] = [];
+export const TRANSLATED_BLOG_SLUGS: readonly string[] = [
+  "ai-website-diy-or-developer",
+  "what-development-quote-pays-for",
+  "cursor-rules-best-practices",
+  "spec-first-spec-anchored-spec-as-source",
+  "github-spec-kit-vs-application-skeleton",
+  "spec-driven-development-vs-vibe-coding",
+  "agents-md-vs-claude-md-vs-cursor-rules",
+];
 
 /** Whether a clean English blog path (`/blog`, `/blog/<slug>`) is translated. */
 export function isTranslatedBlogPath(
