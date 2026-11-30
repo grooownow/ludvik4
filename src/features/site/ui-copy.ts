@@ -217,5 +217,5 @@ export const enUi: UiCopy = {
         "How Ludvik4 works with clients: scope, payment, rights and withdrawal.",
     },
   },
-  vatLabel: "incl. VAT",
+  vatLabel: "incl. VAT (21%)",
 };

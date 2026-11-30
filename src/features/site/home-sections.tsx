@@ -348,6 +348,9 @@ export function HomeClosing({
             {copy.cta}
           </OrderCta>
         </Button>
+        {copy.note ? (
+          <p className="mt-5 text-sm text-white/60">{copy.note}</p>
+        ) : null}
       </div>
     </section>
   );

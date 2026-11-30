@@ -22,6 +22,8 @@ export type PricingCopy = {
   needsTail: string;
   tech: string;
   packages: string;
+  /** A line above the packages: the first consultation is free (ludvik4.dev). */
+  freeConsult?: string;
   popular: string;
   order: string;
   everywhereLabel: string;

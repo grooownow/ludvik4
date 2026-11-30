@@ -13,9 +13,10 @@ const content = getMarketContent("ru");
 const tabs = () => screen.getByRole("navigation", { name: "Услуги" });
 
 describe("PricingPageView", () => {
-  it("shows no VAT totals on RU", () => {
+  it("shows no VAT totals and no free-consultation line on RU", () => {
     const { container } = render(<PricingPageView content={content} />);
     expect(container.textContent).not.toMatch(/VAT|НДС/);
+    expect(container.textContent).not.toMatch(/консультац/i);
   });
 
   it("gives every tab its own page link", () => {
@@ -102,7 +103,12 @@ describe("PricingPageView with the international catalog", () => {
     const text = container.textContent;
     expect(text).not.toMatch(/[А-Яа-яЁё]|₽/);
     expect(text).toContain("€850");
-    expect(text).toContain("€363 incl. VAT");
+    expect(text).toContain("€363 incl. VAT (21%)");
+    // The free first consultation sits right above the packages.
+    const packages = screen.getByRole("heading", { name: "Packages" });
+    expect(packages.nextElementSibling).toHaveTextContent(
+      "The first consultation is free: a call of up to 30 minutes",
+    );
     expect(text).not.toMatch(/31 December/);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Landing pages — packages and prices.",

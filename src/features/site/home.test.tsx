@@ -174,6 +174,14 @@ describe("Home (EN)", () => {
     ).toHaveAttribute("href", "/contact");
   });
 
+  it("promises a free first consultation under the closing button and in step one", () => {
+    renderHome("en");
+    const button = screen.getByRole("link", { name: "Discuss a project" });
+    const note = screen.getByText("The first consultation is free.");
+    expect(button.closest("section")).toContainElement(note);
+    expect(screen.getByText(/^A free first consultation:/)).toBeInTheDocument();
+  });
+
   it("drops the old home's form, FAQ, scope and FAQ structured data", () => {
     const { container } = renderHome("en");
     expect(screen.queryByRole("button", { name: "Send enquiry" })).toBeNull();
@@ -240,6 +248,8 @@ describe("Home (RU)", () => {
   it("shows no prices and no lead form", () => {
     const { container } = renderHome("ru");
     expect(container.textContent).not.toMatch(/₽/);
+    // The free-consultation note is a ludvik4.dev offer only.
+    expect(container.textContent).not.toMatch(/консультац/i);
     expect(container.querySelector("form")).toBeNull();
   });
 });

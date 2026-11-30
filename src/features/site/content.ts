@@ -88,7 +88,8 @@ export type HomeContent = {
     linkLabel: string;
   };
   /** `lead`: one plain line under the title. */
-  closing: { title: string; lead: string; cta: string };
+  /** `note`: a line under the button (ludvik4.dev: the free first consultation). */
+  closing: { title: string; lead: string; cta: string; note?: string };
   /** Footer, left: "© Ludvik4 · <current year> · <reach>". */
   footerReach: string;
 };
@@ -189,8 +190,8 @@ export type MarketContent = {
 const EN_LEAD_LABELS: LeadFormLabels = {
   nameLabel: "Name",
   nameOptional: "optional",
-  messageLabel: "Your project",
-  messagePlaceholder: "Describe what you need…",
+  messageLabel: "Your idea or task",
+  messagePlaceholder: "Describe it and get a free consultation…",
   contactLabel: "How to reach you",
   contactPlaceholder: "email, phone or messaging app link",
   submit: "Send enquiry",
@@ -765,7 +766,7 @@ const en: MarketContent = {
         {
           n: "01",
           title: "Talk",
-          body: "We shape the problem and agree on scope and price.",
+          body: "A free first consultation: we shape the problem and agree on scope and price.",
         },
         {
           n: "02",
@@ -797,13 +798,14 @@ const en: MarketContent = {
       lead: "We build what you need",
       title: "Have something in mind?",
       cta: "Discuss a project",
+      note: "The first consultation is free.",
     },
     footerReach: "Spain · Worldwide",
   },
   contact: {
     eyebrow: "Contact",
     title: "Tell us what needs to work better",
-    body: "Describe the problem, where things stand and the result you want. We'll take a look and suggest a sensible first step.",
+    body: "Describe your idea or task, where things stand and the result you want. We'll take a look and suggest a sensible first step. The first consultation is free.",
     telegramText: "Or message us on Telegram → t.me/ludvik4work",
     form: {
       labels: EN_LEAD_LABELS,

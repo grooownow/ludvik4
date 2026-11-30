@@ -306,6 +306,14 @@ function ServicePanel({
       <h3 className="mt-16 text-xl font-semibold tracking-tight">
         {copy.packages}
       </h3>
+      {copy.freeConsult ? (
+        <p className="text-foreground/80 mt-3 text-[15px]">
+          <span aria-hidden="true" className="text-primary">
+            ✓{" "}
+          </span>
+          {copy.freeConsult}
+        </p>
+      ) : null}
       <Packages service={service} catalog={catalog} />
 
       {service.detailHref ? (

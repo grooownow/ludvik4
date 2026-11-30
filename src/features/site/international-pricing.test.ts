@@ -83,7 +83,7 @@ describe("international pricing", () => {
 
   it("shows each card's total with 21% VAT, and no extra VAT line", () => {
     expect(internationalPricingCatalog.vat?.cardTotal?.("€350")).toBe(
-      "€423.50 incl. VAT",
+      "€423.50 incl. VAT (21%)",
     );
     expect(internationalPricingCatalog.vat?.line).toBeUndefined();
   });

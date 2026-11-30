@@ -58,7 +58,7 @@ describe("HomeEn", () => {
     expect(
       screen.getByRole("button", { name: "Send enquiry" }),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText(/Your project/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Your idea or task/i)).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Read the Privacy Notice." }),
     ).toHaveAttribute("href", "/privacy");

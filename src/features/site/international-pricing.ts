@@ -802,6 +802,8 @@ const EN_PRICING_COPY: PricingCopy = {
   needsTail: "We handle the rest.",
   tech: "Under the hood",
   packages: "Packages",
+  freeConsult:
+    "The first consultation is free: a call of up to 30 minutes to talk through your task.",
   popular: "Most popular",
   order: "Get started",
   everywhereLabel: "In every package:",
@@ -829,7 +831,7 @@ export type PricingLocaleCopy = {
 export const enPricingLocaleCopy: PricingLocaleCopy = {
   copy: EN_PRICING_COPY,
   galleryCaptions: EN_GALLERY_CAPTIONS!,
-  vatLabel: "incl. VAT",
+  vatLabel: "incl. VAT (21%)",
   jsonLd: { homeLabel: "Home", hubLabel: "Services" },
   prefill: {
     pack: (pack, serviceName, price) =>

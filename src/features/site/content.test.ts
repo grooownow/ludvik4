@@ -109,6 +109,7 @@ describe("exhibition home content", () => {
       title: "Have something in mind?",
       lead: "We build what you need",
       cta: "Discuss a project",
+      note: "The first consultation is free.",
     });
   });
 
