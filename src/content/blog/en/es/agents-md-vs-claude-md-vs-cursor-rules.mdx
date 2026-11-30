@@ -1,6 +1,6 @@
 ---
-title: "AGENTS.md vs CLAUDE.md vs Cursor Rules: ¿qué archivo de instrucciones usar?"
-description: "Comparativa práctica de AGENTS.md, CLAUDE.md y Cursor Rules: quién lee cada formato, cómo funciona el alcance y cómo mantener una sola fuente de verdad."
+title: "AGENTS.md vs CLAUDE.md vs Cursor Rules: ¿cuál elegir?"
+description: "Comparativa práctica de AGENTS.md, CLAUDE.md y Cursor Rules: qué herramienta lee cada archivo, cómo se acotan las reglas y cómo tener una sola fuente de verdad."
 date: "2026-08-13"
 draft: true
 cover: /blog/agents-md-vs-claude-md-vs-cursor-rules/card.jpg
@@ -8,23 +8,23 @@ coverAlt: "AGENTS.md, CLAUDE.md y Cursor Rules conectados a un único quality ga
 ---
 
 AGENTS.md, CLAUDE.md y Cursor Rules son archivos de instrucciones persistentes
-para coding agents. Le dan al agente la arquitectura del proyecto, los comandos
-de verificación, las restricciones y el flujo de trabajo que debe seguir en una
-tarea nueva. La diferencia importante no está en la calidad de la redacción,
-sino en **qué herramienta descubre el archivo y cómo añade esas instrucciones
-al contexto**.
+para coding agents. Le explican al agente la arquitectura del proyecto, los
+comandos de verificación, las restricciones y el flujo de trabajo que debe
+seguir al empezar una tarea. Lo que los distingue no es lo bien redactados que
+estén, sino **qué herramienta encuentra cada archivo y cómo mete esas
+instrucciones en el contexto**.
 
-La respuesta corta: usa `AGENTS.md` como base portable, `CLAUDE.md` como punto
-de entrada nativo de Claude Code y `.cursor/rules/*.mdc` cuando Cursor necesite
-reglas de activación precisas. Un repositorio con varios agentes rara vez
-necesita un único ganador. Lo que necesita es un conjunto canónico de reglas
-del proyecto con adaptadores finos para cada herramienta.
+En resumen: usa `AGENTS.md` como base portable, `CLAUDE.md` como punto de
+entrada nativo de Claude Code y `.cursor/rules/*.mdc` cuando Cursor necesite
+reglas con una activación precisa. En un repositorio donde trabajan varios
+agentes rara vez hace falta elegir un ganador; lo que hace falta es un conjunto
+canónico de reglas del proyecto y adaptadores finos para cada herramienta.
 
 ## AGENTS.md: un mapa portable del repositorio
 
 [AGENTS.md](https://agents.md/) es un formato abierto para instrucciones de
-coding agents. Es Markdown plano, sin un esquema obligatorio. Es un buen sitio
-para los hechos que varias herramientas deben interpretar de la misma forma:
+coding agents. Es Markdown plano, sin esquema obligatorio, y el sitio natural
+para todo lo que las distintas herramientas deben entender igual:
 
 - el propósito del producto y los límites de las tareas;
 - el mapa del repositorio y la dirección de las importaciones;
@@ -42,7 +42,7 @@ Los requisitos de cada funcionalidad van en otro sitio. `AGENTS.md` explica
 **cómo se trabaja en el repositorio**; una especificación de funcionalidad
 explica **qué comportamiento debe producir un cambio concreto**. Si metes un
 contrato temporal de funcionalidad en las instrucciones globales, el contexto
-se queda con requisitos obsoletos cuando el trabajo ya está terminado.
+seguirá arrastrando requisitos obsoletos cuando el trabajo ya esté terminado.
 
 ## CLAUDE.md: la memoria de proyecto nativa de Claude Code
 
@@ -51,8 +51,8 @@ para un proyecto. La
 [documentación de memoria de Claude
 Code](https://code.claude.com/docs/en/memory)
 distingue entre las instrucciones escritas por personas y la auto memory: las
-primeras definen reglas; la segunda guarda lo que el agente va aprendiendo.
-Ambas aportan contexto, no imponen nada de forma estricta.
+primeras fijan reglas; la segunda guarda lo que el agente va aprendiendo. Las
+dos son contexto, no un mecanismo que obligue a cumplir nada.
 
 Claude Code lee `CLAUDE.md`, no `AGENTS.md` directamente. Cuando las reglas
 canónicas ya viven en `AGENTS.md`, la documentación oficial recomienda una
@@ -73,16 +73,16 @@ ninguna sección adicional.
 
 En proyectos de Claude Code más grandes, las instrucciones se pueden dividir en
 `.claude/rules/` y acotar por rutas. Así no se cargan las convenciones de
-frontend mientras el agente modifica una migración de base de datos. La idea se
-parece a las Cursor Rules con alcance, aunque el descubrimiento y los formatos
-de archivo sean distintos.
+frontend mientras el agente modifica una migración de base de datos. La idea
+recuerda a las Cursor Rules acotadas, aunque cambian la forma de localizar los
+archivos y su formato.
 
 ## Cursor Rules: control explícito de la activación
 
 Las [Cursor Project Rules](https://cursor.com/docs/rules) viven en
 `.cursor/rules/*.mdc`. Un archivo MDC combina instrucciones en Markdown con un
-frontmatter que controla cuándo entra la regla en el contexto. Actualmente
-Cursor documenta cuatro modos de activación:
+frontmatter que controla cuándo entra la regla en el contexto. Hoy la
+documentación de Cursor recoge cuatro modos de activación:
 
 - `Always Apply` para todas las sesiones del agente;
 - `Apply Intelligently` cuando la descripción de la regla es relevante;
@@ -91,11 +91,10 @@ Cursor documenta cuatro modos de activación:
 - `Apply Manually` cuando la regla se menciona con `@`.
 
 Cursor también admite archivos `AGENTS.md` en la raíz y anidados como
-alternativa sencilla en Markdown. Eso significa que las reglas base no tienen
-por qué duplicarse en MDC. Las Cursor Rules son más útiles para el contexto
-selectivo: las reglas de migraciones deben aparecer en torno a
-`migrations/**`, mientras que un procedimiento de release solo debe cargarse
-cuando se pide.
+alternativa sencilla en Markdown, así que no hace falta duplicar las reglas base
+en MDC. Donde las Cursor Rules brillan es en el contexto selectivo: las reglas
+de migraciones deben entrar cuando se trabaja en `migrations/**`, y un
+procedimiento de release solo debe cargarse cuando alguien lo pide.
 
 ## ¿Qué archivo elegir en un proyecto con una sola herramienta?
 
@@ -106,7 +105,8 @@ archivos cargados con `/context`.
 Si solo usas Cursor, `AGENTS.md` basta para un repositorio pequeño. Añade reglas
 MDC cuando necesites activación por rutas, por relevancia o manual.
 
-Cuando cambias de herramientas, haz de `AGENTS.md` la capa portable canónica.
+Si alternas entre varias herramientas, convierte `AGENTS.md` en la capa
+portable canónica.
 Deja que `CLAUDE.md` lo importe y contenga solo los añadidos para Claude. Cursor
 puede leer el mismo `AGENTS.md`, y la activación específica de Cursor se queda
 en `.cursor/rules/`.
@@ -123,13 +123,13 @@ CLAUDE.md                  # @AGENTS.md más los añadidos solo para Claude
 docs/specs/                # requisitos de cada cambio
 ```
 
-Los archivos de testing no necesitan duplicar toda la política. Pon el contrato
+Los archivos de testing no tienen por qué repetir toda la política de tests. Pon el contrato
 de testing estable en la documentación normal del proyecto. En los archivos
 específicos de cada agente deja solo el alcance de activación, la instrucción
 crítica y el comando de verificación obligatorio. Así, un cambio de política se
 hace una sola vez.
 
-## Los archivos de instrucciones no son enforcement
+## Un archivo de instrucciones no obliga a nada
 
 Los tres formatos influyen en el contexto del modelo. Aumentan la probabilidad
 de una decisión acertada, pero no hacen técnicamente imposible una acción
@@ -140,29 +140,27 @@ que decida el agente.
 Por eso una configuración madura tiene varias capas:
 
 1. `AGENTS.md` o `CLAUDE.md` explica la invariante.
-2. Las reglas con alcance la colocan en el contexto pertinente.
+2. Las reglas acotadas la llevan al contexto donde importa.
 3. Un linter, un type checker, un test o un hook verifica la parte comprobable
    por máquina.
 4. La CI rechaza el cambio cuando la comprobación falla.
 
-El archivo crea comprensión; el gate impone el cumplimiento. Una cosa no
-sustituye a la otra.
+El archivo explica; el gate obliga. Una cosa no sustituye a la otra.
 
-Esta distinción forma parte del modelo de entrega de Ludvik4: la IA ayuda en el
-trabajo dentro de un alcance escrito, con tests, revisión y quality gates.
-Puedes
-ver un flujo de calidad concreto en el [caso qa-pilot](/work/qa-pilot) y los
-principios de trabajo en la [página Sobre el estudio](/about).
+Esta distinción forma parte del modelo de entrega de Ludvik4: la IA ayuda a
+trabajar dentro de un alcance por escrito, con tests, revisión y quality gates.
+Puedes ver un flujo de calidad concreto en el [caso qa-pilot](/work/qa-pilot) y
+nuestra forma de trabajar en la [página del estudio](/about).
 
-## Un criterio de éxito mejor que los nombres de archivo
+## Lo que importa no es el nombre del archivo
 
 La configuración funciona cuando:
 
 - un agente nuevo encuentra rápido los comandos y los límites de la
   arquitectura;
-- una regla se carga solo donde aplica;
+- cada regla se carga solo donde corresponde;
 - una instrucción compartida se edita en un solo sitio;
-- una preferencia no se presenta como una garantía que nadie puede hacer
+- ninguna preferencia se vende como una garantía que nadie puede hacer
   cumplir;
 - las restricciones críticas están respaldadas por tests, hooks o CI;
 - los requisitos de funcionalidades ya terminadas no se quedan para siempre en
@@ -173,5 +171,5 @@ Si se cumplen esas condiciones, AGENTS.md, CLAUDE.md y Cursor Rules forman un
 sí.
 
 ¿Necesitas que un proceso de desarrollo asistido por IA sea verificable y
-fiable? [Describe el proyecto](/#contact), incluido el repositorio actual y los
-fallos que quieres que el flujo de trabajo evite.
+fiable? [Describe el proyecto](/#contact): el repositorio actual y los fallos que
+quieres que el flujo de trabajo evite.

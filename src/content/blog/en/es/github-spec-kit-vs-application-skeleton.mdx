@@ -1,161 +1,165 @@
 ---
-title: "GitHub Spec Kit vs Application Skeleton: flujo de trabajo, arquitectura y enforcement"
-description: "En qué se diferencia GitHub Spec Kit de un Application Skeleton: flujo de especificación, arquitectura decidida, tests, hooks, quality gates y cómo elegir."
+title: "GitHub Spec Kit vs esqueleto de aplicación: qué aporta cada uno"
+description: "En qué se diferencia GitHub Spec Kit de un esqueleto de aplicación: flujo de especificación, arquitectura decidida, tests, hooks, quality gates y cómo elegir."
 date: "2026-08-17"
 draft: true
 ---
 
-GitHub Spec Kit y un Application Skeleton cubren partes distintas del
-desarrollo de software asistido por IA. Spec Kit es un proceso extensible que
-convierte una intención en especificación, plan, tareas e implementación. Un
-Application Skeleton es una base de producto ejecutable en la que la
-arquitectura, las invariantes, los tests y los quality gates ya forman un único
-sistema.
+GitHub Spec Kit y un esqueleto de aplicación (Application Skeleton) resuelven
+partes distintas del desarrollo de software asistido por IA. Spec Kit es un
+proceso extensible que convierte una intención en especificación, plan, tareas
+e implementación. Un esqueleto de aplicación es una base de producto que ya se
+puede ejecutar y en la que arquitectura, invariantes, tests y quality gates
+funcionan como un único sistema.
 
-No son alternativas del mismo tipo. Spec Kit organiza sobre todo el camino
-**de una idea a los artefactos de desarrollo**. Un Application Skeleton reduce
-las decisiones de arquitectura que se repiten y define **el entorno en el que
-esos artefactos se implementan y se verifican**.
+No son alternativas del mismo tipo. Spec Kit ordena, sobre todo, el camino **de
+una idea a los artefactos de desarrollo**. Un esqueleto evita volver a tomar
+las mismas decisiones de arquitectura en cada proyecto y define **el entorno en
+el que esos artefactos se implementan y se verifican**.
 
 ## Qué aporta GitHub Spec Kit
 
-[GitHub Spec Kit](https://github.github.com/spec-kit/) es un harness open source
-para spec-driven development y procesos a medida. Su flujo por defecto es
+[GitHub Spec Kit](https://github.github.com/spec-kit/) es un kit open source
+para spec-driven development y para procesos a medida. Su flujo por defecto es
 `Spec → Plan → Tasks → Implement`. Sus comandos y plantillas ayudan al agente a:
 
-- aclarar la intención del usuario;
+- aclarar qué quiere el usuario;
 - separar el comportamiento esperado de las decisiones técnicas;
-- crear un plan de implementación;
+- elaborar un plan de implementación;
 - dividir el trabajo en tareas ordenadas;
-- analizar la coherencia entre artefactos;
+- comprobar la coherencia entre artefactos;
 - implementar siguiendo el plan registrado.
 
-Spec Kit no exige un framework de frontend, una base de datos ni una estructura
-de funcionalidades concretos. Esa portabilidad es un punto fuerte: el proceso
-puede situarse por encima de distintos stacks y coding agents. También
-significa que el proyecto sigue teniendo que tomar sus propias decisiones de
-arquitectura y hacerlas cumplir.
+Spec Kit no impone ningún framework de frontend, base de datos ni estructura de
+funcionalidades. Esa portabilidad es una ventaja: el proceso puede funcionar
+por encima de distintos stacks y coding agents. Pero también significa que las
+decisiones de arquitectura, y el trabajo de hacerlas cumplir, siguen corriendo
+a cargo del proyecto.
 
-## Qué es un Application Skeleton
+## Qué es un esqueleto de aplicación
 
-Un Application Skeleton es una base de producto ejecutable que contiene algo
-más que una lista de dependencias. Fija los límites de la arquitectura, los
+Un esqueleto de aplicación es una base de producto ejecutable que va mucho más
+allá de una lista de dependencias. Fija los límites de la arquitectura, los
 comandos de trabajo, la forma de las funcionalidades, las comprobaciones
-obligatorias y los playbooks operativos. El agente empieza dentro de un sistema
-de decisiones que se pueden inspeccionar, en lugar de en un repositorio vacío.
+obligatorias y los playbooks operativos. El agente no arranca en un repositorio
+vacío, sino dentro de un sistema de decisiones que se pueden revisar.
 
-Un skeleton útil puede incluir:
+Un buen esqueleto puede incluir:
 
 - un stack acordado y la configuración de build;
 - límites entre módulos y la dirección permitida de las dependencias;
-- design tokens y primitivas de UI;
+- design tokens y componentes base de UI;
 - niveles de tests y quality gates ejecutables;
 - reglas de seguridad y de validación de entradas;
 - instrucciones para agentes, skills, hooks y playbooks;
 - documentación de producto, de decisiones y de roadmap;
-- un camino para el despliegue y el traspaso.
+- un camino claro para el despliegue y el traspaso.
 
-[Gridfin](/gridfin/es) es un ejemplo de Application Skeleton para Claude Code.
-Conecta especificaciones, skills, reglas, tests y gates, en lugar de quedarse
-en unos archivos de inicio.
+[Gridfin](/gridfin/es) es un ejemplo de esqueleto de aplicación para Claude
+Code. Conecta especificaciones, skills, reglas, tests y gates, en lugar de
+quedarse en un puñado de archivos de inicio.
 
-## La diferencia central: generar proceso frente a estado del proyecto
+## La diferencia de fondo: generar proceso o partir de un proyecto ya decidido
 
 Tras la inicialización, Spec Kit añade la maquinaria que crea y hace evolucionar
-los artefactos del proceso. Su activo central es el camino guiado de la
-intención a la implementación.
+los artefactos del proceso. Su gran baza es el camino guiado de la intención a
+la implementación.
 
-Un Application Skeleton ya es un estado del proyecto. Ya se ha decidido dónde va
-la lógica de negocio, cómo se validan las entradas, qué tests son obligatorios
-y qué comprobaciones hay antes de un release. Su activo central es la
-coherencia de esas decisiones.
+Un esqueleto de aplicación, en cambio, ya es un proyecto con decisiones
+tomadas: dónde va la lógica de negocio, cómo se validan las entradas, qué tests
+son obligatorios y qué se comprueba antes de una release. Su gran baza es que
+esas decisiones encajan entre sí.
 
-En resumen:
+En pocas palabras:
 
-- Spec Kit pregunta: «¿Qué pasos y artefactos deben llevar esta funcionalidad?»
-- Un Application Skeleton pregunta: «¿Qué sistema va a recibir la
+- Spec Kit pregunta: «¿Qué pasos y artefactos deben acompañar a esta
+  funcionalidad?»
+- Un esqueleto de aplicación pregunta: «¿En qué sistema va a entrar la
   funcionalidad y qué restricciones tiene que superar?»
 
-## Dónde vive el enforcement
+## Dónde se hace cumplir cada regla
 
-Una plantilla de instrucciones puede pedirle al agente que añada un test. El
-enforcement aparece cuando un test ausente o roto hace fallar un gate. Una regla
-sobre las importaciones entre funcionalidades se vuelve más sólida cuando un
-linter verifica el límite entre módulos.
+Una plantilla de instrucciones puede pedirle al agente que añada un test. La
+regla solo se cumple de verdad cuando un test ausente o roto hace fallar un
+gate. Una norma sobre las importaciones entre funcionalidades gana fuerza cuando
+un linter vigila el límite entre módulos.
 
-Spec Kit ofrece checklists de calidad y análisis entre artefactos, pero no
-puede conocer todas las invariantes de una aplicación concreta. Un skeleton
-puede codificarlas en las herramientas del proyecto:
+Spec Kit ofrece checklists de calidad y análisis cruzado de artefactos, pero no
+puede conocer todas las invariantes de una aplicación concreta. Un esqueleto sí
+puede plasmarlas en las herramientas del proyecto:
 
 - validación de entradas con esquemas;
 - reglas de lint para la arquitectura;
 - tests unitarios, de integración y end-to-end;
 - hooks que bloquean llamadas peligrosas;
 - gates de build y de despliegue;
-- smoke checks en el navegador de las superficies modificadas.
+- smoke checks en el navegador de las pantallas modificadas.
 
-Un archivo de reglas largo no hace estricto un skeleton. Tiene que haber una
-cadena observable que vaya de la regla a la comprobación y a un resultado
-fallido cuando la regla se incumple.
+Un archivo de reglas larguísimo no hace estricto a un esqueleto. Tiene que
+haber una cadena visible que lleve de la regla a la comprobación, y de ahí a un
+fallo cuando alguien la incumple.
 
 ## Cómo elegir para un producto nuevo
 
-Spec Kit encaja cuando el stack y la arquitectura ya están establecidos, pero el
+Spec Kit encaja cuando el stack y la arquitectura ya están decididos, pero el
 equipo necesita una forma común de convertir ideas en especificaciones y
-tareas. También puede encajar en un repositorio brownfield, donde sustituir la
-base costaría más que añadir un proceso a su alrededor.
+tareas. También puede encajar en un proyecto ya en marcha, donde sustituir la
+base costaría más que añadirle un proceso alrededor.
 
-Un Application Skeleton ayuda cuando los proyectos repiten la misma forma de
-producto y cada vez vuelven a decidir la autenticación, el layout, los tests,
-la observabilidad, el despliegue y el flujo de trabajo de los agentes. Solo
-aporta valor si la base se mantiene, en lugar de congelar un stack antiguo.
+Un esqueleto de aplicación compensa cuando los proyectos se parecen entre sí y
+en cada uno se vuelve a decidir la autenticación, el layout, los tests, la
+observabilidad, el despliegue y el flujo de trabajo de los agentes. Solo aporta
+valor si la base se mantiene al día; si no, lo único que hace es congelar un
+stack antiguo.
 
-Usar ambos puede tener sentido: el skeleton aporta la arquitectura y los gates,
-y Spec Kit, el flujo de trabajo a nivel de funcionalidad. En esa configuración,
-las plantillas de plan deben hacer referencia a las reglas reales del skeleton,
-y las tareas generadas deben ejecutar sus comandos de verificación reales.
+Usar los dos puede tener sentido: el esqueleto pone la arquitectura y los gates,
+y Spec Kit, el flujo de trabajo de cada funcionalidad. En ese caso, las
+plantillas de plan deben remitir a las reglas reales del esqueleto, y las tareas
+generadas deben ejecutar sus comandos de verificación reales.
 
 ## Fallos de integración habituales
 
 ### Dos fuentes de verdad
 
-Si una constitution de Spec Kit exige un flujo de tests y el skeleton exige
-otro, el agente recibe una contradicción. Mantén el contrato estable en un solo
-sitio y deja que las plantillas del proceso remitan a él.
+Si la constitution de Spec Kit exige un flujo de tests y el esqueleto exige
+otro, el agente recibe instrucciones contradictorias. Mantén el contrato estable
+en un solo sitio y deja que las plantillas del proceso remitan a él.
 
-### Una falsa sensación de producto listo
+### La falsa sensación de tener ya el producto
 
-La autenticación, una base de datos y unos componentes de UI no demuestran que
-la base encaje con una idea nueva. Un skeleton reduce la puesta en marcha de la
-infraestructura; el discovery, el modelado del dominio y el alcance del release
-siguen siendo trabajo propio de cada producto.
+Autenticación, base de datos y unos cuantos componentes de UI no demuestran que
+la base sirva para una idea nueva. Un esqueleto ahorra montar la
+infraestructura; el discovery, el modelado del dominio y el alcance de la
+release siguen siendo trabajo propio de cada producto.
 
-### Artefactos de proceso sin retroalimentación
+### Artefactos de proceso que nadie actualiza
 
-Las especificaciones y las tareas se quedan obsoletas cuando lo que se descubre
-durante la implementación nunca vuelve a ellas. La actualización después de la
-implementación tiene que ser un paso explícito.
+Las especificaciones y las tareas se quedan obsoletas si lo que se descubre al
+implementar nunca vuelve a ellas. Actualizarlas después de implementar tiene que
+ser un paso explícito.
 
-### Una base sin actualizaciones
+### Una base que no se actualiza
 
-Un skeleton acumula versiones de dependencias, prácticas de seguridad y
+Un esqueleto acumula versiones de dependencias, prácticas de seguridad y
 restricciones de despliegue. Necesita un camino de actualización reproducible;
 si no, cada producto nuevo hereda decisiones antiguas.
 
-Elige en función de la capa que falta, no del número de archivos instalados:
+Elige según la capa que te falta, no según el número de archivos que instala
+cada opción:
 
-- la arquitectura existe, pero los requisitos viven en chats: añade un flujo de
+- hay arquitectura, pero los requisitos viven en chats: añade un flujo de
   especificaciones;
-- el proceso es sólido, pero cada proyecto empieza de cero: añade un skeleton;
-- ambos existen, pero las reglas son solo recomendaciones: añade enforcement;
-- todas las capas existen, pero no concuerdan: recupera una única fuente de
-  verdad y la actualización.
+- el proceso es sólido, pero cada proyecto empieza de cero: añade un esqueleto;
+- tienes las dos cosas, pero las reglas son meras recomendaciones: añade
+  comprobaciones que las hagan cumplir;
+- están todas las capas, pero no concuerdan: recupera una única fuente de
+  verdad y la costumbre de actualizarla.
 
-Spec Kit gestiona la transformación de la intención. Un Application Skeleton
-gestiona el entorno de implementación. Solo se refuerzan mutuamente cuando sus
-contratos están alineados y se pueden comprobar.
+Spec Kit se ocupa de transformar la intención. Un esqueleto de aplicación se
+ocupa del entorno donde se implementa. Solo se refuerzan cuando sus contratos
+están alineados y se pueden comprobar.
 
-¿Necesitas identificar la capa que falta en un proceso de entrega asistido por
-IA? [Describe el repositorio y la forma del producto](/#contact). Puedo revisar
-el flujo de trabajo, la arquitectura y los gates sin sustituir piezas que
-funcionan solo por adoptar una herramienta nueva.
+¿Quieres saber qué capa le falta a tu proceso de desarrollo asistido por IA?
+[Describe el repositorio y el tipo de producto](/#contact). Puedo revisar el
+flujo de trabajo, la arquitectura y los gates sin sustituir piezas que
+funcionan solo por estrenar una herramienta nueva.

@@ -1,38 +1,36 @@
 ---
-title: "Spec-first, spec-anchored o spec-as-source: ¿cuánto tiempo debe vivir una especificación?"
-description: "Tres modelos de persistencia de la spec tras implementar: cuándo basta spec-first, cómo evita la deriva spec-anchored y cuándo compensa spec-as-source."
+title: "Spec-first, spec-anchored o spec-as-source: ¿cuánto debe durar una spec?"
+description: "Qué hacer con la spec después de implementar: cuándo basta spec-first, cómo evita spec-anchored el desfase con el código y cuándo compensa spec-as-source."
 date: "2026-09-22"
 draft: true
 cover: /blog/spec-first-spec-anchored-spec-as-source/card.jpg
 coverAlt: "Tres ciclos de vida de una especificación: traspaso al código, sincronización continua y artefactos generados"
 ---
 
-Spec-first, spec-anchored y spec-as-source son tres modelos de relación entre
-una especificación y el código una vez que empieza la implementación. No se
-preguntan si una especificación es útil. Se plantean una cuestión más
-operativa: **qué artefacto sigue siendo la referencia de autoridad a medida que
-cambia el producto**.
+Spec-first, spec-anchored y spec-as-source son tres formas de relacionar la
+especificación con el código una vez empezada la implementación. La pregunta no
+es si la especificación sirve, sino otra más práctica: **qué artefacto manda a
+medida que cambia el producto**.
 
-En spec-first, la especificación conduce a la primera implementación y después
-el código pasa a ser lo principal. En spec-anchored, la especificación y el
-código siguen evolucionando juntos. En spec-as-source, la especificación sigue
-siendo lo principal y genera una parte significativa de la implementación.
+En spec-first, la especificación guía la primera implementación y después manda
+el código. En spec-anchored, especificación y código evolucionan juntos. En
+spec-as-source, manda la especificación, que genera buena parte de la
+implementación.
 
 Los modelos se describen en la
 [documentación de GitHub Spec
 Kit](https://github.github.com/spec-kit/concepts/spec-persistence.html).
 La elección afecta a la revisión, la documentación, la generación de código y
-el coste de la deriva.
-Para el contexto más amplio de la entrega, compara
-[spec-driven development con vibe
-coding](/blog/spec-driven-development-vs-vibe-coding)
-y mira en qué se diferencia un harness de proceso de un
-[Application Skeleton](/blog/github-spec-kit-vs-application-skeleton).
+lo que cuesta que la spec y el código se desfasen. Si quieres ver el panorama
+completo, compara [spec-driven development y vibe
+coding](/blog/spec-driven-development-vs-vibe-coding) y mira en qué se
+diferencia una herramienta de proceso de un [esqueleto de
+aplicación](/blog/github-spec-kit-vs-application-skeleton).
 
 ## Spec-first: la especificación como contrato de partida
 
-En un flujo spec-first, el equipo registra el comportamiento esperado y un plan
-antes de implementar. Tras el release, el código pasa a ser la principal fuente
+En un flujo spec-first, el equipo deja por escrito el comportamiento esperado y un
+plan antes de implementar. Tras la release, el código pasa a ser la principal fuente
 de verdad y la especificación original queda como contexto histórico de las
 decisiones.
 
@@ -40,7 +38,7 @@ Este modelo puede encajar cuando:
 
 - una funcionalidad es pequeña o deliberadamente temporal;
 - el código y los tests expresan con claridad el comportamiento actual;
-- el producto está explorando su dirección a buen ritmo;
+- el producto todavía busca su rumbo y cambia deprisa;
 - el soporte no necesita un documento normativo aparte;
 - sincronizar el texto con cambios pequeños y frecuentes aportaría poco valor.
 
@@ -53,7 +51,7 @@ comportamiento real en ejecución.
 ## Spec-anchored: la especificación como referencia duradera
 
 En el desarrollo spec-anchored, el código y la especificación siguen
-conectados después del release. Un cambio en el comportamiento observable
+conectados después de la release. Un cambio en el comportamiento observable
 obliga a actualizar ambos artefactos. La especificación explica el contrato y
 la intención, los tests demuestran partes del comportamiento y el código lo
 implementa.
@@ -67,24 +65,25 @@ Este modelo es útil para:
 - los productos que pasan de unos ingenieros o agentes a otros;
 - las funcionalidades que guían decisiones de producto en curso.
 
-Spec-anchored no significa narrar cada línea de código. La especificación
+Spec-anchored no significa describir en prosa cada línea de código. La especificación
 recoge el contrato observable: entradas, resultados, fallos, excepciones y
 criterios de aceptación. Los nombres de funciones locales y las
-refactorizaciones
-de bajo nivel se quedan en el código.
+refactorizaciones de bajo nivel se quedan en el código.
 
-Su riesgo principal es la deriva. El proceso lo reduce: la revisión comprueba
-la conformidad con la spec, la definition of done exige la actualización y el
-cambio se vincula a una sección concreta del contrato.
+Su gran riesgo es el desfase: que la spec y el código acaben diciendo cosas
+distintas. El proceso lo reduce: la revisión comprueba que el cambio cumple la
+spec, la definition of done exige actualizarla y cada cambio se vincula a una
+sección concreta del contrato.
 
 ## Spec-as-source: la especificación genera el sistema
 
 En spec-as-source, un cambio empieza en una descripción formal y a partir de
-ella se genera el código u otros artefactos. Ejemplos conocidos del principio
-son OpenAPI generando clientes y stubs de servidor, esquemas generando tipos y
-validadores, e infraestructura declarativa produciendo el estado de un entorno.
+ella se genera el código u otros artefactos. Ejemplos conocidos de este
+principio: OpenAPI, que genera clientes y stubs de servidor; los esquemas, de
+los que salen tipos y validadores, y la infraestructura declarativa, que
+produce el estado de un entorno.
 
-El modelo compensa su coste cuando:
+El modelo compensa cuando:
 
 - el formato es lo bastante estricto para procesarlo automáticamente;
 - varios consumidores necesitan artefactos coherentes;
@@ -93,14 +92,14 @@ El modelo compensa su coste cuando:
 - la salida generada no se edita a mano.
 
 El Markdown libre rara vez funciona como spec-as-source completo, porque
-demasiado significado no se puede convertir a código sin ambigüedad. Es más
+buena parte de su significado no se puede traducir a código sin ambigüedad. Es más
 práctico un enfoque por capas: el comportamiento del producto sigue siendo
 spec-anchored, mientras que un documento OpenAPI o un esquema actúa como fuente
 de un contrato técnico acotado.
 
-## Por qué un único modelo para todo el repositorio resulta incómodo
+## Por qué un solo modelo para todo el repositorio no funciona bien
 
-Cada artefacto tiene un coste de deriva distinto. Un experimento desechable
+Cada artefacto tiene un coste distinto cuando se desfasa. Un experimento desechable
 puede necesitar spec-first. Un contrato de autorización sale ganando con
 spec-anchored. Los tipos de la API se pueden generar a partir de un esquema.
 
@@ -114,14 +113,15 @@ Elige según el tipo de decisión:
   evidentes.
 - **Detalles de UI:** design tokens y componentes como fuente; una spec de la
   funcionalidad para los estados y la accesibilidad.
-- **Operaciones:** un runbook anclado, con la infraestructura como fuente donde
+- **Operaciones:** un runbook spec-anchored, con la infraestructura como fuente donde
   la plataforma lo permita.
 
 ## Cinco preguntas para elegir un modelo
 
-### ¿Quién necesita el contrato después del release?
+### ¿Quién necesita el contrato después de la release?
 
-Para el autor de un experimento desechable, spec-first puede bastar. Si el
+Si solo lo necesita quien montó un experimento desechable, spec-first puede
+bastar. Si el
 soporte, QA, el siguiente agente o un integrador externo necesitan el contrato,
 este tiene que mantenerse al día.
 
@@ -134,13 +134,13 @@ excepción. Cuanto más contexto de producto oculto arrastra una decisión, más
 ### ¿Cuántos consumidores comparten un mismo formato?
 
 Si un esquema tiene que alimentar los tipos del frontend, la validación del
-backend y la documentación, la generación puede eliminar la deriva. Un solo
+backend y la documentación, generarlos puede eliminar el desfase. Un solo
 consumidor no siempre justifica un generador a medida.
 
 ### ¿Cómo se detecta la divergencia?
 
-«En una reunión» o «después de un bug» no son respuestas fiables. La detección
-tiene que vivir en la revisión, en la CI o en la generación. Spec-anchored sin
+«En una reunión» o «después de un bug» no son respuestas fiables. Hay que
+detectarla en la revisión, en la CI o en la propia generación. Spec-anchored sin
 actualización se convierte rápidamente en spec-first con un estado ambiguo.
 
 ### ¿Cómo se retira una decisión?
@@ -156,8 +156,8 @@ Una funcionalidad spec-anchored puede seguir un ciclo corto y obligatorio:
 
 1. Registra el comportamiento observable y las preguntas abiertas antes de
    implementar.
-2. Nombra en el plan los puntos de contacto con el código, los tests y la
-   documentación.
+2. Indica en el plan qué partes del código, de los tests y de la documentación
+   se van a tocar.
 3. Actualiza la spec antes de continuar cuando un descubrimiento cambie el
    contrato.
 4. Revisa el diff frente a los criterios de aceptación, no solo frente a las
@@ -165,11 +165,11 @@ Una funcionalidad spec-anchored puede seguir un ciclo corto y obligatorio:
 5. Con los gates en verde, actualiza el estado y la documentación relacionada.
 6. Marca como sustituido el contrato reemplazado y enlaza al nuevo.
 
-Esto sale más barato que mantener documentación paralela sin un propósito, y es
+Esto sale más barato que mantener documentación paralela porque sí, y es
 más fiable que pedirle al siguiente desarrollador que reconstruya la intención
 a partir del historial de commits.
 
-Spec-first optimiza el arranque y conserva el contexto histórico. Spec-anchored
+Spec-first acelera el arranque y conserva el contexto histórico. Spec-anchored
 mantiene un contrato de producto duradero. Spec-as-source elimina la
 sincronización manual allí donde una descripción formal puede generar
 artefactos de forma fiable.

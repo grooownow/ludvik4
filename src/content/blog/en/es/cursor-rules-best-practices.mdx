@@ -1,5 +1,5 @@
 ---
-title: "Cómo escribir Cursor Rules breves que de verdad se apliquen"
+title: "Cursor Rules: cómo escribir reglas cortas que sí se apliquen"
 description: "Cursor Rules en la práctica: Always Apply, activación inteligente, por globs o manual, menos duplicación e instrucciones conectadas a comprobaciones reales."
 date: "2026-09-23"
 draft: true
@@ -12,17 +12,17 @@ claro y un resultado verificable. Le dan al agente el contexto que necesita
 para los archivos o el procedimiento en curso, sin pretender sustituir a la
 documentación, las especificaciones, los tests y la CI.
 
-La mayoría de los conjuntos de reglas no fallan por falta de detalle. Crecen
-hasta convertirse en un historial de todos los errores anteriores, se cargan
-todas a la vez y empiezan a contradecirse entre sí. El agente recibe más tokens
-y menos claridad.
+Casi ningún conjunto de reglas falla por falta de detalle. Lo habitual es que
+crezca hasta convertirse en un registro de todos los errores pasados, que se
+cargue entero en cada tarea y que las reglas empiecen a contradecirse. El
+agente recibe más tokens y menos claridad.
 
 ## Elige primero el mecanismo de activación
 
 Las [Cursor Project Rules](https://cursor.com/docs/rules) viven en
 `.cursor/rules/*.mdc`. El frontmatter controla cuándo entra una regla en el
-contexto. La elección de la activación forma parte del significado de la regla,
-no es un detalle de implementación. Para ver dónde termina lo que vale para todo
+contexto. Cómo se activa una regla forma parte de lo que significa; no es un
+detalle de implementación. Para ver dónde termina lo que vale para todo
 el proyecto y empieza lo específico de cada herramienta, consulta
 [AGENTS.md vs CLAUDE.md vs Cursor
 Rules](/blog/agents-md-vs-claude-md-vs-cursor-rules).
@@ -34,7 +34,7 @@ Reserva este modo para un conjunto pequeño de invariantes realmente globales:
 - el gestor de paquetes y el comando principal de desarrollo;
 - el lenguaje principal y el formateador;
 - un límite de arquitectura crítico;
-- la secuencia obligatoria de gates antes de un release;
+- la secuencia obligatoria de gates antes de una release;
 - la prohibición de editar archivos generados.
 
 Una regla que solo afecta a la base de datos no debería estar siempre activa.
@@ -54,17 +54,17 @@ instrucción, no todos los archivos que el texto mencione de pasada.
 
 ### Apply Intelligently
 
-Este modo encaja con conocimiento temático que no tiene una ruta estable: una
-revisión de rendimiento, una auditoría de accesibilidad o el manejo de una API
-externa. La descripción tiene que indicar un disparador concreto; si no, el
-agente no puede decidir cuándo pedir la regla.
+Este modo encaja con conocimientos sobre un tema que no van ligados a una ruta
+concreta: una revisión de rendimiento, una auditoría de accesibilidad o el uso
+de una API externa. La descripción tiene que dejar claro en qué situación se
+usa; si no, el agente no puede decidir cuándo pedir la regla.
 
 ### Apply Manually
 
-Usa reglas manuales para procedimientos poco frecuentes, como un release, una
+Usa reglas manuales para procedimientos poco frecuentes, como una release, una
 actualización de dependencias, la revisión de un incidente o una migración de
-versión mayor. Estas instrucciones no tienen por qué ocupar el contexto de una
-tarea normal de desarrollo de una funcionalidad.
+versión mayor. Estas instrucciones no tienen por qué ocupar el contexto cuando
+se desarrolla una funcionalidad normal.
 
 ## Una regla, un contrato
 
@@ -82,13 +82,13 @@ breves y hace explícita la activación:
 ```
 
 El nombre debe decir qué protege la regla. `important.mdc` y `misc.mdc`
-esconden la intención e invitan a ir añadiendo más cosas sin relación entre sí.
+esconden la intención y acaban convertidos en un cajón de sastre.
 
-## Escribe instrucciones observables
+## Escribe instrucciones que se puedan comprobar
 
 «Escribe código de alta calidad» no se puede verificar. «Valida los datos de la
 petición con el esquema del proyecto antes de usarlos en cada ruta del
-servidor» establece un límite observable.
+servidor» fija un límite comprobable.
 
 Una regla sólida contiene:
 
@@ -116,10 +116,10 @@ alwaysApply: false
 La regla no repite el documento de seguridad. Aporta la parte relevante y
 nombra la comprobación.
 
-## No guardes hechos que el repositorio ya expone
+## No repitas lo que el repositorio ya dice
 
 Un agente puede leer `package.json`, los tipos instalados y el código vecino.
-Las reglas aportan valor con el contexto que no es obvio: por qué existe un
+Donde las reglas aportan valor es en el contexto que no salta a la vista: por qué existe un
 límite de arquitectura, una secuencia obligatoria, un caso límite peligroso o
 un comando que es fácil pasar por alto.
 
@@ -134,11 +134,9 @@ Malos candidatos:
 
 Buenos candidatos:
 
-- «el middleware no hace llamadas de red porque se ejecuta en el límite del
-  edge»;
+- «el middleware no hace llamadas de red porque se ejecuta en el edge»;
 - «una migración ya aplicada no se edita nunca; se crea una migración nueva»;
-- «un test nuevo solo está terminado después de demostrar una ejecución en la
-  que falla»;
+- «un test nuevo no está terminado hasta que se ha visto fallar»;
 - «esta operación externa requiere una clave de idempotencia».
 
 ## AGENTS.md y Cursor Rules no deberían competir
@@ -153,11 +151,11 @@ Markdown plano. Un reparto útil es este:
 - `docs/specs/` para el contrato de un cambio concreto;
 - lint, tests y hooks para la verificación automática.
 
-Cuando el mismo párrafo se copia en varios archivos, elige un documento
-canónico y deja referencias breves. La duplicación no aporta fiabilidad; lo que
-crea son varias versiones futuras de la regla.
+Si un mismo párrafo aparece copiado en varios archivos, elige un documento
+canónico y deja referencias breves. Duplicar no da más fiabilidad; solo
+garantiza que, con el tiempo, habrá varias versiones de la regla.
 
-## Una regla no es enforcement
+## Una regla no garantiza que se cumpla
 
 Las Cursor Rules colocan instrucciones en el contexto del modelo. No garantizan
 que todas las acciones las cumplan. Lleva a las herramientas las restricciones
@@ -170,23 +168,24 @@ que se pueden comprobar automáticamente:
 - hooks para las llamadas prohibidas o las precondiciones obligatorias;
 - la CI para la secuencia final de gates.
 
-Las reglas explican cómo pasar las comprobaciones y por qué existen. Eso es
-esencial, pero es otro papel.
+Las reglas explican cómo pasar las comprobaciones y por qué existen. Ese papel
+es esencial, pero es otro.
 
 ## Cómo reducir un conjunto de reglas existente
 
-Audítalo en este orden:
+Revísalo en este orden:
 
 1. Haz una lista de todas las reglas Always Apply.
 2. Pregúntate si cada una es relevante para todas las tareas.
 3. Separa los procedimientos acotados por ruta, por relevancia y manuales.
 4. Elimina los hechos que el agente puede descubrir en el código.
-5. Resuelve las contradicciones en torno a una única fuente canónica.
+5. Resuelve las contradicciones tomando una única fuente canónica como
+   referencia.
 6. Conecta cada afirmación crítica con una comprobación.
 7. Añade un aviso de revisión a las reglas sobre APIs de herramientas que
    cambian rápido.
 
-Después de la reducción, prueba con una tarea real. ¿Puede el agente identificar
+Después, pruébalo con una tarea real. ¿Puede el agente identificar
 la regla relevante y el gate obligatorio sin cargar instrucciones que no vienen
 al caso?
 
@@ -194,9 +193,9 @@ No añadas una regla después de cada error. Primero clasifica la causa: si falt
 contexto del proyecto, va en una regla; un requisito ambiguo va en la
 especificación; una comprobación ausente va en los tests o en los gates; un
 cambio en la API de una herramienta va en la integración; una excepción
-razonable necesita un límite más estrecho.
+razonable pide acotar mejor la regla.
 
 ¿Necesitas convertir un prompt enorme de Cursor en un sistema de trabajo para el
 repositorio? [Describe el proyecto y las reglas actuales](/#contact). Puedo
 ayudarte a separar los contextos, eliminar la duplicación y conectar las
-restricciones críticas con gates que se puedan hacer cumplir.
+restricciones críticas con gates que de verdad las hagan cumplir.

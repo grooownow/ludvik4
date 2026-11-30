@@ -1,19 +1,19 @@
 ---
-title: "Spec-driven development vs vibe coding: qué cambia después del prototipo"
-description: "Comparativa práctica de spec-driven development y vibe coding: velocidad de exploración, intención duradera, tests, revisión y paso del prototipo al producto."
+title: "Spec-driven development vs vibe coding: qué cambia tras el prototipo"
+description: "Spec-driven development y vibe coding, cara a cara: rapidez para explorar, intención que perdura, tests, revisión y el salto del prototipo al producto."
 date: "2026-08-15"
 draft: true
 ---
 
-Spec-driven development y vibe coding son dos modos de desarrollo de software
-asistido por IA con formas distintas de preservar la intención. En spec-driven
+Spec-driven development y vibe coding son dos maneras de desarrollar software
+con IA que conservan la intención de forma muy distinta. En spec-driven
 development, el comportamiento esperado se escribe como un contrato verificable
 que guía la planificación, la implementación y la validación. En vibe coding, la
-intención evoluciona en una conversación con el modelo y el resultado se juzga
-en un ciclo interactivo rápido.
+intención evoluciona en una conversación con el modelo y el resultado se valora
+en un ciclo rápido de prueba y error.
 
-Los dos modos pueden producir código útil. La pregunta decisiva es **qué tiene
-que sobrevivir a la sesión actual**: solo una idea descubierta o, además, un
+Con los dos se puede llegar a código útil. La pregunta clave es **qué tiene que
+sobrevivir a la sesión actual**: solo la idea que has descubierto o también un
 contrato reproducible para el siguiente cambio.
 
 ## Qué es vibe coding
@@ -24,11 +24,11 @@ describir una forma de trabajar en la que el desarrollador acepta las
 sugerencias del modelo, ejecuta el resultado, le pasa los errores y sigue
 adelante sin entender cada línea.
 
-No es sinónimo de cualquier desarrollo asistido por IA. Cuando un ingeniero
-define los requisitos, lee el diff, comprueba los invariantes y responde del
-resultado, la IA es una herramienta de implementación. El vibe coding empieza
-cuando el contrato principal vive en la conversación y en la impresión de que el
-resultado parece funcionar.
+No todo desarrollo asistido por IA es vibe coding. Cuando un ingeniero define
+los requisitos, lee el diff, comprueba las invariantes y responde del
+resultado, la IA es una herramienta más de implementación. El vibe coding
+empieza cuando el contrato principal vive en la conversación y en la impresión
+de que aquello parece funcionar.
 
 Este modo es útil para explorar:
 
@@ -55,11 +55,10 @@ encaja en el sistema, las tareas ordenan los cambios y la implementación se
 valida frente a la intención original.
 
 SDD no exige saberlo todo de antemano. Las incógnitas se convierten en preguntas
-explícitas. Las decisiones entran en el plan. Un descubrimiento hecho durante la
-implementación vuelve a la especificación cuando cambia el comportamiento
-esperado.
+explícitas. Las decisiones entran en el plan. Si algo que se descubre al
+implementar cambia el comportamiento esperado, vuelve a la especificación.
 
-## El límite después del prototipo
+## La frontera tras el prototipo
 
 Un prototipo responde a si una idea puede funcionar y qué sensación transmite.
 Una versión de producto tiene que responder a otras preguntas:
@@ -74,29 +73,29 @@ Una versión de producto tiene que responder a otras preguntas:
 El contexto de la conversación puede bastar mientras estas preguntas no
 importen. En cuanto el resultado tiene usuarios, datos, dinero o una obligación
 de soporte, la intención implícita se convierte en un riesgo. Pasar a SDD no es
-admitir que el prototipo era malo. Refleja que la ambigüedad ha empezado a salir
-más cara.
+admitir que el prototipo era malo: simplemente, la ambigüedad ha empezado a
+salir más cara.
 
 ## Qué cambia en el flujo de trabajo
 
 ### Un prompt se convierte en un contrato
 
-Una petición de vibe coding puede optimizar el resultado más inmediato: «añade
+Una petición de vibe coding apunta al resultado más inmediato: «añade
 la subida de CSV y muestra un gráfico». Un contrato SDD define los formatos
 permitidos, los errores de parseo, los estados vacíos, las expectativas de
 accesibilidad y los criterios de aceptación para darlo por terminado.
 
-### Una ejecución correcta deja de ser la única comprobación
+### Que funcione una vez ya no basta
 
 Un prototipo puede aceptarse tras probar a mano un único camino. Una release
 necesita tests de contrato, análisis estático, revisión y un build de
 producción. Un test tiene que poder fallar cuando se incumple el requisito; si
 no, no demuestra el comportamiento.
 
-### El diff pasa a ser algo de lo que hay que rendir cuentas
+### Hay que responder de cada diff
 
-La velocidad de generación no elimina los cambios colaterales. SDD limita en el
-plan los puntos que se tocan y exige explicar las desviaciones. Eso reduce la
+Generar rápido no evita los cambios colaterales. SDD fija en el plan qué partes
+se tocan y exige justificar cualquier desviación. Eso reduce la
 probabilidad de que un agente cambie en silencio la arquitectura o la forma de
 los datos mientras añade una funcionalidad.
 
@@ -107,12 +106,12 @@ código y de suposiciones. Las especificaciones, las decisiones de arquitectura 
 las reglas del proyecto se convierten en memoria externa. La conversación sigue
 siendo material de trabajo, no la única fuente de verdad.
 
-## SDD no es waterfall ni BDD
+## SDD no es desarrollo en cascada ni BDD
 
 A veces se confunde SDD con una especificación enorme que se termina antes de
-escribir una sola línea de código. A diferencia de waterfall, puede ser
-iterativo: el contrato se refina a medida que aparecen restricciones y la
-entrega puede avanzar en pequeñas porciones verticales.
+escribir una sola línea de código. A diferencia del modelo en cascada, puede
+ser iterativo: el contrato se afina a medida que aparecen restricciones y la
+entrega puede avanzar en pequeños incrementos verticales.
 
 BDD expresa el comportamiento mediante ejemplos y escenarios; TDD empieza por un
 test ejecutable. Ambos pueden formar parte de SDD, pero ninguno es el sistema
@@ -121,8 +120,8 @@ aportan formas de verificar partes de ese contrato.
 
 ## Un enfoque híbrido práctico
 
-Un proceso disciplinado no necesita prohibir el vibe coding. Puede limitarlo a
-la fase de exploración:
+Un proceso disciplinado no tiene por qué prohibir el vibe coding. Basta con
+limitarlo a la fase de exploración:
 
 1. Formula la hipótesis y el riesgo aceptable.
 2. Construye un prototipo desechable en una rama o un directorio aislados.
@@ -138,7 +137,7 @@ la fase de exploración:
 Así se conserva la velocidad de exploración sin arrastrar decisiones
 accidentales a producción.
 
-## Cuándo la transición es imprescindible
+## Cuándo el salto es imprescindible
 
 Un contrato duradero importa sobre todo cuando un cambio afecta a:
 
@@ -151,14 +150,14 @@ Un contrato duradero importa sobre todo cuando un cambio afecta a:
 
 Un experimento visual puede necesitar solo unos pocos criterios precisos. Un
 flujo crítico necesita más profundidad. La cantidad de especificación debe
-depender del coste de un fallo, no del gusto por el ceremonial.
+depender del coste de un fallo, no del gusto por la burocracia.
 
-El vibe coding optimiza el descubrimiento del siguiente resultado. Spec-driven
-development optimiza la intención duradera, la verificación y la mantenibilidad.
-Usa el primero cuando el código te ayuda a encontrar la respuesta; usa el
-segundo cuando el código se convierte en una obligación.
+El vibe coding sirve para descubrir rápido el siguiente resultado; el
+spec-driven development, para que la intención perdure y el código se pueda
+verificar y mantener. Usa el primero cuando el código te ayuda a encontrar la
+respuesta, y el segundo cuando el código se convierte en un compromiso.
 
 Si un prototipo ha demostrado la idea y el siguiente paso es una primera versión
 acotada, [describe el proyecto](/#contact). Puedo ayudarte a convertir el
-recorrido de usuario, las incógnitas y los límites de fallo en un contrato apto
-para llevar a producción.
+recorrido de usuario, las incógnitas y los límites de fallo en un contrato
+listo para producción.
