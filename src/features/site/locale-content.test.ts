@@ -177,7 +177,7 @@ describe("the Russian locale of ludvik4.dev", () => {
       ru.pricingCatalog.vat
         ?.cardTotal?.(consulting.packages[0]!.price)
         ?.replace(/\s/g, " "),
-    ).toBe("72,60 € с НДС");
+    ).toBe("72,60 € с НДС (21%)");
     expect(JSON.stringify(ru.pricingServices.slice(3))).not.toMatch(
       /обучени|курс(?!ор)/i,
     );
@@ -228,6 +228,7 @@ describe("the Spanish locale", () => {
 describe.each([
   { locale: "en", free: /free/i, rate: "(21%)" },
   { locale: "es", free: /gratis/i, rate: "(21%)" },
+  { locale: "ru", free: /бесплатн/i, rate: "(21%)" },
 ] as const)("$locale: free first consultation", ({ locale, free, rate }) => {
   const { content, pricingCatalog } = getLocaleBundle(locale);
 
@@ -245,5 +246,17 @@ describe.each([
 
   it("names the VAT rate under each price", () => {
     expect(pricingCatalog.vat?.cardTotal?.("€100")).toContain(rate);
+  });
+});
+
+describe("ludvik4.dev/ru matches EN where the ludvik4.ru copy differed", () => {
+  const ru = getLocaleBundle("ru");
+
+  it("writes package terms without the «срок:» prefix, as EN does", () => {
+    for (const service of ru.pricingServices) {
+      for (const pack of service.packages) {
+        expect(pack.term).not.toMatch(/^срок:/);
+      }
+    }
   });
 });

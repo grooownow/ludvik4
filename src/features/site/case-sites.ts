@@ -624,19 +624,47 @@ const esGalleries = Object.fromEntries(
 ) as Record<DevCaseSlug, CaseGallery>;
 
 /**
+ * What the ludvik4.ru texts say about Gridfin and qa-pilot that is not true
+ * on ludvik4.dev, whose landings are English: they follow the EN wording
+ * there (parity audit, 2026-11-30).
+ */
+const DEV_RU_TEXT: Partial<
+  Record<DevCaseSlug, Partial<CaseGallery> & { landingPoint?: string }>
+> = {
+  gridfin: {
+    landingPoint:
+      "Продающая страница на нескольких языках: проблема, процесс по шагам, что внутри шаблона, для кого он и заявка на ранний доступ.",
+    result:
+      "Лендинг запущен на нескольких языках, идёт ранний доступ. Шаблон используется в наших собственных проектах.",
+  },
+  "qa-pilot": {
+    result:
+      "Плагин опубликован на GitHub и на отдельном лендинге. Планы, отчёты и тесты сохраняются файлами в репозитории пользователя, прерванную сессию можно продолжить.",
+  },
+};
+
+/**
  * ludvik4.dev/ru: the RU texts and screens, except Gridfin and qa-pilot —
  * their landings on ludvik4.dev are English, so they keep the English
- * screens (with Russian captions) and link to the .dev landings.
+ * screens (with Russian captions), link to the .dev landings and say so.
  */
 const devRuGalleries = Object.fromEntries(
   DEV_CASE_SLUGS.map((slug) => {
     const ru = caseGalleries[slug];
     if (slug !== "gridfin" && slug !== "qa-pilot") return [slug, ru];
+    const { landingPoint, ...text } = DEV_RU_TEXT[slug] ?? {};
     return [
       slug,
       {
         ...ru,
+        ...text,
+        points: ru.points.map((point) =>
+          landingPoint && point.title === "Лендинг"
+            ? { ...point, text: landingPoint }
+            : point,
+        ),
         website: enTexts[slug].website,
+        websiteLabel: "Открыть лендинг (на английском)",
         screens: caseScreensEn[slug].map((s, i) => ({
           ...s,
           caption: ru.screens[i]!.caption,

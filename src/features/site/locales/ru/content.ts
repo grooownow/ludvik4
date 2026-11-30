@@ -127,7 +127,7 @@ export const ruContent: MarketContent = {
         {
           n: "01",
           title: "Обсуждаем",
-          body: "Разбираем задачу, договариваемся об объёме и цене.",
+          body: "Первая консультация бесплатно: разбираем задачу, договариваемся об объёме и цене.",
         },
         {
           n: "02",
@@ -159,13 +159,14 @@ export const ruContent: MarketContent = {
       lead: "Сделаем то, что нужно вам",
       title: "Есть идея?",
       cta: "Обсудить проект",
+      note: "Первая консультация — бесплатно.",
     },
     footerReach: "Испания · весь мир",
   },
   contact: {
     eyebrow: "Контакт",
     title: "Расскажите, что должно работать лучше",
-    body: "Опишите задачу, текущую ситуацию и нужный результат — посмотрим и предложим разумный первый шаг.",
+    body: "Опишите идею или задачу, текущую ситуацию и нужный результат — посмотрим и предложим разумный первый шаг. Первая консультация — бесплатно.",
     telegramText: "Или напишите в Telegram → t.me/ludvik4work",
     form: {
       // RU_LEAD_LABELS (src/features/lead/lead-form.tsx), copied: that module
@@ -173,8 +174,8 @@ export const ruContent: MarketContent = {
       labels: {
         nameLabel: "Имя",
         nameOptional: "необязательно",
-        messageLabel: "Задача",
-        messagePlaceholder: "Опишите, что нужно сделать…",
+        messageLabel: "Идея или задача",
+        messagePlaceholder: "Опишите её и получите бесплатную консультацию…",
         contactLabel: "Как с вами связаться",
         contactPlaceholder: "email или ссылка на мессенджер / телефон",
         submit: "Отправить заявку",

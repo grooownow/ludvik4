@@ -155,6 +155,15 @@ describe("ludvik4.dev case data", () => {
     expect(esCaseSite.galleries["secret-santa"]!.website).toBeUndefined();
   });
 
+  it("keeps the .dev Russian Gridfin and qa-pilot honest about their English landings", () => {
+    for (const slug of ["gridfin", "qa-pilot"] as const) {
+      const g = devRuCaseSite.galleries[slug]!;
+      expect(g.websiteLabel, slug).toBe("Открыть лендинг (на английском)");
+      const text = [g.result, ...g.points.map((p) => p.text)].join(" ");
+      expect(text, slug).not.toMatch(/на русском и английском/);
+    }
+  });
+
   it("links the .dev Russian pages to the .dev landings, never to ludvik4.ru", () => {
     for (const slug of DEV_CASE_SLUGS) {
       const site = devRuCaseSite.galleries[slug]!.website;
